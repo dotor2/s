@@ -288,9 +288,15 @@
 @media(prefers-reduced-motion:reduce){#splashScreen:before,.brand-intro,.qd-brand-progress:after{animation:none}}
 
 
-/* Native Arabic shaping: keep the original logical Unicode text and join glyphs. */
+/* Keep the original paper template independent of the phone viewport. */
 .exam-paper-base,.exam-paper-base *,.qd-print-page,.qd-print-page *{letter-spacing:normal!important;font-kerning:normal;text-rendering:optimizeLegibility}
-.exam-paper-base .rich-question-line{word-break:normal!important;overflow-wrap:break-word!important;white-space:pre-wrap;unicode-bidi:normal}
+.a4-scale-container{flex:0 0 794px;width:794px;min-width:794px}
+.exam-pages-wrapper{flex:none;min-width:794px}
+.exam-paper-base .exam-questions>div>div.flex>div.flex-1{min-width:0}
+.exam-paper-base .rich-question-line{word-break:normal;overflow-wrap:anywhere;white-space:pre-wrap}
+.exam-paper-base .rich-table-holder td,.exam-paper-base .rich-table-holder th{padding:4px 7px}
+.exam-paper-base .exam-footer>div{font-size:12px}
+.qd-a4-export-stage{position:fixed!important;left:0!important;right:auto!important;top:0!important;bottom:auto!important;width:794px!important;min-width:794px!important;margin:0!important;padding:0!important;border:0!important;opacity:0!important;pointer-events:none!important;z-index:-2147483647!important;direction:ltr!important;display:block!important;transform:none!important;contain:layout style}
 #qdAccessModal{z-index:65}#qdAccessModal .qd-choice{justify-content:flex-start}
 #ownerRequestsList [data-saving="true"]{opacity:.78}
 #ownerRequestsList button:disabled{opacity:.5;cursor:wait;pointer-events:none}
@@ -3924,7 +3930,135 @@ firebase deploy --only functions:qudwaGradingV2</pre><button class="qd-btn" id="
             Promise.all([...root.querySelectorAll('img')].map(img=>img.decode().catch(()=>{}))).then(()=>{qFitExamPages();adjustA4PreviewScale();});
             if(document.fonts?.ready)document.fonts.ready.then(()=>{qFitExamPages();adjustA4PreviewScale();});
         }
-        function qFitExamPages(){const root=Q('printableExamSheet');for(const page of root.querySelectorAll('[data-q-page]')){const inner=page.firstElementChild;inner.style.transform='none';inner.style.width='100%';inner.style.flexShrink='0';const cs=getComputedStyle(page),avail=page.clientHeight-parseFloat(cs.paddingTop)-parseFloat(cs.paddingBottom);const natural=inner.scrollHeight;if(natural>avail+1){inner.style.transform=`scale(${avail/natural})`;inner.style.transformOrigin='top center';}}}
+        // A4 export: the original DOM is laid out at its paper width in an isolated
+        // stage. Native Canvas paints complete logical text runs at their real DOM
+        // positions (not individual letters and never horizontal stretching).
+        function qFitOneExamPage(page){
+            const inner=page.firstElementChild;if(!inner||!inner.classList.contains('exam-fit-inner'))return;
+            inner.style.transform='none';inner.style.width='100%';inner.style.flexShrink='0';
+            const cs=getComputedStyle(page),available=page.clientHeight-parseFloat(cs.paddingTop)-parseFloat(cs.paddingBottom);
+            if(available<=0)return;
+            const natural=Math.max(inner.scrollHeight,inner.getBoundingClientRect().height);
+            if(natural>available+1){inner.style.transform=`scale(${available/natural})`;inner.style.transformOrigin='top center';}
+        }
+        function qFitExamPages(){for(const page of Q('printableExamSheet').querySelectorAll('[data-q-page]'))qFitOneExamPage(page);}
+        async function qCaptureStableExam(source){
+            const stage=document.createElement('div');stage.className='qd-a4-export-stage';stage.setAttribute('aria-hidden','true');
+            const page=source.cloneNode(true);page.removeAttribute('id');page.querySelectorAll('[id]').forEach(el=>el.removeAttribute('id'));
+            page.style.setProperty('width','794px','important');page.style.setProperty('min-width','794px','important');page.style.setProperty('max-width','794px','important');
+            page.style.setProperty('height','1122px','important');page.style.setProperty('min-height','1122px','important');page.style.setProperty('max-height','1122px','important');
+            page.style.setProperty('margin','0','important');page.style.setProperty('transform','none','important');page.style.setProperty('overflow','hidden','important');
+            stage.appendChild(page);document.body.appendChild(stage);
+            try{
+                const getFont=s=>`${s.fontStyle==='normal'?'normal':s.fontStyle} ${s.fontWeight} ${s.fontSize} ${s.fontFamily}`;
+                const images=[...page.querySelectorAll('img')];
+                await Promise.all(images.map(async im=>{if(im.complete&&im.naturalWidth)return;if(im.decode){try{await im.decode();}catch{}}else await new Promise(resolve=>{im.onload=resolve;im.onerror=resolve;});}));
+                if(document.fonts){
+                    const fonts=new Map(),walk=document.createTreeWalker(page,NodeFilter.SHOW_TEXT);
+                    for(let n; (n=walk.nextNode());){if(!n.data.trim())continue;const f=getFont(getComputedStyle(n.parentElement));fonts.set(f,(fonts.get(f)||'')+n.data);}
+                    if(document.fonts.load)await Promise.allSettled([...fonts].map(([font,text])=>document.fonts.load(font,text)));
+                    await document.fonts.ready;
+                }
+                qFitOneExamPage(page);
+                const frame=page.getBoundingClientRect();
+                if(Math.abs(frame.width-794)>1||Math.abs(frame.height-1122)>1)throw Error('تعذر ضبط أبعاد ورقة A4. أعد فتح المعاينة.');
+                const canvas=document.createElement('canvas');canvas.width=1588;canvas.height=2244;
+                const ctx=canvas.getContext('2d',{alpha:false});if(!ctx)throw Error('تعذر إنشاء الصورة على هذا الجهاز.');
+                ctx.scale(2,2);ctx.fillStyle='#fff';ctx.fillRect(0,0,794,1122);
+                const range=document.createRange(),probe=document.createElement('div'),probeText=document.createTextNode(''),marker=document.createElement('span');
+                probe.style.cssText='position:absolute;left:0;top:0;display:inline-block;width:max-content;max-width:none;white-space:pre;visibility:hidden;line-height:normal;margin:0;padding:0;border:0;text-indent:0;letter-spacing:normal';
+                marker.style.cssText='display:inline-block;width:0;height:0;vertical-align:baseline;padding:0;margin:0;border:0';probe.append(probeText,marker);stage.appendChild(probe);
+                const baselineCache=new Map();
+                function baseline(font,dir,value){
+                    // The same browser and same loaded font determine the baseline.
+                    const key=font+'|'+dir+'|'+(/[\u0600-\u08ff]/.test(value)?'ar':'lat');
+                    if(baselineCache.has(key))return baselineCache.get(key);
+                    probe.style.font=font;probe.style.lineHeight='normal';probe.dir=dir;probeText.data=value||'م';
+                    const r=document.createRange();r.selectNodeContents(probeText);const box=r.getBoundingClientRect();
+                    let b=marker.getBoundingClientRect().bottom-box.top;
+                    if(!Number.isFinite(b)||b<=0){ctx.save();ctx.font=font;const m=ctx.measureText(value);b=m.fontBoundingBoxAscent||m.actualBoundingBoxAscent||parseFloat(font.match(/([\d.]+)px/)?.[1]||16)*.8;ctx.restore();}
+                    baselineCache.set(key,b);return b;
+                }
+                function fill(color,x,y,w,h){if(w<=0||h<=0||!color||color==='transparent'||color==='rgba(0, 0, 0, 0)')return;ctx.fillStyle=color;ctx.fillRect(x,y,w,h);}
+                function bounds(el){const r=el.getBoundingClientRect();return {x:r.left-frame.left,y:r.top-frame.top,w:r.width,h:r.height};}
+                function side(x,y,w,h,color,style,vertical){
+                    if(style==='none'||style==='hidden'||w<=0||h<=0)return;
+                    if(style==='double'){
+                        if(vertical&&w>=3){fill(color,x,y,w/3,h);fill(color,x+w*2/3,y,w/3,h);return;}
+                        if(!vertical&&h>=3){fill(color,x,y,w,h/3);fill(color,x,y+h*2/3,w,h/3);return;}
+                    }
+                    fill(color,x,y,w,h);
+                }
+                function paintBox(el,s,f,b){
+                    const {x,y,w,h}=b;fill(s.backgroundColor,x,y,w,h);
+                    const t=(parseFloat(s.borderTopWidth)||0)*f,r=(parseFloat(s.borderRightWidth)||0)*f,bt=(parseFloat(s.borderBottomWidth)||0)*f,l=(parseFloat(s.borderLeftWidth)||0)*f;
+                    side(x,y,w,t,s.borderTopColor,s.borderTopStyle,false);side(x+w-r,y,r,h,s.borderRightColor,s.borderRightStyle,true);side(x,y+h-bt,w,bt,s.borderBottomColor,s.borderBottomStyle,false);side(x,y,l,h,s.borderLeftColor,s.borderLeftStyle,true);
+                    const o=(parseFloat(s.outlineWidth)||0)*f,off=(parseFloat(s.outlineOffset)||0)*f;
+                    if(o>0&&s.outlineStyle!=='none'&&s.outlineStyle!=='hidden'){
+                        const ox=x-off-o,oy=y-off-o,ow=w+2*(off+o),oh=h+2*(off+o);
+                        side(ox,oy,ow,o,s.outlineColor,s.outlineStyle,false);side(ox,oy+oh-o,ow,o,s.outlineColor,s.outlineStyle,false);side(ox,oy,o,oh,s.outlineColor,s.outlineStyle,true);side(ox+ow-o,oy,o,oh,s.outlineColor,s.outlineStyle,true);
+                    }
+                }
+                function textRect(n,start,end){range.setStart(n,start);range.setEnd(n,end);return [...range.getClientRects()].filter(r=>r.width>0.05&&r.height>0.05);}
+                function union(rs){return {left:Math.min(...rs.map(r=>r.left)),right:Math.max(...rs.map(r=>r.right)),top:Math.min(...rs.map(r=>r.top)),bottom:Math.max(...rs.map(r=>r.bottom))};}
+                function paintText(n,s,f){
+                    const text=n.data;if(!text.trim())return;
+                    const font=getFont(s),fontSize=parseFloat(s.fontSize)||16,dir=s.direction==='rtl'?'rtl':'ltr';
+                    const threshold=Math.max(2,fontSize*f*.5),pieces=[];
+                    // Word-sized measurement avoids Safari's unstable rectangles for Arabic
+                    // joining glyphs. Only a long, actually wrapped word needs grapheme ranges.
+                    const words=/\S+/gu;let m;
+                    while((m=words.exec(text))){
+                        const start=m.index,end=start+m[0].length,rs=textRect(n,start,end);if(!rs.length)continue;
+                        const mids=rs.map(r=>(r.top+r.bottom)/2);
+                        if(Math.max(...mids)-Math.min(...mids)<=threshold){pieces.push({start,end,...union(rs)});continue;}
+                        let offs=0;const segs=typeof Intl!=='undefined'&&typeof Intl.Segmenter==='function'?[...new Intl.Segmenter(undefined,{granularity:'grapheme'}).segment(m[0])].map(p=>[p.index,p.index+p.segment.length]):Array.from(m[0],c=>{let a=offs;offs+=c.length;return [a,offs];});
+                        for(const [a,b] of segs){const rr=textRect(n,start+a,start+b);if(rr.length)pieces.push({start:start+a,end:start+b,...union(rr)});}
+                    }
+                    const groups=[];for(const p of pieces){const mid=(p.top+p.bottom)/2,last=groups[groups.length-1];if(!last||Math.abs(mid-last.mid)>threshold){groups.push({...p,mid,parts:[p]});}else{last.end=p.end;last.left=Math.min(last.left,p.left);last.right=Math.max(last.right,p.right);last.top=Math.min(last.top,p.top);last.bottom=Math.max(last.bottom,p.bottom);last.parts.push(p);}}
+                    let decoration=null;for(let el=n.parentElement;el;el=el.parentElement){const style=getComputedStyle(el);if((style.textDecorationLine||'').includes('underline')){decoration=style;break;}if(el===page)break;}
+                    const draw=(p,value)=>{
+                        if(!value.trim())return;
+                        const anchor=dir==='rtl'?p.right:p.left,base=p.top-frame.top+baseline(font,dir,value)*f;
+                        ctx.save();ctx.translate(anchor-frame.left,base);ctx.scale(f,f);ctx.font=font;ctx.direction=dir;ctx.textAlign=dir==='rtl'?'right':'left';ctx.textBaseline='alphabetic';
+                        if('fontKerning' in ctx)ctx.fontKerning='normal';ctx.fillStyle=s.color;
+                        const natural=ctx.measureText(value).width,available=(p.right-p.left)/f;
+                        // A different Canvas font fallback may exceed the actual browser line.
+                        // Only constrain overflow; never enlarge or stretch text to fill a box.
+                        if(natural>available+Math.max(2,fontSize*.12)&&available>0){ctx.fillText(value,0,0,available);}else ctx.fillText(value,0,0);
+                        if(decoration){const length=Math.min(natural,available),dy=parseFloat(decoration.textUnderlineOffset)||fontSize*.12;ctx.strokeStyle=decoration.textDecorationColor||s.color;ctx.lineWidth=Math.max(1,fontSize*.055);ctx.beginPath();ctx.moveTo(dir==='rtl'?-length:0,dy);ctx.lineTo(dir==='rtl'?0:length,dy);ctx.stroke();}
+                        ctx.restore();
+                    };
+                    for(const g of groups){
+                        const value=text.slice(g.start,g.end).replace(/\r?\n/g,' ');
+                        // Paint the entire logical line, including mixed Arabic/Latin/numbers.
+                        // If an engine's text metrics disagree substantially, use the measured
+                        // complete words instead of compressing the entire line.
+                        ctx.save();ctx.font=font;ctx.direction=dir;const width=ctx.measureText(value).width;ctx.restore();
+                        if(width>(g.right-g.left)/f*1.12+2&&g.parts.length>1&&g.parts.every(p=>!p.grapheme)){
+                            // The fallback must not cut an Arabic word into glyphs: group pieces
+                            // that belong to one continuous word on this line.
+                            const runs=[];for(const p of g.parts){const a=runs[runs.length-1];if(a&&a.end===p.start){a.end=p.end;a.left=Math.min(a.left,p.left);a.right=Math.max(a.right,p.right);a.top=Math.min(a.top,p.top);a.bottom=Math.max(a.bottom,p.bottom);}else runs.push({...p});}for(const p of runs)draw(p,text.slice(p.start,p.end));
+                        }else draw(g,value);
+                    }
+                }
+                function paint(el,parentFactor=1){
+                    const s=getComputedStyle(el);if(s.display==='none'||s.visibility==='hidden')return;
+                    let factor=parentFactor;if(s.transform&&s.transform!=='none'){const vals=s.transform.match(/matrix\(([^)]+)\)/);if(vals){const a=vals[1].split(',').map(Number);factor*=Math.hypot(a[0],a[1])||1;}}
+                    const b=bounds(el);if(b.w<=0&&b.h<=0)return;
+                    paintBox(el,s,factor,b);
+                    if(el.tagName==='IMG'){
+                        if(el.complete&&el.naturalWidth){let {x,y,w,h}=b;if(s.objectFit==='contain'){const z=Math.min(w/el.naturalWidth,h/el.naturalHeight),nw=el.naturalWidth*z,nh=el.naturalHeight*z;x+=(w-nw)/2;y+=(h-nh)/2;w=nw;h=nh;}ctx.drawImage(el,x,y,w,h);}else throw Error('تعذر تحميل إحدى الصور المرفقة بالسؤال.');return;
+                    }
+                    for(const node of el.childNodes){if(node.nodeType===Node.TEXT_NODE)paintText(node,s,factor);else if(node.nodeType===Node.ELEMENT_NODE)paint(node,factor);}
+                }
+                paint(page);return canvas;
+            }finally{stage.remove();}
+        }
+        async function qCaptureExamPages(){
+            const pages=[...Q('printableExamSheet').querySelectorAll('[data-q-page]')];if(!pages.length)throw Error('افتح معاينة الأسئلة أولاً.');
+            const canvases=[];for(const page of pages)canvases.push(await qCaptureStableExam(page));return canvases;
+        }
         // Capture the layout using html2canvas, but draw logical text lines using native
         // Canvas shaping (Arabic joining, ligatures and bidi). Never reverse letters.
         async function qCaptureNativeText(page,options={}){
@@ -3978,7 +4112,6 @@ firebase deploy --only functions:qudwaGradingV2</pre><button class="qd-btn" id="
             for(const line of lines){ctx.save();ctx.translate(line.x,line.y);ctx.scale(line.factor,line.factor);ctx.font=line.font;ctx.direction=line.direction==='rtl'?'rtl':'ltr';ctx.textAlign='left';ctx.textBaseline='alphabetic';ctx.fillStyle=line.color;const width=line.width/line.factor,actual=ctx.measureText(line.text).width;if(actual>0&&width>0)ctx.scale(width/actual,1);ctx.fillText(line.text,0,0);if(line.underline){ctx.strokeStyle=line.color;ctx.lineWidth=Math.max(1,line.size*.055);ctx.beginPath();ctx.moveTo(0,line.size*.12);ctx.lineTo(actual,line.size*.12);ctx.stroke();}ctx.restore();}
             ctx.restore();return canvas;
         }
-        async function qCaptureExamPages(){const root=Q('printableExamSheet'),sc=Q('a4ScaleContainer'),vp=Q('a4PreviewViewport'),old=[sc.style.transform,vp.style.height,vp.style.overflow];try{sc.style.transform='none';vp.style.height='auto';vp.style.overflow='visible';if(document.fonts?.ready)await document.fonts.ready;await Promise.all([...root.querySelectorAll('img')].map(x=>x.decode().catch(()=>{})));qFitExamPages();await new Promise(r=>requestAnimationFrame(r));const canvases=[];for(const page of root.querySelectorAll('[data-q-page]'))canvases.push(await qCaptureNativeText(page,{scale:2,width:794,height:1122,backgroundColor:'#fff',logging:false,useCORS:true}));return canvases;}finally{[sc.style.transform,vp.style.height,vp.style.overflow]=old;}}
         let qExamExportBusy=false;
         async function qDownloadMultiExam(format){if(qExamExportBusy)return;qExamExportBusy=true;const btn=Q(format==='pdf'?'btnDownloadPdf':'btnDownloadImg'),other=Q(format==='pdf'?'btnDownloadImg':'btnDownloadPdf'),old=btn.innerHTML;btn.disabled=true;other.disabled=true;btn.innerHTML='<i class="fa-solid fa-spinner fa-spin"></i> جاري التصدير…';try{const cs=await qCaptureExamPages();if(format==='pdf'){const {jsPDF}=window.jspdf,pdf=new jsPDF({format:'a4',unit:'mm',compress:true});cs.forEach((c,i)=>{if(i)pdf.addPage();pdf.addImage(c.toDataURL('image/png'),'PNG',0,0,210,297,undefined,'FAST');});showRealDownloadLinks(pdf.output('blob'),'اسئلة_'+Date.now()+'.pdf');}else{const out=document.createElement('canvas'),scale=Math.min(1,15000/(cs.length*cs[0].height),Math.sqrt(24000000/(cs.length*cs[0].width*cs[0].height)));out.width=Math.round(cs[0].width*scale);out.height=Math.round(cs.length*cs[0].height*scale);const ctx=out.getContext('2d');ctx.fillStyle='#fff';ctx.fillRect(0,0,out.width,out.height);cs.forEach((c,i)=>ctx.drawImage(c,0,i*c.height*scale,out.width,c.height*scale));showRealDownloadLinks(await canvasAsBlob(out),'اسئلة_'+Date.now()+'.png');}}catch(e){showCustomMessage('تعذر التصدير',e.message,'error');}finally{qExamExportBusy=false;btn.disabled=false;other.disabled=false;btn.innerHTML=old;}}
 
@@ -4197,53 +4330,8 @@ firebase deploy --only functions:qudwaGradingV2</pre><button class="qd-btn" id="
         let lastGeneratedBlob = null;
         let lastGeneratedFilename = '';
 
-        async function captureFullScaleSheetCanvas() {
-            const sheet = document.getElementById('printableExamSheet');
-            const scaleContainer = document.getElementById('a4ScaleContainer');
-            const viewport = document.getElementById('a4PreviewViewport');
-            if (typeof window.html2canvas !== 'function') throw new Error('مكتبة تصدير الصورة لم تُحمّل. تأكد من اتصال الإنترنت وأعد تحديث الصفحة.');
-
-            const prevTransform = scaleContainer.style.transform;
-            const prevViewportHeight = viewport.style.height;
-            const prevViewportOverflow = viewport.style.overflow;
-            const savedScrollY = window.scrollY;
-
-            try {
-                if (document.fonts && document.fonts.ready) await document.fonts.ready;
-                // Ensures all embedded question photos appear in the final download.
-                await Promise.all(Array.from(sheet.querySelectorAll('img')).map(img => {
-                    if (img.complete && img.naturalWidth) return Promise.resolve();
-                    return img.decode ? img.decode().catch(() => {}) : new Promise(resolve => {
-                        img.addEventListener('load', resolve, { once: true });
-                        img.addEventListener('error', resolve, { once: true });
-                    });
-                }));
-                scaleContainer.style.transform = 'none';
-                viewport.style.height = 'auto';
-                viewport.style.overflow = 'visible';
-                await new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)));
-                const height = Math.max(1122, sheet.scrollHeight, sheet.offsetHeight);
-                // Avoid GPU memory exhaustion on mid-range Android phones.
-                const scale = height > 4300 ? 1.3 : (height > 2400 ? 1.55 : 2);
-                return await qCaptureNativeText(sheet, {
-                    scale,
-                    useCORS: true,
-                    allowTaint: false,
-                    backgroundColor: '#ffffff',
-                    width: 794,
-                    height,
-                    windowWidth: 1024,
-                    scrollX: 0,
-                    scrollY: 0,
-                    imageTimeout: 20000,
-                    logging: false
-                });
-            } finally {
-                scaleContainer.style.transform = prevTransform;
-                viewport.style.height = prevViewportHeight;
-                viewport.style.overflow = prevViewportOverflow;
-                window.scrollTo(0, savedScrollY);
-            }
+        async function captureFullScaleSheetCanvas(){
+            const sheet=Q('printableExamSheet');return qCaptureStableExam(sheet);
         }
 
         function canvasAsBlob(canvas, mime = 'image/png', quality) {
