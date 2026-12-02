@@ -267,13 +267,16 @@
 .exam-fit-inner .exam-questions>div{flex-shrink:0!important;min-height:min-content}
 #sectionGrading fieldset{display:grid;gap:8px;border:1px solid #cdded7;border-radius:12px;padding:12px}#sectionGrading legend{padding-inline:4px;color:#175247;font-weight:800}#sectionGrading textarea{min-height:64px}#sectionGrading details{background:white;border:1px solid #dce6e1;padding:12px;border-radius:12px;margin-block:7px}#sectionGrading summary{cursor:pointer;font-weight:800}#sectionGrading button:disabled{opacity:.55}#sectionGrading p{white-space:pre-wrap}
 @media(prefers-reduced-motion:reduce){.brand-intro,.brand-intro span{animation:none}}
+
+#splashScreen{background:radial-gradient(ellipse at 50% 35%,#185b4b 0%,#092d29 46%,#031713 100%);overflow:hidden}#splashScreen:before{content:'';position:absolute;inset:0;background:repeating-linear-gradient(125deg,transparent 0 60px,#c4a46b08 60px 61px);pointer-events:none}.qd-intro{position:relative;isolation:isolate;display:grid;justify-items:center;text-align:center;padding:40px 20px;width:100%;max-width:460px;animation:qdRise .75s both}.qd-intro-orbit{position:absolute;z-index:-1;top:0;width:240px;height:240px;border:1px solid #dcb87b30;border-radius:50%;box-shadow:0 0 0 22px #dcb87b0a,0 0 0 48px #dcb87b06;animation:qdOrbit 3s ease-in-out infinite}.qd-intro-mark{display:grid;place-items:center;width:96px;height:96px;border:1px solid #e9ca8e;border-radius:29px;background:linear-gradient(145deg,#267b65,#0a352d);box-shadow:0 12px 48px #0005,inset 0 0 20px #d6ba7030;color:#f6dca4;font-size:40px;transform:rotate(-6deg)}.qd-intro-mark i{transform:rotate(6deg)}.qd-intro-word{font:900 clamp(35px,9vw,56px)/1.5 Cairo,sans-serif;color:#fff5df;margin:22px 0 0;text-shadow:0 4px 20px #0004;white-space:nowrap}.qd-intro-sub{color:#c0dfd2;font-size:12px;margin:5px 0 25px}.qd-intro-progress{width:128px;height:3px;border-radius:9px;background:#ffffff24;overflow:hidden}.qd-intro-progress b{display:block;width:48%;height:100%;background:#f0ca83;border-radius:9px;animation:qdProgress 1.4s ease-in-out infinite}@keyframes qdProgress{from{transform:translateX(150%)}to{transform:translateX(-220%)}}@keyframes qdRise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}@keyframes qdOrbit{50%{transform:scale(1.06);opacity:.65}}@media(prefers-reduced-motion:reduce){.qd-intro,.qd-intro-orbit,.qd-intro-progress b{animation:none}}
+.home-tools{grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}.home-tools button,.qd-owner-grid button{aspect-ratio:auto;min-height:103px;padding:12px 5px;gap:7px;border-radius:15px;background:#fff;color:#173e35;box-shadow:0 3px 12px #173e350a;border:1px solid #dce5df;font-size:clamp(11px,2.8vw,15px);line-height:1.5;text-align:center}.home-tools button:first-child{background:#fff;color:#173e35}.home-tools i,.home-tools button:first-child i{width:38px;height:38px;font-size:18px;background:#e6f3ec;color:#17604e;border-radius:12px}.qd-owner-grid{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:9px!important}.qd-owner-grid button h3{font-size:clamp(11px,2.8vw,15px)}.qd-owner-grid button>div{width:38px;height:38px;font-size:18px;margin-bottom:0}.qd-owner-grid button{display:flex;flex-direction:column;align-items:center;justify-content:center}.exam-paper-base,.exam-paper-base *{letter-spacing:normal!important;word-spacing:normal!important;font-kerning:normal}.exam-questions .flex-1{min-width:0}.exam-questions>div{min-width:0}.exam-fit-inner{min-width:0}.rich-question-line{word-break:normal;overflow-wrap:break-word;unicode-bidi:normal}.a4-scale-container{flex:0 0 794px;width:794px;max-width:none}.math-fraction{max-width:100%;white-space:normal;overflow-wrap:anywhere}.qd-board-tools{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.qd-board-preview{max-height:320px;width:100%;object-fit:contain;background:#f1f5f9;border-radius:12px}.qd-board-edit{display:grid;gap:10px}.qd-board-edit input[type=range]{width:100%}.qd-board-edit canvas{max-width:100%;height:auto;display:block;margin:auto}.qd-modal-v2{z-index:65}
 </style>
 </head>
 <body class="bg-slate-100 text-slate-800">
 
     <!-- 1. SPLASH SCREEN -->
     <div id="splashScreen" class="fixed inset-0 z-50 flex items-center justify-center text-white transition-opacity duration-500">
-  <div class="brand-intro"><i class="fa-solid fa-pen-nib"></i><h1>الأستاذ قدوة</h1><span></span></div>
+  <div class="qd-intro"><div class="qd-intro-orbit"></div><div class="qd-intro-mark"><i class="fa-solid fa-pen-nib"></i></div><div class="qd-intro-word">الاستاذ قدوة</div><div class="qd-intro-sub">أدوات الأستاذ • في مكان واحد</div><div class="qd-intro-progress"><b></b></div></div>
 </div>
     <!-- 2. AUTHENTICATION SCREEN -->
     <div id="authScreen" class="hidden min-h-screen w-full py-8 px-4 flex flex-col items-center justify-center bg-gradient-to-b from-teal-50/60 via-slate-50 to-slate-100">
@@ -442,7 +445,7 @@
         <main class="flex-1 max-w-4xl w-full mx-auto p-3 sm:p-5 pb-16">
 
             <!-- SECTION 1: EXAM TYPES SELECTION -->
-            <section id="sectionExamTypes"><div class="home-tools"><button onclick="openExamBuilder('exam')"><i class="fa-solid fa-pen-nib"></i><strong>إنشاء الأسئلة</strong></button><button onclick="showSection('examHistory')"><i class="fa-solid fa-clock-rotate-left"></i><strong>سجل الأسئلة</strong></button><button onclick="showSection('grading')"><i class="fa-solid fa-list-check"></i><strong>التصحيح التلقائي</strong></button><button onclick="showSection('assistant')"><i class="fa-solid fa-chalkboard"></i><strong>تحويل الصبورة إلى ملف</strong></button><button onclick="showSection('classes')"><i class="fa-solid fa-users"></i><strong>إدارة الشعب الذكية</strong></button></div></section>
+            <section id="sectionExamTypes"><div class="home-tools"><button onclick="openExamBuilder('exam')"><i class="fa-solid fa-pen-nib"></i><strong>إنشاء الأسئلة</strong></button><button onclick="showSection('examHistory')"><i class="fa-solid fa-clock-rotate-left"></i><strong>سجل الأسئلة</strong></button><button onclick="qOpenTool('grading','grading')"><i class="fa-solid fa-list-check"></i><strong>التصحيح التلقائي</strong></button><button onclick="qOpenTool('assistant','board')"><i class="fa-solid fa-chalkboard"></i><strong>تحويل الصبورة إلى ملف</strong></button><button onclick="qOpenTool('classes','classes')"><i class="fa-solid fa-users"></i><strong>إدارة الشعب الذكية</strong></button></div></section>
 <section id="sectionGrading" class="hidden"></section>
 
             <section id="sectionTutorialsViewer" class="hidden space-y-4">
@@ -464,7 +467,7 @@
               <div class="qd-benefit"><i class="fa-solid fa-users"></i><div><b>إدارة الشعب</b><small>طلابك ودرجاتهم وكشوفهم في حسابك</small></div></div>
               <div class="qd-benefit"><i class="fa-solid fa-camera"></i><div><b>السبورة الذكية</b><small>تنظيف صور الشرح وتحويلها إلى ملازم</small></div></div>
               <div class="qd-benefit"><i class="fa-solid fa-calendar-days"></i><div><b>التصحيح التلقائي</b><small>مراجعة الأجوبة وتوزيع الدرجات</small></div></div>
-              <a class="qd-wa" href="https://wa.me/9647773847800?text=%D8%A7%D8%B1%D8%BA%D8%A8%20%D8%A8%D8%B7%D9%84%D8%A8%20%D9%83%D9%88%D8%AF%20%D8%A7%D8%B4%D8%AA%D8%B1%D8%A7%D9%83%20%D8%A7%D9%84%D8%A7%D8%B3%D8%AA%D8%A7%D8%B0%20%D9%82%D8%AF%D9%88%D8%A9" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-whatsapp"></i> اضغط لطلب كود</a><small class="block text-center mt-3 text-emerald-100">تواصل مباشرةً عبر واتساب</small></div>
+              <a class="qd-wa" href="https://wa.me/9647773847800?text=%D8%A7%D8%B1%D8%BA%D8%A8%20%D8%A8%D8%B7%D9%84%D8%A8%20%D9%83%D9%88%D8%AF%20%D8%A7%D8%B4%D8%AA%D8%B1%D8%A7%D9%83%20%D8%A7%D9%84%D8%A7%D8%B3%D8%AA%D8%A7%D8%B0%20%D9%82%D8%AF%D9%88%D8%A9" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-whatsapp"></i> اضغط لطلب كود</a><small class="block text-center mt-3 text-emerald-100">تواصل مباشرةً عبر واتساب</small><p class="mt-4 text-xs">التصحيح التلقائي مشمول بالاشتراكات الجديدة المفعلة، وليس بالتجربة المجانية. <button class="qd-btn secondary mt-2" onclick="openSubscriptionModal()">عندي كود اشتراك</button></p></div>
             </section>
 
             <!-- SECTION: EXAM HISTORY -->
@@ -745,7 +748,7 @@
                             <div class="w-8 h-8 rounded-lg bg-teal-100 text-teal-700 flex items-center justify-center text-sm shrink-0">
                                 <i class="fa-solid fa-gift"></i>
                             </div>
-                            <span class="text-xs sm:text-sm font-extrabold text-slate-800">طلب 4 تجارب مجانية</span>
+                            <span class="text-xs sm:text-sm font-extrabold text-slate-800">طلب 3 تجارب مجانية</span>
                         </div>
                         <i class="fa-solid fa-chevron-left text-slate-400 text-xs"></i>
                     </button>
@@ -799,7 +802,7 @@
                     </span>
                 </div>
 
-                <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                <div class="qd-owner-grid grid grid-cols-3 gap-3">
                     <!-- Square 1: Free Trial Requests -->
                     <button onclick="openOwnerRequestsPage()" class="bg-white hover:bg-teal-50/40 rounded-2xl p-6 border border-slate-200 hover:border-teal-600 shadow-xs transition flex flex-col items-center justify-center text-center group">
                         <div class="w-14 h-14 rounded-2xl bg-teal-100 text-teal-700 flex items-center justify-center text-2xl mb-3 group-hover:scale-105 transition relative">
@@ -1207,6 +1210,8 @@
     </div>
 
     <!-- 7. FREE TRIAL CONFIRMATION MODAL -->
+    <div id="qdGate" class="qd-modal-v2 hidden fixed inset-0 bg-slate-900/65 flex items-center justify-center p-4"><div class="bg-white rounded-2xl p-5 w-full max-w-sm text-center space-y-4 shadow-xl"><button class="float-left text-slate-500" onclick="qGateClose()" aria-label="إغلاق"><i class="fa-solid fa-xmark"></i></button><div class="qd-choice-icon mx-auto"><i class="fa-solid fa-lock"></i></div><h3 class="font-extrabold text-lg">يجب عليك الاشتراك</h3><p id="qdGateDescription" class="text-sm text-slate-600"></p><button class="qd-btn secondary w-full" onclick="qGateTrial()">طلب تجربة مجانية</button><button class="qd-btn w-full" onclick="qGateOffer()">الاشتراك بباقة مدى الحياة</button></div></div>
+    <div id="qdGateFeatures" class="qd-modal-v2 hidden fixed inset-0 bg-slate-900/65 flex items-center justify-center p-4"><div class="bg-white rounded-2xl p-5 w-full max-w-sm space-y-3"><h3 class="font-extrabold">صلاحيات ميزات الأستاذ</h3><div id="qdFeatureFields"></div><div class="qd-actions"><button id="qdFeatureSave" class="qd-btn" onclick="ownerSaveFeatures()">حفظ الصلاحيات</button><button class="qd-btn secondary" onclick="ownerCloseFeatures()">إغلاق</button></div></div></div>
     <div id="freeTrialModal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4">
         <div class="bg-white rounded-2xl max-w-sm w-full p-5 shadow-2xl border border-slate-200 text-center space-y-3">
             <div class="w-12 h-12 rounded-xl bg-teal-100 text-teal-700 flex items-center justify-center text-xl mx-auto">
@@ -1214,7 +1219,7 @@
             </div>
             <h3 class="text-base font-extrabold text-slate-800">طلب تجربة مجانية</h3>
             <p class="text-xs text-slate-600 leading-relaxed">
-                هل ترغب بطلب أربع تجارب مجانية؟ بعد موافقة الإدارة تتاح محاولة واحدة لكل ميزة: الأسئلة، إدارة الشعب، السبورة، التصحيح التلقائي. تبدأ المحاولة عند فتح الميزة وتنتهي عند مغادرتها أو تسجيل الخروج.
+                هل ترغب بطلب تجربة مجانية؟ بعد موافقة الإدارة تتاح محاولة واحدة لكل من إنشاء الأسئلة، إدارة الشعب، والسبورة الذكية. التصحيح التلقائي غير مشمول. تبدأ المحاولة عند فتح الميزة وتنتهي عند مغادرتها أو تسجيل الخروج.
             </p>
             <div class="flex items-center gap-2 pt-1">
                 <button onclick="confirmFreeTrialRequest()" class="flex-1 py-2.5 rounded-xl bg-teal-700 hover:bg-teal-800 text-white font-extrabold text-xs shadow-sm transition">
@@ -1235,7 +1240,7 @@
             </div>
             <h3 class="text-base font-extrabold text-slate-800">تفعيل كود الاشتراك الدائم</h3>
             <p class="text-[11px] text-slate-500 leading-relaxed">
-                أدخل الكود الذي حصلت عليه من مالك التطبيق لتفعيل اشتراكك الدائم وفتح الميزات الأربع
+                أدخل الكود الذي حصلت عليه من مالك التطبيق لتفعيل اشتراكك الدائم وفتح الميزات المخصصة لحسابك
             </p>
             <div>
                 <input type="text" id="subscriptionCodeInput" placeholder="EXM-XXXX-XXXX" dir="ltr"
@@ -1928,9 +1933,10 @@
                     if(!qWriteBusy && !Q('sectionClasses').classList.contains('hidden'))qRenderClasses();
                 }
                 if(!qPaid()&&!qApproved()&&qTrialSession)qEndTrial();
-                if(!qPaid()&&!qActive('exam')&&(!Q('sectionExamBuilder').classList.contains('hidden')||!Q('sectionExamPreview').classList.contains('hidden'))){Q('fullScreenQuestionEditorModal').classList.add('hidden');showSection('account');}
+                if(!qActive('exam')&&(!Q('sectionExamBuilder').classList.contains('hidden')||!Q('sectionExamPreview').classList.contains('hidden'))){Q('fullScreenQuestionEditorModal').classList.add('hidden');showSection('account');}
                 if(!Q('sectionClasses').classList.contains('hidden')&&!qActive('classes')){qClose();qRenderClasses();}
                 if(!Q('sectionAssistant').classList.contains('hidden')&&!qActive(qTab)){qClose();qRenderAssistant();}
+                if(!Q('sectionGrading').classList.contains('hidden')&&!qActive('grading')&&!gradeBusy){clearGrading();showSection('examTypes');}
                 refreshAccountUI();
                 renderExamHistoryList();
             }, (err) => {
@@ -2046,34 +2052,41 @@
         function qPaid(u=currentTeacher){return !!u&&(u.email?.toLowerCase()===OWNER_EMAIL.toLowerCase()||u.isSubscribed===true);}
         function qUsed(u=currentTeacher){return {...(u?.trialStatus==='used'?{exam:true}:{}),...(u?.qdTrialsUsed||{})};}
         function qApproved(u=currentTeacher){return ['approved','used'].includes(u?.trialStatus);}
-        function qRemaining(u=currentTeacher){return qApproved(u)?Object.keys(qFeatures).filter(k=>!qUsed(u)[k]).length:0;}
-        function qCanStart(k,u=currentTeacher){return qPaid(u)||(qApproved(u)&&!qUsed(u)[k]);}
-        function qActive(k){return qPaid()||!!(currentTeacher&&qApproved()&&qTrialSession?.feature===k&&qTrialSession.email===currentTeacher.email);}
+        const qTrialFeatures=['exam','classes','board'];
+        const qDefaultFlags=grading=>({exam:true,classes:true,board:true,grading:!!grading});
+        function qPaidFeature(k,u=currentTeacher){if(!qPaid(u))return false;if(u.email?.toLowerCase()===OWNER_EMAIL.toLowerCase())return true;return typeof u.qdFeatures?.[k]==='boolean'?u.qdFeatures[k]:qDefaultFlags(false)[k]===true;}
+        function qRemaining(u=currentTeacher){return qApproved(u)&&!qPaid(u)?qTrialFeatures.filter(k=>!qUsed(u)[k]).length:0;}
+        function qCanStart(k,u=currentTeacher){return qPaid(u)?qPaidFeature(k,u):qTrialFeatures.includes(k)&&qApproved(u)&&!qUsed(u)[k];}
+        function qActive(k,u=currentTeacher){return qPaid(u)?qPaidFeature(k,u):!!(u&&qTrialFeatures.includes(k)&&qApproved(u)&&qTrialSession?.feature===k&&qTrialSession.email===u.email);}
+        function qDenied(k){if(qPaid()){showCustomMessage('الميزة غير مفعلة','هذه الميزة غير مفعلة في اشتراكك الحالي. تواصل مع مالك التطبيق لتفعيلها.','info');return;}Q('qdGateDescription').textContent=k==='grading'?'يجب عليك الاشتراك. التصحيح التلقائي غير مشمول بالتجربة المجانية.':'يجب عليك الاشتراك أو طلب تجربة مجانية للميزات المشمولة.';Q('qdGate').classList.remove('hidden');}
+        window.qGateClose=()=>Q('qdGate').classList.add('hidden');
+        window.qGateTrial=()=>{qGateClose();if(!currentTeacher||qPaid()||qApproved()||currentTeacher.trialRequestedAt>0||['pending','rejected'].includes(currentTeacher.trialStatus)){handleFreeTrialButtonClick();return;}confirmFreeTrialRequest();};
+        window.qGateOffer=()=>{qGateClose();showSection('offer');};
+        window.qOpenTool=async(section,k)=>{if(!currentTeacher||qWriteBusy||gradeBusy)return;if(qTrialSession&&qTrialSession.feature!==k)qEndTrial();if(qActive(k)){showSection(section);return;}if(!qCanStart(k)){qDenied(k);return;}if(await qStartFeature(k))showSection(section);};
         function hasExamAccess(){return qActive('exam');}
         function qEndTrial(){if(qTrialSession?.feature==='board')qBoard=[];qTrialSession=null;qEpoch++;if(typeof refreshAccountUI==='function'&&currentTeacher)refreshAccountUI();}
         async function qStartFeature(k){
             if(!currentTeacher)return false;
             if(qActive(k))return true;
             if(qClaimBusy)return false;
-            if(!qCanStart(k)){showCustomMessage('الميزة مقفلة','فعّل الاشتراك الدائم أو اطلب تجربة مجانية من حسابي.','warning');return false;}
+            if(!qCanStart(k)){qDenied(k);return false;}
             if(!confirm('بدء التجربة المجانية لميزة '+qFeatures[k]+'؟ تُحتسب عند الدخول، وتنتهي عند مغادرة الميزة أو تسجيل الخروج.'))return false;
             const email=currentTeacher.email,epoch=qEpoch; qClaimBusy=true;
             try{
                 const used=await runTransaction(db,async tx=>{
                     const ref=getUserDocRef(email),snap=await tx.get(ref),u=snap.data();
                     if(!u||u.activeDeviceFingerprint!==currentHardwareFingerprint)throw Error('الجلسة غير صالحة.');
-                    if(qPaid(u))return null;
+                    if(qPaid(u)){if(!qPaidFeature(k,u))throw Error('الميزة غير مفعلة في اشتراكك');return {paid:true,flags:u.qdFeatures};}
                     if(!qCanStart(k,u))throw Error('تم استخدام هذه التجربة أو لم تتم الموافقة عليها.');
                     const next={...qUsed(u),[k]:true};tx.update(ref,{qdTrialsUsed:next});return next;
                 });
                 if(currentTeacher?.email!==email||epoch!==qEpoch)return false;
-                if(used){currentTeacher.qdTrialsUsed=used;qTrialSession={feature:k,email};}
-                else currentTeacher.isSubscribed=true;
+                if(used.paid){currentTeacher.isSubscribed=true;currentTeacher.qdFeatures=used.flags;}else{currentTeacher.qdTrialsUsed=used;qTrialSession={feature:k,email};}
                 refreshAccountUI();return true;
             }catch(e){showCustomMessage('تعذر بدء التجربة',e.message||'تحقق من الاتصال.','warning');return false;}finally{qClaimBusy=false;}
         }
-        function qLockCard(k){const can=qCanStart(k);return `<div class="qd-lock"><div class="qd-choice-icon mx-auto"><i class="fa-solid fa-${can?'gift':'lock'}"></i></div><h3>${qFeatures[k]}</h3><p>${can?'تجربة مجانية واحدة متاحة. تحتسب عند بدء الاستخدام.':'هذه الميزة ضمن الاشتراك الدائم. يمكنك طلب تجربة مجانية من حسابي إذا لم تستخدمها.'}</p>${can?qBtn('بدء التجربة المجانية',`qStartTool('${k}')`):qBtn('عرض الاشتراك',"showSection('subscription')")}${qBtn('حسابي',"showSection('account')",'secondary')}</div>`;}
-
+        function qLockCard(k){const can=qCanStart(k);return `<div class="qd-lock"><h3>${qFeatures[k]}</h3><p>${can?'تجربة مجانية واحدة متاحة.':'هذه الميزة غير متاحة في اشتراكك الحالي.'}</p>${can?qBtn('بدء التجربة المجانية',`qStartTool('${k}')`):qBtn('عرض الخيارات',`qDeniedTool('${k}')`)}${qBtn('رجوع إلى الرئيسية',"showSection('examTypes')",'secondary')}</div>`;}
+        window.qDeniedTool=qDenied;
         function getTeacherRoleTitle() {
             if (currentTeacher && currentTeacher.teacherRole === 'معلم') {
                 return 'معلم المادة';
@@ -2125,7 +2138,7 @@
             } else if (qRemaining()>0 || qTrialSession) {
                 topBadge.className = "px-2.5 py-1 rounded-full text-[11px] font-extrabold bg-amber-100 text-amber-800 border border-amber-300";
                 topBadge.innerHTML = `<i class="fa-solid fa-gift ml-1"></i> تجارب متبقية (${qRemaining()})`;
-                profileStatus.textContent = `حالة الحساب: ${qRemaining()} تجارب مجانية متبقية من أصل 4`;
+                profileStatus.textContent = `حالة الحساب: ${qRemaining()} تجارب مجانية متبقية من أصل 3`;
 
                 lockBadges.forEach(b => {
                     b.className = "exam-lock-badge px-2 py-0.5 rounded-full text-[10px] font-bold bg-teal-100 text-teal-800 flex items-center gap-1 shrink-0";
@@ -2138,7 +2151,7 @@
                 if (currentTeacher.trialStatus === 'pending') {
                     profileStatus.textContent = "حالة الحساب: بانتظار موافقة الإدارة على التجربة المجانية";
                 } else if (qApproved()) {
-                    profileStatus.textContent = "حالة الحساب: انتهت التجارب المجانية الأربع (يتطلب اشتراك)";
+                    profileStatus.textContent = "حالة الحساب: انتهت التجارب المجانية الثلاث (يتطلب اشتراك)";
                 } else {
                     profileStatus.textContent = "حالة الحساب: غير مشترك";
                 }
@@ -2188,8 +2201,7 @@
             if(qClaimBusy)qEpoch++;
             const desired=sectionName==='grading'?'grading':sectionName==='classes'?'classes':sectionName==='assistant'?qTab:sectionName==='examHistory'?'exam':null;
             if(qTrialSession&&qTrialSession.feature!==desired)qEndTrial();
-            if(sectionName==='examHistory'&&!qActive('exam')&&!qCanStart('exam')){showCustomMessage('السجل مقفل','فعّل الاشتراك لعرض سجل الأسئلة.','warning');return;}
-            if(sectionName==='examHistory'&&!qPaid()&&!qActive('exam')){showCustomMessage('السجل مقفل','ابدأ تجربة إنشاء الأسئلة أولاً.','warning');return;}
+            if(desired&&!qActive(desired)){if(sectionName==='examHistory'&&qCanStart('exam')){showCustomMessage('سجل الأسئلة','ابدأ تجربة إنشاء الأسئلة أولاً.','info');return;}qDenied(desired);return;}
             if(typeof qClose==='function')qClose();
             hideAllMainSections();
 
@@ -2229,10 +2241,10 @@
 
         window.handleFreeTrialButtonClick = function(){
             if(!currentTeacher)return;
-            if(qPaid()){showCustomMessage('اشتراكك مفعل','كل الميزات الأربع مفتوحة لك مدى الحياة.','success');return;}
-            if(currentTeacher.trialStatus==='rejected'||(currentTeacher.trialStatus==='pending'&&(Number(currentTeacher.trialRequestedAt)||0)<Date.now()-trialWeek)){showCustomMessage('انتهت المحاولة','سبق تقديم طلب التجربة لهذا الحساب.','info');return;}
-            if(currentTeacher.trialStatus==='pending'){showCustomMessage('الطلب قيد المراجعة','بانتظار موافقة الإدارة على التجارب الأربع.','info');return;}
-            if(qApproved()){showCustomMessage('التجارب المجانية',Object.keys(qFeatures).map(k=>qFeatures[k]+': '+(qUsed()[k]?'مستخدمة':'متاحة')).join(' | '),qRemaining()?'success':'warning');return;}
+            if(qPaid()){showCustomMessage('اشتراكك مفعل','كل يمكنك استخدام الميزات المفعلة في اشتراكك مدى الحياة.','success');return;}
+            if(currentTeacher.trialStatus==='rejected'){showCustomMessage('انتهت المحاولة','سبق تقديم طلب التجربة لهذا الحساب.','info');return;}
+            if(currentTeacher.trialStatus==='pending'){showCustomMessage('الطلب قيد المراجعة','بانتظار موافقة الإدارة على التجارب الثلاث.','info');return;}
+            if(qApproved()){showCustomMessage('التجارب المجانية',qTrialFeatures.map(k=>qFeatures[k]+': '+(qUsed()[k]?'مستخدمة':'متاحة')).join(' | '),qRemaining()?'success':'warning');return;}
             Q('freeTrialModal').classList.remove('hidden');
         };
 
@@ -2248,7 +2260,7 @@
             try {
                 const userRef = getUserDocRef(currentTeacher.email);
                 await runTransaction(db,async tx=>{const snap=await tx.get(userRef),u=snap.data();if(!u||qPaid(u)||qApproved(u)||u.trialRequestedAt>0||['pending','rejected'].includes(u.trialStatus))throw Error('الطلب غير متاح');tx.update(userRef,{trialStatus:'pending',trialRequestedAt:Date.now()});});
-                showCustomMessage("تم إرسال الطلب بنجاح", "تم إرسال طلبك للإدارة، انتظر الموافقة على التجارب الأربع.", "success");
+                showCustomMessage("تم إرسال الطلب بنجاح", "تم إرسال طلبك للإدارة، انتظر الموافقة على التجارب الثلاث.", "success");
             } catch (err) {
                 console.error("Trial request error:", err);
                 showCustomMessage("خطأ", "تعذر إرسال الطلب حالياً، حاول مرة أخرى.", "error");
@@ -2298,17 +2310,19 @@
                 }
 
                 const email=currentTeacher.email,name=currentTeacher.name,userRef=getUserDocRef(email);
-                await runTransaction(db,async tx=>{
+                const granted=await runTransaction(db,async tx=>{
                     const fresh=await tx.get(codeRef),user=await tx.get(userRef),v=fresh.data(),u=user.data();
                     if(!v||v.status==='disabled'||!u||u.activeDeviceFingerprint!==currentHardwareFingerprint)throw Error('الكود أو الجلسة غير صالحة.');
                     if(v.usedByEmail&&v.usedByEmail.toLowerCase()!==email.toLowerCase())throw Error('الكود مستخدم مسبقاً.');
-                    tx.update(codeRef,{status:'active',usedByEmail:email,usedByName:name,activatedAt:Date.now()});
-                    tx.update(userRef,{isSubscribed:true,subscriptionCode:rawCode});
+                    const already=v.status==='active';
+                    const flags={...qDefaultFlags(!already),...(already?(u.qdFeatures||v.qdFeatures||{}):{})};
+                    tx.update(codeRef,{status:'active',usedByEmail:email,usedByName:name,activatedAt:already?(v.activatedAt||Date.now()):Date.now(),qdFeatures:flags});
+                    tx.update(userRef,{isSubscribed:true,subscriptionCode:rawCode,qdFeatures:flags});return flags;
                 });
                 if(currentTeacher?.email!==email)return;
-                currentTeacher.isSubscribed=true;currentTeacher.subscriptionCode=rawCode;refreshAccountUI();
+                currentTeacher.isSubscribed=true;currentTeacher.subscriptionCode=rawCode;currentTeacher.qdFeatures=granted;refreshAccountUI();
                 closeSubscriptionModal();
-                showCustomMessage("تم تفعيل الاشتراك الدائم!", "مبارك لك! تم تفعيل كود الاشتراك بنجاح وفتحت الميزات الأربع لحسابك مدى الحياة.", "success");
+                showCustomMessage("تم تفعيل الاشتراك الدائم!", "مبارك لك! تم تفعيل كود الاشتراك بنجاح وتم تفعيل ميزات اشتراكك مدى الحياة.", "success");
             } catch (err) {
                 console.error("Code activation error:", err);
                 showCustomMessage("خطأ", "حدث خطأ أثناء التحقق من الكود، يرجى المحاولة مرة أخرى.", "error");
@@ -2443,50 +2457,14 @@
         // ============================================================================
         // 11. OWNER CONTROL PANEL (الطلبات المجانية + أكواد الاشتراك)
         // ============================================================================
-        const trialWeek=7*86400000;
         let refreshTrials=()=>{},trialLocalDecision=()=>{};
         function watchTrialRequests(){
-            const storageKey='qd.requests.'+appId+'.'+currentTeacher.email;
-            let cache={rows:[],requested:0,decided:0};
-            try{cache=JSON.parse(localStorage.getItem(storageKey))||cache;}catch{}
-            const rows=new Map((cache.rows||[]).map(u=>[u.email,u]));
-            let closed=false,loading=false,lastCheck=0;
-            function publish(){
-                if(closed)return;
-                for(const [email,u] of rows)if(u.trialRequestedAt<Date.now()-trialWeek)rows.delete(email);
-                allUsersCache=[...rows.values()].sort((a,b)=>(b.trialDecidedAt||b.trialRequestedAt)-(a.trialDecidedAt||a.trialRequestedAt));
-                try{localStorage.setItem(storageKey,JSON.stringify({...cache,rows:allUsersCache}));}catch{}
-                renderOwnerRequestsUI();
-            }
-            refreshTrials=async(force=false)=>{
-                publish();
-                if(loading||closed||(!force&&Date.now()-lastCheck<15000))return;
-                loading=true;
-                try{
-                    const cutoff=Date.now()-trialWeek;
-                    const end=getUsersCollection();
-                    const result=await Promise.all([
-                        getDocs(query(end,where('trialRequestedAt','>=',Math.max(cutoff,cache.requested||0)))),
-                        getDocs(query(end,where('trialDecidedAt','>=',Math.max(cutoff,cache.decided||0))))
-                    ]);
-                    if(closed)return;
-                    for(const snap of result)for(const d of snap.docs){
-                        const {email,name,trialStatus,trialRequestedAt,trialDecidedAt=0,qdTrialsUsed={}}=d.data();
-                        if((rows.get(email)?.trialDecidedAt||0)>trialDecidedAt)continue;
-                        rows.set(email,{email,name,trialStatus,trialRequestedAt,trialDecidedAt,qdTrialsUsed});
-                        cache.requested=Math.max(cache.requested||0,trialRequestedAt||0);
-                        cache.decided=Math.max(cache.decided||0,trialDecidedAt);
-                    }
-                    lastCheck=Date.now();publish();
-                }catch{if(!closed)showCustomMessage('طلبات التجربة','تعذرت مزامنة الطلبات. يمكنك إعادة التحديث.','warning');}
-                finally{loading=false;}
-            };
-            trialLocalDecision=(email,status,time)=>{
-                const old=rows.get(email);if(old){rows.set(email,{...old,trialStatus:status,trialDecidedAt:time});publish();}
-            };
-            const timer=setInterval(publish,60000);
-            unsubscribeOwnerUsers=()=>{closed=true;clearInterval(timer);refreshTrials=()=>{};trialLocalDecision=()=>{};};
-            refreshTrials();
+            let closed=false;const source=query(getUsersCollection(),where('trialRequestedAt','>',0));
+            function publish(snap){if(closed)return;allUsersCache=snap.docs.map(d=>d.data()).map(({email,name,trialStatus,trialRequestedAt,trialDecidedAt,qdTrialsUsed})=>({email,name,trialStatus,trialRequestedAt,trialDecidedAt,qdTrialsUsed}));renderOwnerRequestsUI();}
+            const unsub=onSnapshot(source,publish,e=>{if(!closed)console.error('Trial listener',e);});
+            refreshTrials=async()=>{try{publish(await getDocs(source));}catch(e){if(!closed)showCustomMessage('طلبات التجربة','تعذر تحديث الطلبات: '+e.message,'warning');}};
+            trialLocalDecision=(email,status,time)=>{allUsersCache=allUsersCache.map(u=>u.email===email?{...u,trialStatus:status,trialDecidedAt:time}:u);renderOwnerRequestsUI();};
+            unsubscribeOwnerUsers=()=>{closed=true;unsub();refreshTrials=()=>{};trialLocalDecision=()=>{};};
         }
         window.refreshTrialList=()=>refreshTrials(true);
         function startOwnerRealtimeListeners() {
@@ -2523,7 +2501,7 @@
             if (!currentTeacher || currentTeacher.email.toLowerCase() !== OWNER_EMAIL.toLowerCase()) return;
             hideAllMainSections();
             setOrangeTickerVisible(false);
-            document.getElementById('sectionOwnerRequests').classList.remove('hidden');refreshTrials();
+            document.getElementById('sectionOwnerRequests').classList.remove('hidden');
             renderOwnerRequestsUI();
             window.scrollTo({ top: 0, behavior: 'smooth' });
         };
@@ -2538,8 +2516,8 @@
         };
 
         function renderOwnerRequestsUI() {
-            const pendingUsers = allUsersCache.filter(u => u.trialStatus === 'pending');
-            const historyUsers = allUsersCache.filter(u => ['approved', 'rejected', 'used'].includes(u.trialStatus));
+            const pendingUsers = allUsersCache.filter(u => u.trialStatus === 'pending').sort((a,b)=>b.trialRequestedAt-a.trialRequestedAt);
+            const historyUsers = allUsersCache.filter(u => ['approved', 'rejected', 'used'].includes(u.trialStatus)).sort((a,b)=>(b.trialDecidedAt||b.trialRequestedAt)-(a.trialDecidedAt||a.trialRequestedAt));
 
             const count = pendingUsers.length;
             const c1 = document.getElementById('ownerPendingCounter');
@@ -2584,7 +2562,7 @@
 
             historyUsers.forEach(u => {
                 let badge = '';
-                if (qApproved(u)) badge = `<span class="px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 text-[10px] font-bold">تم القبول — المستخدم ${4-qRemaining(u)} من 4</span>`;
+                if (qApproved(u)) badge = `<span class="px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 text-[10px] font-bold">تم القبول — المستخدم ${3-qRemaining(u)} من 3</span>`;
                 else if (u.trialStatus === 'used') badge = '<span class="px-2 py-0.5 rounded-full bg-slate-100 text-slate-700 text-[10px] font-bold">أكمل المحاولة المجانية</span>';
                 else if (u.trialStatus === 'rejected') badge = '<span class="px-2 py-0.5 rounded-full bg-rose-100 text-rose-700 text-[10px] font-bold">مرفوض</span>';
 
@@ -2601,24 +2579,12 @@
             });
 
             container.innerHTML = html;
-            container.append(...Array.from(container.children).sort((a,b)=>Number(b.dataset.trialTime)-Number(a.dataset.trialTime)));
+            container.querySelectorAll("button[data-email]").forEach(b=>{if(qTrialDecisions.has(b.dataset.email)){b.disabled=true;b.textContent="جاري الحفظ…";}});
         }
 
-        window.ownerHandleTrialDecision = async function(teacherEmail, decision) {
-            try {
-                const userRef = getUserDocRef(teacherEmail), decidedAt=Date.now();
-                await runTransaction(db,async tx=>{
-                    const u=(await tx.get(userRef)).data();
-                    if(u?.trialStatus!=='pending'||u.trialRequestedAt<Date.now()-trialWeek)throw Error('انتهت صلاحية الطلب');
-                    tx.update(userRef,{trialStatus:decision,trialDecidedAt:decidedAt});
-                });trialLocalDecision(teacherEmail,decision,decidedAt);
-                // Owner actions update the realtime lists automatically; no confirmation dialog.
-
-            } catch (err) {
-                showCustomMessage('تعذر حفظ القرار',err.message,'warning');
-            }
-        };
-
+        const qTrialDecisions=new Set();
+        window.ownerHandleTrialDecision=async function(email,decision){if(currentTeacher?.email?.toLowerCase()!==OWNER_EMAIL.toLowerCase()||qTrialDecisions.has(email)||!['approved','rejected'].includes(decision))return;
+            qTrialDecisions.add(email);renderOwnerRequestsUI();try{const decided=await runTransaction(db,async tx=>{const ref=getUserDocRef(email),u=(await tx.get(ref)).data();if(!u)throw Error('الحساب غير موجود');if(u.trialStatus===decision)return u.trialDecidedAt||Date.now();if(u.trialStatus!=='pending')throw Error('تم اتخاذ قرار سابق');const t=Date.now();tx.update(ref,{trialStatus:decision,trialDecidedAt:t});return t;});trialLocalDecision(email,decision,decided);}catch(e){showCustomMessage('تعذر حفظ القرار',e.message,'warning');}finally{qTrialDecisions.delete(email);renderOwnerRequestsUI();}};
         window.generateNewSubscriptionCode = async function() {
             const chars = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
             let part1 = "", part2 = "";
@@ -2679,6 +2645,7 @@
                                 ${statusBadge}
                             </div>
                         </div>
+                        ${item.status==='active'?`<button class="qd-btn secondary w-full" data-code="${qEsc(item.code)}" onclick="ownerOpenFeatures(this.dataset.code)"><i class="fa-solid fa-sliders ml-1"></i> ميزات الأستاذ</button>`:''}
                         <div class="flex items-center gap-2 pt-2 border-t border-slate-100">
                             <button onclick="copySubscriptionCode('${escapeHtml(item.code)}')" class="flex-1 py-2 px-3 rounded-xl bg-teal-50 hover:bg-teal-100 text-teal-800 font-extrabold text-xs transition flex items-center justify-center gap-1.5">
                                 <i class="fa-regular fa-copy"></i>
@@ -2697,6 +2664,10 @@
             container.innerHTML = html;
         }
 
+        let qFeatureCode='',qFeatureBusy=false;
+        window.ownerCloseFeatures=()=>{if(!qFeatureBusy){Q('qdGateFeatures').classList.add('hidden');qFeatureCode='';}};
+        window.ownerOpenFeatures=async code=>{if(currentTeacher?.email?.toLowerCase()!==OWNER_EMAIL.toLowerCase())return;try{const c=(await getDoc(getCodeDocRef(code))).data();if(c?.status!=='active'||!c.usedByEmail)return;const u=(await getDoc(getUserDocRef(c.usedByEmail))).data();if(!u||u.subscriptionCode!==code)throw Error('الحساب غير مرتبط بالكود');if(currentTeacher?.email?.toLowerCase()!==OWNER_EMAIL.toLowerCase())return;qFeatureCode=code;const flags={...qDefaultFlags(false),...u.qdFeatures};Q('qdFeatureFields').innerHTML=`<p class="qd-muted">${qEsc(c.usedByName||c.usedByEmail)}</p>`+Object.keys(qFeatures).map(k=>`<label class="qd-check"><input type="checkbox" data-feature="${k}" ${flags[k]?'checked':''}> ${qFeatures[k]}</label>`).join('');Q('qdGateFeatures').classList.remove('hidden');}catch(e){showCustomMessage('تعذر جلب الميزات',e.message,'warning');}};
+        window.ownerSaveFeatures=async()=>{if(qFeatureBusy||!qFeatureCode||currentTeacher?.email?.toLowerCase()!==OWNER_EMAIL.toLowerCase())return;const code=qFeatureCode,flags=Object.fromEntries([...Q('qdFeatureFields').querySelectorAll('input')].map(x=>[x.dataset.feature,x.checked]));qFeatureBusy=true;Q('qdFeatureSave').disabled=true;try{await runTransaction(db,async tx=>{const ref=getCodeDocRef(code),c=(await tx.get(ref)).data();if(c?.status!=='active'||!c.usedByEmail)throw Error('الكود غير مفعل');const ur=getUserDocRef(c.usedByEmail),u=(await tx.get(ur)).data();if(!u?.isSubscribed||u.subscriptionCode!==code)throw Error('الاشتراك غير صالح');tx.update(ur,{qdFeatures:flags});tx.update(ref,{qdFeatures:flags});});Q('qdGateFeatures').classList.add('hidden');qFeatureCode='';showCustomMessage('تم الحفظ','تم تحديث ميزات الأستاذ.','success');}catch(e){showCustomMessage('تعذر حفظ الميزات',e.message,'warning');}finally{qFeatureBusy=false;Q('qdFeatureSave').disabled=false;}};
         window.copySubscriptionCode = function(codeStr) {
             allowInternalCopy = true;
             const tempInput = document.createElement('textarea');
@@ -3789,7 +3760,8 @@
             const sheet = document.getElementById('printableExamSheet');
             if (!viewport || !scaleContainer || !sheet) return;
 
-            const availableWidth = viewport.clientWidth - 16;
+            if(!viewport.clientWidth)return;
+            const availableWidth = Math.max(1,viewport.clientWidth - 16);
             const sheetNaturalWidth = 794;
             const scale = Math.min(1, availableWidth / sheetNaturalWidth);
 
@@ -3860,9 +3832,27 @@
             Promise.all([...root.querySelectorAll('img')].map(img=>img.decode().catch(()=>{}))).then(()=>{qFitExamPages();adjustA4PreviewScale();});
             if(document.fonts?.ready)document.fonts.ready.then(()=>{qFitExamPages();adjustA4PreviewScale();});
         }
-        function qFitExamPages(){const root=Q('printableExamSheet');for(const page of root.querySelectorAll('[data-q-page]')){const inner=page.firstElementChild;inner.style.transform='none';inner.style.width='100%';inner.style.flexShrink='0';const cs=getComputedStyle(page),avail=page.clientHeight-parseFloat(cs.paddingTop)-parseFloat(cs.paddingBottom);const natural=inner.scrollHeight;if(natural>avail+1){inner.style.transform=`scale(${avail/natural})`;inner.style.transformOrigin='top center';}}}
-        async function qCaptureExamPages(){const root=Q('printableExamSheet'),sc=Q('a4ScaleContainer'),vp=Q('a4PreviewViewport'),old=[sc.style.transform,vp.style.height,vp.style.overflow];try{sc.style.transform='none';vp.style.height='auto';vp.style.overflow='visible';if(document.fonts?.ready)await document.fonts.ready;await Promise.all([...root.querySelectorAll('img')].map(x=>x.decode().catch(()=>{})));qFitExamPages();await new Promise(r=>requestAnimationFrame(r));const canvases=[];for(const page of root.querySelectorAll('[data-q-page]'))canvases.push(await html2canvas(page,{scale:2,width:794,height:1122,backgroundColor:'#fff',logging:false,useCORS:true}));return canvases;}finally{[sc.style.transform,vp.style.height,vp.style.overflow]=old;}}
-        async function qDownloadMultiExam(format){const btn=Q(format==='pdf'?'btnDownloadPdf':'btnDownloadImg');btn.disabled=true;try{const cs=await qCaptureExamPages();if(format==='pdf'){const {jsPDF}=window.jspdf,pdf=new jsPDF({format:'a4',unit:'mm',compress:true});cs.forEach((c,i)=>{if(i)pdf.addPage();pdf.addImage(c.toDataURL('image/jpeg',.96),'JPEG',0,0,210,297);});showRealDownloadLinks(pdf.output('blob'),'اسئلة_'+Date.now()+'.pdf');}else{const out=document.createElement('canvas'),scale=Math.min(1,15000/(cs.length*cs[0].height),Math.sqrt(24000000/(cs.length*cs[0].width*cs[0].height)));out.width=Math.round(cs[0].width*scale);out.height=Math.round(cs.length*cs[0].height*scale);const ctx=out.getContext('2d');ctx.fillStyle='#fff';ctx.fillRect(0,0,out.width,out.height);cs.forEach((c,i)=>ctx.drawImage(c,0,i*c.height*scale,out.width,c.height*scale));showRealDownloadLinks(await canvasAsBlob(out),'اسئلة_'+Date.now()+'.png');}}catch(e){showCustomMessage('تعذر التصدير',e.message,'error');}finally{btn.disabled=false;}}
+        function qFitExamPages(){const root=Q('printableExamSheet');for(const page of root.querySelectorAll('[data-q-page]')){const inner=page.firstElementChild;inner.style.transform='none';inner.style.width='100%';inner.style.flexShrink='0';const cs=getComputedStyle(page),avail=page.clientHeight-parseFloat(cs.paddingTop)-parseFloat(cs.paddingBottom);inner.style.minHeight=avail+'px';const natural=inner.scrollHeight;const ratio=Math.min(1,avail/Math.max(1,natural));inner.style.transformOrigin='top center';if(ratio<1)inner.style.transform=`scale(${ratio})`;}}
+        const qFrame=()=>new Promise(r=>requestAnimationFrame(r));
+        async function qWaitArtwork(el){const fonts=new Set([...el.querySelectorAll('*')].filter(n=>n.childNodes.length).map(n=>{const st=getComputedStyle(n);return `${st.fontStyle} ${st.fontWeight} ${st.fontSize} ${st.fontFamily}`;}));if(document.fonts){await Promise.all([...fonts].map(f=>document.fonts.load(f,'العربية 123 ABC').catch(()=>[])));await document.fonts.ready;}await Promise.all([...el.querySelectorAll('img')].map(async img=>{if(img.decode)await img.decode();else if(!img.complete)await new Promise((resolve,reject)=>{img.onload=resolve;img.onerror=reject;});if(!img.naturalWidth)throw Error('تعذر تحميل صورة في الورقة');}));await qFrame();}
+        function qNativeTextRuns(el){const bounds=el.getBoundingClientRect(),walker=document.createTreeWalker(el,NodeFilter.SHOW_TEXT),runs=[];let node;const seg=typeof Intl.Segmenter==='function'?new Intl.Segmenter(undefined,{granularity:'grapheme'}):null;
+            while(node=walker.nextNode()){const value=node.nodeValue;if(!value?.trim())continue;const parent=node.parentElement,cs=getComputedStyle(parent);if(cs.display==='none'||cs.visibility==='hidden'||!parent.getClientRects().length)continue;
+                let chars;if(seg)chars=[...seg.segment(value)].map(x=>[x.index,x.segment]);else{let pos=0;chars=Array.from(value,c=>{const r=[pos,c];pos+=c.length;return r;});}const range=document.createRange();let line=null;
+                function flush(){if(line?.text.trim()){runs.push({...line,style:{fontStyle:cs.fontStyle,fontWeight:cs.fontWeight,fontSize:cs.fontSize,fontFamily:cs.fontFamily,color:cs.color,direction:cs.direction,underline:cs.textDecorationLine.includes('underline')||!!parent.closest('.underline')}});}line=null;}
+                for(const [i,ch] of chars){if(ch==='\n'||ch==='\r'){flush();continue;}range.setStart(node,i);range.setEnd(node,i+ch.length);const rect=range.getBoundingClientRect();if(rect.height===0)continue;const top=rect.top-bounds.top,bottom=rect.bottom-bounds.top,left=rect.left-bounds.left,right=rect.right-bounds.left;
+                    if(line&&Math.abs(top-line.top)>Math.max(2,rect.height*.32))flush();if(!line)line={text:'',top,bottom,left,right};line.text+=ch;line.left=Math.min(line.left,left);line.right=Math.max(line.right,right);line.top=Math.min(line.top,top);line.bottom=Math.max(line.bottom,bottom);
+                }flush();
+            }return runs;
+        }
+        function qPaintNativeRuns(canvas,runs,scale){const ctx=canvas.getContext('2d');ctx.save();ctx.scale(scale,scale);ctx.textAlign='left';ctx.textBaseline='alphabetic';for(const r of runs){const st=r.style;ctx.font=`${st.fontStyle} ${st.fontWeight} ${st.fontSize} ${st.fontFamily}`;ctx.direction=st.direction;ctx.fillStyle=st.color;const m=ctx.measureText(r.text),size=parseFloat(st.fontSize),ascent=m.fontBoundingBoxAscent??size*.8,descent=m.fontBoundingBoxDescent??size*.2;const baseline=(r.top+r.bottom+ascent-descent)/2;const available=Math.max(1,r.right-r.left);ctx.fillText(r.text,r.left,baseline,available+0.5);if(st.underline){ctx.strokeStyle=st.color;ctx.lineWidth=Math.max(1,size/16);ctx.beginPath();ctx.moveTo(r.left,baseline+size*.13);ctx.lineTo(r.right,baseline+size*.13);ctx.stroke();}}ctx.restore();}
+        async function qCaptureExamPages(){if(typeof html2canvas!=='function')throw Error('تعذر تحميل مكتبة التصدير');const root=Q('printableExamSheet'),stage=document.createElement('div');stage.id='qdNativeExport';stage.style.cssText='position:fixed;left:0;top:0;width:794px;z-index:-2147483647;pointer-events:none;direction:ltr;background:#fff';document.body.append(stage);const results=[];
+            try{for(const source of root.querySelectorAll('[data-q-page]')){const page=source.cloneNode(true);stage.replaceChildren(page);page.style.cssText='width:794px;min-width:794px;max-width:794px;height:auto;min-height:1122px;margin:0;overflow:visible;box-shadow:none;transform:none;';const inner=page.firstElementChild;inner.style.cssText='width:100%;min-width:0;min-height:1070px;flex:none;transform:none;';await qWaitArtwork(page);const cs=getComputedStyle(page);const avail=1122-parseFloat(cs.paddingTop)-parseFloat(cs.paddingBottom)-parseFloat(cs.borderTopWidth)-parseFloat(cs.borderBottomWidth);inner.style.minHeight=avail+'px';await qFrame();const height=Math.ceil(Math.max(page.getBoundingClientRect().height,page.scrollHeight+parseFloat(cs.borderTopWidth)+parseFloat(cs.borderBottomWidth)));page.style.height=height+'px';await qFrame();const runs=qNativeTextRuns(page);if(runs.some(r=>r.left<0||r.right>795||r.bottom>height+2))throw Error('بعض النصوص تجاوزت حدود الورقة. قلل حجم الخط أو أضف صفحة ثانية.');const scale=Math.min(2.5,Math.sqrt(12500000/(794*height)));if(scale<0.65)throw Error('الورقة طويلة جداً. فعّل الصفحة الثانية أو اختصر الأسئلة.');
+                const shot=await html2canvas(page,{scale,width:794,height,windowWidth:document.documentElement.clientWidth,scrollX:0,scrollY:0,backgroundColor:'#fff',logging:false,useCORS:true,onclone:doc=>{const cloned=doc.querySelector('#qdNativeExport [data-q-page]');if(!cloned)return;const nodes=[cloned,...cloned.querySelectorAll('*')];for(const n of nodes){const st=doc.defaultView.getComputedStyle(n);for(const side of ['Top','Right','Bottom','Left'])n.style['border'+side+'Color']=st['border'+side+'Color'];}for(const n of nodes){n.style.setProperty('color','transparent','important');n.style.setProperty('text-decoration-color','transparent','important');n.style.setProperty('text-shadow','none','important');}}});qPaintNativeRuns(shot,runs,scale);
+                const out=document.createElement('canvas');out.width=1985;out.height=2805;const ctx=out.getContext('2d');ctx.fillStyle='#fff';ctx.fillRect(0,0,out.width,out.height);ctx.imageSmoothingEnabled=true;ctx.imageSmoothingQuality='high';const pad=height>1122?16:0,ratio=Math.min((out.width-pad*2)/shot.width,(out.height-pad*2)/shot.height);const w=shot.width*ratio,h=shot.height*ratio;ctx.drawImage(shot,(out.width-w)/2,pad,w,h);if(height>1122){ctx.strokeStyle='#1e293b';ctx.lineWidth=3;ctx.strokeRect(2,2,out.width-4,out.height-4);}results.push(out);shot.width=1;shot.height=1;}
+                if(!results.length)throw Error('لا توجد ورقة للتصدير');return results;
+            }finally{stage.remove();}}
+        
+        async function qDownloadMultiExam(format){const btn=Q(format==='pdf'?'btnDownloadPdf':'btnDownloadImg');btn.disabled=true;try{const cs=await qCaptureExamPages();if(format==='pdf'){const {jsPDF}=window.jspdf,pdf=new jsPDF({format:'a4',unit:'mm',compress:true});cs.forEach((c,i)=>{if(i)pdf.addPage();pdf.addImage(c.toDataURL('image/png'),'PNG',0,0,210,297,undefined,'FAST');});showRealDownloadLinks(pdf.output('blob'),'اسئلة_'+Date.now()+'.pdf');}else{const out=document.createElement('canvas'),scale=Math.min(1,15000/(cs.length*cs[0].height),Math.sqrt(24000000/(cs.length*cs[0].width*cs[0].height)));out.width=Math.round(cs[0].width*scale);out.height=Math.round(cs.length*cs[0].height*scale);const ctx=out.getContext('2d');ctx.fillStyle='#fff';ctx.fillRect(0,0,out.width,out.height);cs.forEach((c,i)=>ctx.drawImage(c,0,i*c.height*scale,out.width,c.height*scale));showRealDownloadLinks(await canvasAsBlob(out),'اسئلة_'+Date.now()+'.png');}}catch(e){showCustomMessage('تعذر التصدير',e.message,'error');}finally{btn.disabled=false;}}
 
         function renderPrintablePage(data, sheet) {
             const isRtl = data.dir === 'rtl';
@@ -4018,7 +4008,7 @@
                     <div class="flex flex-col justify-center py-2 ${q.font}" style="color: ${q.color}; flex: ${blockFlexWeight} 1 0%;">
                         ${sectionHeadingHtml}
                         <div class="flex items-start justify-between gap-4">
-                            <div class="flex-1">
+                            <div class="flex-1 min-w-0">
                                 <div class="flex items-start gap-1 font-extrabold">
                                     <span class="shrink-0" style="font-size:${mainFontSize};">${qNumStr}</span>
                                     <div class="flex-1 min-w-0" style="overflow-wrap:anywhere;">${richQuestionHtml}</div>
@@ -4286,7 +4276,7 @@
         function qLoad(){return !!currentTeacher&&qAllowed()&&qAccount===qKey();}
         function qCheckSize(u,next){const bytes=new Blob([JSON.stringify({...u,qdRecords:next})]).size;if(bytes>850000)throw Error('مساحة حساب Firebase غير كافية لحفظ هذه البيانات. احذف عناصر غير لازمة من السجل أو الشعب.');}
         async function qEdit(fn){if(!qLoad()||qWriteBusy)return false;const email=currentTeacher.email,key=qAccount,epoch=qEpoch,feature=Q('sectionClasses').classList.contains('hidden')?qTab:'classes';qWriteBusy=true;
-            try{const data=await runTransaction(db,async tx=>{const ref=getUserDocRef(email),snap=await tx.get(ref),u=snap.data();if(!u||u.activeDeviceFingerprint!==currentHardwareFingerprint||(!qPaid(u)&&!qApproved(u)))throw Error('صلاحية الحساب غير متاحة.');const next=JSON.parse(JSON.stringify(qValid(u.qdRecords)?u.qdRecords:qState));fn(next);qCheckSize(u,next);tx.update(ref,{qdRecords:next});return next;});
+            try{const data=await runTransaction(db,async tx=>{const ref=getUserDocRef(email),snap=await tx.get(ref),u=snap.data();if(!u||u.activeDeviceFingerprint!==currentHardwareFingerprint||!qActive(feature,u))throw Error('صلاحية الحساب غير متاحة.');const next=JSON.parse(JSON.stringify(qValid(u.qdRecords)?u.qdRecords:qState));fn(next);qCheckSize(u,next);tx.update(ref,{qdRecords:next});return next;});
                 if(currentTeacher?.email!==email||qAccount!==key||qEpoch!==epoch||!qActive(feature))return false;qState=data;currentTeacher.qdRecords=data;qSyncError='';return true;
             }catch(e){showCustomMessage('لم يتم الحفظ',e.message||'تحقق من الاتصال وحاول مرة أخرى.','error');return false;}finally{qWriteBusy=false;}}
         function qLoadingView(){return '<div class="qd-empty"><i class="fa-solid fa-spinner fa-spin"></i> جاري جلب سجلات الحساب...</div>';}
@@ -4299,7 +4289,7 @@
         function qGradeText(g){return !g?'—':g.max==null?String(g.score):`${g.score} / ${g.max}`;}
         function qModal(title,html){if(!qAllowed())return;Q('qdModalTitle').textContent=title;Q('qdModalBody').innerHTML=html;Q('qdModal').classList.remove('hidden');}
         window.qClose=()=>{Q('qdModal').classList.add('hidden');Q('qdModalBody').innerHTML='';};
-        function qClear(){clearGrading();allUsersCache=[];qEndTrial();qLoading=null;qSyncError='';window.qClose();qAccount='';qTab='board';questionsList=[];currentEditingHistoryId=null;qState={classes:[],plans:[]};qClassId='';qStudentId='';qBoard=[];qBoardOwner='';Q('sectionClasses').innerHTML='';Q('qdAssistantContent').innerHTML='';}
+        function qClear(){Q('qdGate').classList.add('hidden');Q('qdGateFeatures').classList.add('hidden');clearGrading();allUsersCache=[];qEndTrial();qLoading=null;qSyncError='';window.qClose();qAccount='';qTab='board';questionsList=[];currentEditingHistoryId=null;qState={classes:[],plans:[]};qClassId='';qStudentId='';qBoard=[];qBoardOwner='';Q('sectionClasses').innerHTML='';Q('qdAssistantContent').innerHTML='';}
         function qNotice(){return '<p class="qd-sync"><i class="fa-solid fa-cloud"></i> تحفظ سجلاتك في حسابك عند نجاح الحفظ.</p>';}
         async function qRenderClasses(){const host=Q('sectionClasses');if(!qActive('classes')){host.innerHTML=qLockCard('classes');return;}if(!qLoad()){host.innerHTML=qLoadingView();if(!(await qPrepare())){if(currentTeacher&&qActive('classes')&&!host.classList.contains('hidden'))host.innerHTML=qLoadError('classes');return;}if(host.classList.contains('hidden')||!qActive('classes'))return;}
             const c=qClass();if(!c){const count=qState.classes.reduce((n,x)=>n+x.students.length,0);host.innerHTML=`<div class="qd-hero"><span class="qd-eyebrow">مساحتك التعليمية</span><h2>إدارة الشعب</h2><p>${qState.classes.length} شعبة • ${count} طالب</p></div><div class="flex items-center justify-between gap-2"><div>${qNotice()}</div>${qBtn('<i class="fa-solid fa-plus"></i> إنشاء شعبة','qClassForm()')}</div><div class="qd-class-grid">${qState.classes.map(x=>`<article class="qd-class-card"><div class="qd-class-top"><span class="qd-choice-icon"><i class="fa-solid fa-users"></i></span><div class="min-w-0 flex-1"><h3>${qEsc(x.name)}</h3><p>${qEsc(x.grade)} • ${qEsc(x.subject)}</p></div></div><div class="qd-class-body"><p class="qd-muted"><i class="fa-solid fa-school"></i> ${qEsc(x.school)}</p><div class="qd-class-meta"><div><small>الطلاب</small><b>${x.students.length} طالب</b></div><div><small>العام الدراسي</small><b>${qEsc(x.year)}</b></div></div><div class="qd-card-actions">${qBtn('فتح الشعبة',`qOpenClass('${x.id}')`)}<button class="qd-icon-btn" title="تعديل الشعبة" aria-label="تعديل الشعبة" onclick="qClassForm('${x.id}')"><i class="fa-solid fa-pen"></i></button><button class="qd-icon-btn danger" title="حذف الشعبة" aria-label="حذف الشعبة" onclick="qDeleteClass('${x.id}')"><i class="fa-solid fa-trash"></i></button></div></div></article>`).join('')}</div>${!qState.classes.length?'<div class="qd-empty"><i class="fa-solid fa-users text-3xl mb-3 text-teal-700"></i><p>أنشئ شعبتك الأولى وابدأ بإضافة الطلاب والدرجات.</p></div>':''}`;return;}
@@ -4326,7 +4316,7 @@
         function qTable(headers,rows){return `<table class="qd-print-table"><thead><tr>${headers.map(x=>`<th>${qEsc(x)}</th>`).join('')}</tr></thead><tbody>${rows.map(r=>`<tr>${r.map(x=>`<td>${qEsc(x)}</td>`).join('')}</tr>`).join('')}</tbody></table>`;}
         function qPage(title,subtitle,body){return `<div class="qd-print-page" dir="rtl"><h1>${qEsc(title)}</h1><p>${qEsc(subtitle)}</p>${body}<footer>الاستاذ قدوة</footer></div>`;}
         async function qRenderPages(pages,format,name,target='qdDownload'){if(!qAllowed()||qBusy)return;qBusy=true;const owner=qAccount;const host=Q('qdExportStage');try{host.innerHTML=pages.join('');if(document.fonts?.ready)await document.fonts.ready;const canvases=[];for(const el of host.children){await Promise.all([...el.querySelectorAll('img')].map(x=>x.decode().catch(()=>{})));canvases.push(await html2canvas(el,{scale:1.6,backgroundColor:'#fff',logging:false,useCORS:true}));}if(qAllowed()&&qAccount===owner)await qExportCanvases(canvases,format,name,target);}catch(e){showCustomMessage('تعذّر التصدير',e.message,'error');}finally{host.innerHTML='';qBusy=false;}}
-        async function qExportCanvases(cs,format,name,target){if(!cs.length)return;let blob;if(format==='pdf'){const {jsPDF}=window.jspdf;const pdf=new jsPDF({unit:'mm',format:'a4',orientation:cs[0].width>cs[0].height?'landscape':'portrait',compress:true});cs.forEach((c,i)=>{if(i)pdf.addPage('a4',c.width>c.height?'landscape':'portrait');const w=pdf.internal.pageSize.getWidth(),h=pdf.internal.pageSize.getHeight(),s=Math.min(w/c.width,h/c.height);pdf.addImage(c.toDataURL('image/jpeg',.94),'JPEG',(w-c.width*s)/2,0,c.width*s,c.height*s);});blob=pdf.output('blob');}else{const joined=document.createElement('canvas');const w=Math.max(...cs.map(c=>c.width)),h=cs.reduce((a,c)=>a+c.height,0);const scale=Math.min(1,15000/h,Math.sqrt(24000000/(w*h)));joined.width=Math.max(1,Math.round(w*scale));joined.height=Math.max(1,Math.round(h*scale));const ctx=joined.getContext('2d');ctx.fillStyle='#fff';ctx.fillRect(0,0,joined.width,joined.height);let y=0;for(const c of cs){ctx.drawImage(c,0,y,c.width*scale,c.height*scale);y+=c.height*scale;}blob=await canvasAsBlob(joined);}qDownload(blob,name+'.'+format,target);if(target==='qdBoardDownload'&&!qPaid()&&qTrialSession?.feature==='board')qTrialSession.boardExported=true;}
+        async function qExportCanvases(cs,format,name,target){if(!cs.length)return;let blob;if(format==='pdf'){const {jsPDF}=window.jspdf;const pdf=new jsPDF({unit:'mm',format:'a4',orientation:cs[0].width>cs[0].height?'landscape':'portrait',compress:true});cs.forEach((c,i)=>{if(i)pdf.addPage('a4',c.width>c.height?'landscape':'portrait');const w=pdf.internal.pageSize.getWidth(),h=pdf.internal.pageSize.getHeight(),s=Math.min(w/c.width,h/c.height);pdf.addImage(c.toDataURL('image/jpeg',.94),'JPEG',(w-c.width*s)/2,0,c.width*s,c.height*s);});blob=pdf.output('blob');}else{const joined=document.createElement('canvas');const w=Math.max(...cs.map(c=>c.width)),h=cs.reduce((a,c)=>a+c.height,0);const scale=Math.min(1,8192/h,Math.sqrt(12000000/(w*h)));joined.width=Math.max(1,Math.round(w*scale));joined.height=Math.max(1,Math.round(h*scale));const ctx=joined.getContext('2d');ctx.fillStyle='#fff';ctx.fillRect(0,0,joined.width,joined.height);let y=0;for(const c of cs){ctx.drawImage(c,0,y,c.width*scale,c.height*scale);y+=c.height*scale;}blob=await canvasAsBlob(joined);}qDownload(blob,name+'.'+format,target);if(target==='qdBoardDownload'&&!qPaid()&&qTrialSession?.feature==='board')qTrialSession.boardExported=true;}
         function qDownload(blob,name,target){const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download=name;a.textContent='اضغط هنا لتنزيل '+name;a.className='qd-btn';const container=Q(target);if(container){container.replaceChildren(a);}else{document.body.appendChild(a);}a.click();if(!container)a.remove();setTimeout(()=>URL.revokeObjectURL(url),300000);}
         window.qPrintGrades=(one,format)=>{const c=qClass(),s=qStudent();const indices=[...document.querySelectorAll('.qd-grade-choice:checked')].map(x=>Number(x.value));if(!indices.length)return alert('اختر نوع درجة واحداً على الأقل');const subtitle=[c.school,c.grade,c.name,c.subject,c.year,c.teacher].join(' | ');let pages=[];if(one){pages=[qPage('كشف درجات '+s.name,subtitle,qTable(['نوع الدرجة','الدرجة'],indices.map(i=>[qTypes[i],qGradeText(s.grades[i])])) )];}else{const all=qSorted(c);for(let j=0;j<Math.max(1,all.length);j+=22){pages.push(qPage('كشف درجات الشعبة',subtitle,qTable(['ت','اسم الطالب',...indices.map(i=>qTypes[i])],all.slice(j,j+22).map((s,k)=>[j+k+1,s.name,...indices.map(i=>qGradeText(s.grades[i]))]))));}}qRenderPages(pages,format,one?'درجات الطالب':'درجات الشعبة');};
         // Annual planner: allocate actual teaching days, weighted topics, reserved review and breaks.
@@ -4336,25 +4326,35 @@
             if(!await qPrepare() || Q('sectionAssistant').classList.contains('hidden'))return;
             qRenderBoard();
         }
-        function qRenderBoard(){Q('qdAssistantContent').innerHTML=qPanel('السبورة الذكية',`<p class="qd-muted">صوّر السبورة أو اختر صوراً. حدّد زواياها يدوياً عند الحاجة ثم اختر نمط التنظيف. تبقى الكتابة والرسومات الأصلية، ولا تتحول إلى نص Word قابل للتحرير.</p><label class="qd-label">عنوان الملزمة<input class="qd-input" id="qbTitle" value="${qEsc(qBoard.title||'')}" oninput="qBoardTitle(this.value)"></label><label class="qd-label">رفع صور السبورة<input type="file" accept="image/*" multiple class="qd-input" onchange="qBoardAdd(this)"></label><label class="qd-label">تصوير السبورة<input type="file" accept="image/*" capture="environment" class="qd-input" onchange="qBoardAdd(this)"></label><div id="qbList">${qBoard.map((b,i)=>`<div class="qd-panel"><img src="${b.output||b.src}" class="w-full rounded-lg border border-slate-200" alt="السبورة ${i+1}"><div class="qd-actions">${qBtn('قص وتصحيح وتنظيف',`qBoardEdit(${i})`)}${qBtn('↑',`qBoardMove(${i},-1)`,'secondary')}${qBtn('↓',`qBoardMove(${i},1)`,'secondary')}${qBtn('حذف',`qBoardRemove(${i})`,'danger')}</div></div>`).join('')}</div><div class="qd-actions">${qBtn('إنشاء PDF','qBoardPrint(\'pdf\')')}${qBtn('إنشاء صورة','qBoardPrint(\'png\')','secondary')}</div><div id="qdBoardDownload"></div>`);}
+        function qRenderBoard(){Q('qdAssistantContent').innerHTML=`<button class="qd-btn secondary mb-3" onclick="showSection('examTypes')">رجوع إلى الرئيسية</button><div class="qd-hero mb-3"><span class="qd-eyebrow">استوديو السبورة</span><h2>حوّل شرحك إلى ملزمة</h2><p>تصحيح المنظور، إزالة الظلال، تحسين وضوح الكتابة، وتصدير صفحات A4.</p></div>`+qPanel('إعداد الملزمة',`<label class="qd-label">عنوان الملزمة<input class="qd-input" id="qbTitle" value="${qEsc(qBoard.title||'')}" oninput="qBoardTitle(this.value)"></label><div class="qd-board-tools"><label class="qd-btn cursor-pointer"><i class="fa-solid fa-images ml-1"></i> إضافة صور<input type="file" accept="image/*" multiple class="sr-only" onchange="qBoardAdd(this)"></label><label class="qd-btn secondary cursor-pointer"><i class="fa-solid fa-camera ml-1"></i> تصوير<input type="file" accept="image/*" capture="environment" class="sr-only" onchange="qBoardAdd(this)"></label></div><p class="qd-muted">${qBoard.length} من 20 صفحة • الصور الأصلية محفوظة أثناء الجلسة.</p><div id="qbList">${qBoard.map((b,i)=>`<div class="qd-panel"><div class="flex justify-between items-center"><b>صفحة ${i+1}</b><small class="qd-muted">${b.mode==='original'?'أصلية':'محسّنة'}</small></div><img src="${b.output||b.src}" class="qd-board-preview" alt="السبورة ${i+1}"><div class="qd-actions">${qBtn('تحرير دقيق',`qBoardEdit(${i})`)}${qBtn('↑',`qBoardMove(${i},-1)`,'secondary')}${qBtn('↓',`qBoardMove(${i},1)`,'secondary')}${qBtn('الأصل',`qBoardRestore(${i})`,'secondary')}${qBtn('حذف',`qBoardRemove(${i})`,'danger')}</div></div>`).join('')||'<div class="qd-empty">أضف صورة لبدء المعالجة.</div>'}</div><div class="qd-actions">${qBtn('تصدير PDF','qBoardPrint(\'pdf\')')}${qBtn('تصدير صورة','qBoardPrint(\'png\')','secondary')}</div><div id="qdBoardDownload"></div>`);}
+        window.qBoardRestore=i=>{if(!qActive('board')||!qBoard[i])return;const b=qBoard[i];Object.assign(b,{output:b.src,mode:'original',points:null,rotation:0,contrast:1.15,brightness:0,shadow:true});qRenderBoard();};
         window.qBoardTitle=v=>qBoard.title=v;
         function qImage(src){return new Promise((res,rej)=>{const img=new Image();img.onload=()=>res(img);img.onerror=()=>rej(Error('الصورة غير مدعومة'));img.src=src;});}
-        window.qBoardAdd=async input=>{if(!qActive('board'))return;if(!qPaid()&&qTrialSession?.boardExported){input.value='';return alert('التجربة تشمل ملزمة واحدة.');}const key=qAccount;for(const file of [...input.files]){if(qBoard.length>=20)break;try{const url=URL.createObjectURL(file);let img;try{img=await qImage(url);}finally{URL.revokeObjectURL(url);}if(!qAllowed()||qAccount!==key)return;const c=document.createElement('canvas'),s=Math.min(1,1800/Math.max(img.width,img.height));c.width=Math.round(img.width*s);c.height=Math.round(img.height*s);c.getContext('2d').drawImage(img,0,0,c.width,c.height);const src=c.toDataURL('image/jpeg',.92),ctx=c.getContext('2d'),pixels=ctx.getImageData(0,0,c.width,c.height);for(let j=0;j<pixels.data.length;j+=4){for(let k=0;k<3;k++){pixels.data[j+k]=Math.max(0,Math.min(255,(pixels.data[j+k]-160)*1.25+180));}}ctx.putImageData(pixels,0,0);qBoard.push({src,output:c.toDataURL('image/jpeg',.95),mode:'color'});}catch(e){showCustomMessage('صورة غير مدعومة',file.name,'warning');}}input.value='';if(qTab==='board')qRenderBoard();};
+        let qBoardImporting=false;
+        window.qBoardAdd=async input=>{if(!qActive('board')||qBoardImporting)return;if(!qPaid()&&qTrialSession?.boardExported){input.value='';return alert('التجربة تشمل ملزمة واحدة.');}const files=[...input.files],key=qAccount;qBoardImporting=true;try{for(const file of files){if(qBoard.length>=20){showCustomMessage('حد الصفحات','يمكن إضافة 20 صورة لكل ملزمة.','info');break;}try{const url=URL.createObjectURL(file);let img;try{img=await qImage(url);}finally{URL.revokeObjectURL(url);}if(!qAllowed()||qAccount!==key)return;const c=document.createElement('canvas'),s=Math.min(1,2800/Math.max(img.width,img.height));c.width=Math.max(1,Math.round(img.width*s));c.height=Math.max(1,Math.round(img.height*s));const ctx=c.getContext('2d');ctx.imageSmoothingQuality='high';ctx.fillStyle='#fff';ctx.fillRect(0,0,c.width,c.height);ctx.drawImage(img,0,0,c.width,c.height);const src=c.toDataURL('image/jpeg',.96);qBoard.push({src,output:src,mode:'original',contrast:1.15,brightness:0,shadow:true,rotation:0});}catch(e){showCustomMessage('صورة غير مدعومة',file.name+' • '+e.message,'warning');}await qFrame();}}finally{input.value='';qBoardImporting=false;if(qAllowed()&&qTab==='board')qRenderBoard();}};
+        
         window.qBoardRemove=i=>{if(!qActive('board'))return;qBoard.splice(i,1);qRenderBoard();};window.qBoardMove=(i,d)=>{if(!qActive('board'))return;if(i+d<0||i+d>=qBoard.length)return;[qBoard[i],qBoard[i+d]]=[qBoard[i+d],qBoard[i]];qRenderBoard();};
-        let qbPoints=[],qbIndex=0,qbImage=null;
-        window.qBoardEdit=async i=>{if(!qActive('board'))return;qbIndex=i;qbImage=await qImage(qBoard[i].src);qbPoints=qBoard[i].points?.map(p=>[...p])||[];qModal('ضبط صورة السبورة',`<p class="qd-muted">اضغط على الزوايا بالترتيب: أعلى اليسار، أعلى اليمين، أسفل اليمين، أسفل اليسار. إذا لم تحدد زوايا ستستخدم الصورة كاملة.</p><canvas id="qbCanvas" style="width:100%;height:auto;touch-action:none;border:1px solid #cbd5e1" onclick="qBoardPoint(event)"></canvas>${qBtn('إعادة تحديد الزوايا','qBoardReset()','secondary')}<label class="qd-label">نمط التنظيف<select id="qbMode" class="qd-input"><option value="original">الألوان الأصلية</option><option value="color">تنظيف وإبراز الألوان</option><option value="gray">أبيض وأسود عالي التباين</option><option value="invert">سبورة داكنة إلى ورقة بيضاء</option></select></label><label class="qd-label">درجة التباين<input id="qbContrast" type="range" min="1" max="3" step="0.1" value="1.5"></label>${qBtn('تطبيق المعالجة','qBoardApply()')}`);Q('qbMode').value=qBoard[i].mode||'color';qbDraw();};
-        function qbDraw(){const c=Q('qbCanvas'),s=Math.min(1,850/Math.max(qbImage.width,qbImage.height));c.width=Math.round(qbImage.width*s);c.height=Math.round(qbImage.height*s);const ctx=c.getContext('2d');ctx.drawImage(qbImage,0,0,c.width,c.height);ctx.strokeStyle='#ef4444';ctx.fillStyle='#ef4444';ctx.lineWidth=3;ctx.beginPath();qbPoints.forEach((p,i)=>{const x=p[0]*c.width,y=p[1]*c.height;if(i)ctx.lineTo(x,y);else ctx.moveTo(x,y);});if(qbPoints.length===4)ctx.closePath();ctx.stroke();qbPoints.forEach((p,i)=>{ctx.beginPath();ctx.arc(p[0]*c.width,p[1]*c.height,6,0,Math.PI*2);ctx.fill();});}
-        window.qBoardPoint=e=>{if(qbPoints.length===4)qbPoints=[];const r=e.currentTarget.getBoundingClientRect();qbPoints.push([Math.max(0,Math.min(1,(e.clientX-r.left)/r.width)),Math.max(0,Math.min(1,(e.clientY-r.top)/r.height))]);qbDraw();};window.qBoardReset=()=>{qbPoints=[];qbDraw();};
-        function qbWarp(img,points){const src=document.createElement('canvas');src.width=img.width;src.height=img.height;const sx=src.getContext('2d',{willReadFrequently:true});sx.drawImage(img,0,0);const raw=sx.getImageData(0,0,src.width,src.height);const p=points.map(([x,y])=>[x*(src.width-1),y*(src.height-1)]);const dist=(a,b)=>Math.hypot(a[0]-b[0],a[1]-b[1]);let w=Math.max(dist(p[0],p[1]),dist(p[3],p[2])),h=Math.max(dist(p[0],p[3]),dist(p[1],p[2]));const cross=(a,b,c)=>(b[0]-a[0])*(c[1]-b[1])-(b[1]-a[1])*(c[0]-b[0]);if(w<20||h<20||p.some((a,i)=>cross(a,p[(i+1)%4],p[(i+2)%4])<=0))throw Error('حدد الزوايا بالترتيب الصحيح');const scale=Math.min(1,1600/Math.max(w,h));w=Math.round(w*scale);h=Math.round(h*scale);const out=document.createElement('canvas');out.width=w;out.height=h;const ctx=out.getContext('2d'),dst=ctx.createImageData(w,h);const [[x0,y0],[x1,y1],[x2,y2],[x3,y3]]=p;const dx1=x1-x2,dx2=x3-x2,dx3=x0-x1+x2-x3,dy1=y1-y2,dy2=y3-y2,dy3=y0-y1+y2-y3,den=dx1*dy2-dx2*dy1;const g=Math.abs(den)<1e-9?0:(dx3*dy2-dx2*dy3)/den,k=Math.abs(den)<1e-9?0:(dx1*dy3-dx3*dy1)/den;for(let y=0;y<h;y++)for(let x=0;x<w;x++){const u=x/Math.max(1,w-1),v=y/Math.max(1,h-1),d=g*u+k*v+1;const px=((x1-x0+g*x1)*u+(x3-x0+k*x3)*v+x0)/d,py=((y1-y0+g*y1)*u+(y3-y0+k*y3)*v+y0)/d;const ix=Math.min(src.width-1,Math.max(0,Math.round(px))),iy=Math.min(src.height-1,Math.max(0,Math.round(py))),a=(iy*src.width+ix)*4,b=(y*w+x)*4;dst.data[b]=raw.data[a];dst.data[b+1]=raw.data[a+1];dst.data[b+2]=raw.data[a+2];dst.data[b+3]=255;}ctx.putImageData(dst,0,0);return out;}
-        window.qBoardApply=()=>{if(!qActive('board'))return;try{if(qbPoints.length!==0&&qbPoints.length!==4)return alert('حدد الزوايا الأربع');const points=qbPoints.length===4?qbPoints:[[0,0],[1,0],[1,1],[0,1]],c=qbWarp(qbImage,points),ctx=c.getContext('2d'),data=ctx.getImageData(0,0,c.width,c.height),a=data.data,mode=Q('qbMode').value,contrast=Number(Q('qbContrast').value);if(mode!=='original'){for(let i=0;i<a.length;i+=4){let r=a[i],g=a[i+1],b=a[i+2];if(mode==='invert'){r=255-r;g=255-g;b=255-b;}if(mode==='gray'){r=g=b=.299*r+.587*g+.114*b;}for(let j=0;j<3;j++){const v=[r,g,b][j];a[i+j]=Math.max(0,Math.min(255,(v-160)*contrast+190));}}ctx.putImageData(data,0,0);}Object.assign(qBoard[qbIndex],{output:c.toDataURL('image/jpeg',.95),points:points.map(p=>[...p]),mode});qClose();qRenderBoard();}catch(e){alert(e.message);}};
-        window.qBoardPrint=async format=>{if(!qBoard.length)return alert('أضف صورة واحدة على الأقل');const title=qBoard.title||'ملزمة السبورة',pages=qBoard.map((b,i)=>qPage(title,`${currentTeacher.name} | الصفحة ${i+1} من ${qBoard.length}`,`<img src="${b.output||b.src}" style="max-width:100%;max-height:940px;object-fit:contain;display:block;margin:24px auto" alt="شرح السبورة">`));qRenderPages(pages,format,'ملزمة السبورة','qdBoardDownload');};
-
+        let qbPoints=[],qbIndex=0,qbImage=null,qbDrag=-1,qbRotation=0,qbWork=false,qbVersion=0,qbTimer;
+        const qbFull=()=>[[0,0],[1,0],[1,1],[0,1]];
+        window.qBoardEdit=async i=>{if(!qActive('board')||!qBoard[i])return;const version=++qbVersion;qbIndex=i;const b=qBoard[i],img=await qImage(b.src);if(version!==qbVersion||!qActive('board'))return;qbImage=img;qbPoints=b.points?.map(p=>[...p])||qbFull();qbRotation=b.rotation||0;qModal('محرر السبورة الدقيق',`<div class="qd-board-edit"><p class="qd-muted">اسحب المقابض الأربعة إلى زوايا السبورة بالترتيب. المعاينة أدناه تعرض نتيجة المعالجة.</p><canvas id="qbCanvas" style="width:100%;touch-action:none;border:1px solid #cbd5e1" aria-label="تحديد زوايا السبورة"></canvas><div class="qd-actions">${qBtn('كامل الصورة','qBoardReset()','secondary')}${qBtn('تدوير يمين','qbRotate(90)','secondary')}${qBtn('تدوير يسار','qbRotate(-90)','secondary')}</div><label class="qd-label">نمط المعالجة<select id="qbMode" class="qd-input" onchange="qbQueue()"><option value="original">الأصل بدون فلاتر</option><option value="color">تحسين ألوان السبورة البيضاء</option><option value="gray">تدرج رمادي</option><option value="bw">أبيض وأسود (مستند)</option><option value="invert">سبورة داكنة إلى بيضاء</option></select></label><label class="qd-label">التباين<input id="qbContrast" type="range" min=".7" max="2.5" step=".05" value="${b.contrast||1.15}" oninput="qbQueue()"></label><label class="qd-label">الإضاءة<input id="qbBrightness" type="range" min="-60" max="60" value="${b.brightness||0}" oninput="qbQueue()"></label><label class="qd-check"><input type="checkbox" id="qbShadow" ${b.shadow!==false?'checked':''} onchange="qbQueue()"> موازنة الإضاءة وإزالة الظلال</label><div class="qd-actions">${qBtn('معاينة التحسين','qbPreview()','secondary')}${qBtn('حفظ التعديلات','qBoardApply()')}</div><p id="qbStatus" class="qd-muted" role="status"></p><canvas id="qbPreview" class="qd-board-preview"></canvas></div>`);Q('qbMode').value=b.mode==='original'?'color':b.mode||'color';const c=Q('qbCanvas');c.addEventListener('pointerdown',e=>{const p=qbCoord(e);qbDrag=qbPoints.reduce((best,x,j)=>Math.hypot(x[0]-p[0],x[1]-p[1])<Math.hypot(qbPoints[best][0]-p[0],qbPoints[best][1]-p[1])?j:best,0);c.setPointerCapture(e.pointerId);qbPoints[qbDrag]=p;qbDraw();});c.addEventListener('pointermove',e=>{if(qbDrag<0)return;qbPoints[qbDrag]=qbCoord(e);qbDraw();});const end=()=>{qbDrag=-1;qbQueue();};c.addEventListener('pointerup',end);c.addEventListener('pointercancel',end);qbDraw();qbQueue();};
+        function qbCoord(e){const r=e.currentTarget.getBoundingClientRect();return [Math.max(0,Math.min(1,(e.clientX-r.left)/r.width)),Math.max(0,Math.min(1,(e.clientY-r.top)/r.height))];}
+        function qbDraw(){const c=Q('qbCanvas');if(!c)return;const s=Math.min(1,900/Math.max(qbImage.width,qbImage.height));c.width=Math.round(qbImage.width*s);c.height=Math.round(qbImage.height*s);const ctx=c.getContext('2d');ctx.drawImage(qbImage,0,0,c.width,c.height);ctx.strokeStyle='#10b981';ctx.lineWidth=3;ctx.beginPath();qbPoints.forEach((p,i)=>{const x=p[0]*c.width,y=p[1]*c.height;if(i)ctx.lineTo(x,y);else ctx.moveTo(x,y);});ctx.closePath();ctx.stroke();qbPoints.forEach((p,i)=>{const x=Math.min(c.width-10,Math.max(10,p[0]*c.width)),y=Math.min(c.height-10,Math.max(10,p[1]*c.height));ctx.beginPath();ctx.arc(x,y,10,0,Math.PI*2);ctx.fillStyle='#047857';ctx.fill();ctx.strokeStyle='#fff';ctx.stroke();ctx.font='bold 12px sans-serif';ctx.fillStyle='#fff';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(String(i+1),x,y);});}
+        window.qBoardReset=()=>{qbPoints=qbFull();qbDraw();qbQueue();};window.qbRotate=d=>{qbRotation=(qbRotation+d+360)%360;qbQueue();};window.qbQueue=()=>{clearTimeout(qbTimer);qbTimer=setTimeout(()=>{if(Q('qbPreview'))qbPreview();},150);};
+        
+        function qbWarp(img,points,limit=2400){const src=document.createElement('canvas');src.width=img.width;src.height=img.height;const sx=src.getContext('2d',{willReadFrequently:true});sx.drawImage(img,0,0);const raw=sx.getImageData(0,0,src.width,src.height);const p=points.map(([x,y])=>[x*(src.width-1),y*(src.height-1)]);const dist=(a,b)=>Math.hypot(a[0]-b[0],a[1]-b[1]);let w=Math.max(dist(p[0],p[1]),dist(p[3],p[2])),h=Math.max(dist(p[0],p[3]),dist(p[1],p[2]));const cross=(a,b,c)=>(b[0]-a[0])*(c[1]-b[1])-(b[1]-a[1])*(c[0]-b[0]);if(w<20||h<20||p.some((a,i)=>cross(a,p[(i+1)%4],p[(i+2)%4])<=0))throw Error('حدد الزوايا بالترتيب الصحيح');const scale=Math.min(1,limit/Math.max(w,h));w=Math.round(w*scale);h=Math.round(h*scale);const out=document.createElement('canvas');out.width=w;out.height=h;const ctx=out.getContext('2d'),dst=ctx.createImageData(w,h);const [[x0,y0],[x1,y1],[x2,y2],[x3,y3]]=p;const dx1=x1-x2,dx2=x3-x2,dx3=x0-x1+x2-x3,dy1=y1-y2,dy2=y3-y2,dy3=y0-y1+y2-y3,den=dx1*dy2-dx2*dy1;const g=Math.abs(den)<1e-9?0:(dx3*dy2-dx2*dy3)/den,k=Math.abs(den)<1e-9?0:(dx1*dy3-dx3*dy1)/den;for(let y=0;y<h;y++)for(let x=0;x<w;x++){const u=x/Math.max(1,w-1),v=y/Math.max(1,h-1),d=g*u+k*v+1;const px=((x1-x0+g*x1)*u+(x3-x0+k*x3)*v+x0)/d,py=((y1-y0+g*y1)*u+(y3-y0+k*y3)*v+y0)/d;const fx=Math.max(0,Math.min(src.width-1,px)),fy=Math.max(0,Math.min(src.height-1,py)),ix=Math.floor(fx),iy=Math.floor(fy),jx=Math.min(src.width-1,ix+1),jy=Math.min(src.height-1,iy+1),tx=fx-ix,ty=fy-iy,b=(y*w+x)*4;for(let k=0;k<3;k++)dst.data[b+k]=(raw.data[(iy*src.width+ix)*4+k]*(1-tx)+raw.data[(iy*src.width+jx)*4+k]*tx)*(1-ty)+(raw.data[(jy*src.width+ix)*4+k]*(1-tx)+raw.data[(jy*src.width+jx)*4+k]*tx)*ty;dst.data[b+3]=255;}ctx.putImageData(dst,0,0);return out;}
+        function qbProcess(limit){const mode=Q('qbMode').value,contrast=+Q('qbContrast').value,brightness=+Q('qbBrightness').value,shadow=Q('qbShadow').checked;let c=qbWarp(qbImage,qbPoints,limit);if(mode!=='original'){const ctx=c.getContext('2d',{willReadFrequently:true}),pixels=ctx.getImageData(0,0,c.width,c.height),a=pixels.data;const bg=document.createElement('canvas'),n=64;bg.width=n;bg.height=n;const bc=bg.getContext('2d');bc.drawImage(c,0,0,n,n);const small=bc.getImageData(0,0,n,n).data,grid=new Float32Array(n*n),hist=new Uint32Array(256);const invert=mode==='invert';for(let y=0;y<n;y++)for(let x=0;x<n;x++){let sum=0,count=0;for(let dy=-2;dy<=2;dy++)for(let dx=-2;dx<=2;dx++){const p=(Math.max(0,Math.min(n-1,y+dy))*n+Math.max(0,Math.min(n-1,x+dx)))*4;const l=.299*small[p]+.587*small[p+1]+.114*small[p+2];sum+=invert?255-l:l;count++;}grid[y*n+x]=sum/count;}
+                for(let i=0;i<a.length;i+=4){let l=Math.round(.299*a[i]+.587*a[i+1]+.114*a[i+2]);hist[invert?255-l:l]++;}let acc=0,white=255;for(let i=0;i<256;i++){acc+=hist[i];if(acc>=c.width*c.height*.94){white=i;break;}}const clamp=v=>Math.max(0,Math.min(255,v));for(let y=0;y<c.height;y++)for(let x=0;x<c.width;x++){const i=(y*c.width+x)*4,gx=x/(c.width-1)*(n-1),gy=y/(c.height-1)*(n-1),ix=Math.floor(gx),iy=Math.floor(gy),jx=Math.min(n-1,ix+1),jy=Math.min(n-1,iy+1),u=gx-ix,v=gy-iy;const local=(grid[iy*n+ix]*(1-u)+grid[iy*n+jx]*u)*(1-v)+(grid[jy*n+ix]*(1-u)+grid[jy*n+jx]*u)*v;const offset=shadow?Math.max(-30,Math.min(100,242-local)):Math.max(-10,Math.min(65,242-white));let r=invert?255-a[i]:a[i],g=invert?255-a[i+1]:a[i+1],b=invert?255-a[i+2]:a[i+2];if(mode==='gray'||mode==='bw')r=g=b=.299*r+.587*g+.114*b;const f=v=>clamp((v+offset-235)*contrast+235+brightness);r=f(r);g=f(g);b=f(b);if(mode==='bw')r=g=b=(r<175?0:255);a[i]=r;a[i+1]=g;a[i+2]=b;}ctx.putImageData(pixels,0,0);}
+            if(qbRotation){const out=document.createElement('canvas');out.width=qbRotation%180?c.height:c.width;out.height=qbRotation%180?c.width:c.height;const ctx=out.getContext('2d');ctx.translate(out.width/2,out.height/2);ctx.rotate(qbRotation*Math.PI/180);ctx.drawImage(c,-c.width/2,-c.height/2);c=out;}return c;}
+        window.qbPreview=()=>{if(!Q('qbPreview')||qbWork||!qActive('board'))return;try{const c=qbProcess(720),out=Q('qbPreview');out.width=c.width;out.height=c.height;out.getContext('2d').drawImage(c,0,0);Q('qbStatus').textContent='معاينة جاهزة • '+c.width+' × '+c.height;}catch(e){Q('qbStatus').textContent=e.message;}};
+        window.qBoardApply=async()=>{if(!qActive('board')||qbWork||!qBoard[qbIndex])return;qbWork=true;try{Q('qbStatus').textContent='جاري معالجة الصورة الأصلية...';await qFrame();await qFrame();if(!Q('qbStatus')||!qActive('board'))return;const c=qbProcess(2400);Object.assign(qBoard[qbIndex],{output:c.toDataURL('image/jpeg',.97),points:qbPoints.map(p=>[...p]),mode:Q('qbMode').value,rotation:qbRotation,contrast:+Q('qbContrast').value,brightness:+Q('qbBrightness').value,shadow:Q('qbShadow').checked});qClose();qRenderBoard();}catch(e){if(Q('qbStatus'))Q('qbStatus').textContent=e.message;}finally{qbWork=false;}};
+        window.qBoardPrint=async format=>{if(!qActive('board')||qBusy)return;if(!qBoard.length)return alert('أضف صورة واحدة على الأقل');qBusy=true;const owner=qAccount;try{if(document.fonts){await document.fonts.load('800 36px Cairo','العربية');await document.fonts.ready;}const title=qBoard.title||'ملزمة السبورة',pages=[],pdf=format==='pdf'?new window.jspdf.jsPDF({format:'a4',unit:'mm',compress:true}):null;for(const [i,b] of qBoard.entries()){if(!qActive('board')||qAccount!==owner)return;const img=await qImage(b.output||b.src),c=document.createElement('canvas');c.width=1588;c.height=2244;const ctx=c.getContext('2d');ctx.fillStyle='#fff';ctx.fillRect(0,0,c.width,c.height);ctx.fillStyle='#134e3a';ctx.font='800 44px Cairo, sans-serif';ctx.textAlign='center';ctx.direction='rtl';ctx.fillText(title,794,85,1450);ctx.font='700 27px Cairo, sans-serif';ctx.fillText(`${currentTeacher.name} | الصفحة ${i+1} من ${qBoard.length}`,794,138,1450);ctx.strokeStyle='#cbd5e1';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(60,165);ctx.lineTo(1528,165);ctx.stroke();const scale=Math.min(1468/img.width,1950/img.height);ctx.imageSmoothingQuality='high';ctx.drawImage(img,(1588-img.width*scale)/2,180+(1950-img.height*scale)/2,img.width*scale,img.height*scale);ctx.fillStyle='#475569';ctx.font='700 24px Cairo, sans-serif';ctx.fillText('الاستاذ قدوة',794,2190);if(pdf){if(i)pdf.addPage();pdf.addImage(c.toDataURL('image/jpeg',.97),'JPEG',0,0,210,297,undefined,'FAST');c.width=1;c.height=1;}else pages.push(c);await qFrame();}if(qActive('board')&&qAccount===owner){if(pdf){qDownload(pdf.output('blob'),'ملزمة السبورة.pdf','qdBoardDownload');if(!qPaid()&&qTrialSession?.feature==='board')qTrialSession.boardExported=true;}else await qExportCanvases(pages,format,'ملزمة السبورة','qdBoardDownload');}}catch(e){showCustomMessage('تعذّر التصدير',e.message,'error');}finally{qBusy=false;}};
+        
         const gradingCall=httpsCallable(getFunctions(app,'us-central1'),'qudwaGrading',{timeout:115000});
-        let grading,gradeSession='',gradeBusy=false,gradeArchive=[],gradeCursor=null;
+        let grading,gradeBusy=false,gradeArchive=[],gradeCursor=null;
         let reviewUrls=[];
         function releaseReviewUrls(){reviewUrls.forEach(url=>URL.revokeObjectURL(url));reviewUrls=[];}
         function clearGrading(){releaseReviewUrls();
-            grading=null;gradeSession='';gradeBusy=false;gradeArchive=[];gradeCursor=null;
+            grading=null;gradeBusy=false;gradeArchive=[];gradeCursor=null;
             Q('sectionGrading').replaceChildren();
         }
         function templateKey(){return 'qd.grading.template.'+appId+'.'+currentTeacher.email;}
@@ -4365,27 +4365,12 @@
             grading={id:qId(),specs,files:[],answers:[],strict:!!template?.strict,started:false,saved:false};
         }
         function storeTemplate(){try{localStorage.setItem(templateKey(),JSON.stringify({specs:grading.specs,strict:grading.strict}));}catch{}}
-        async function gradeApi(action,fields={}){
-            const owner=currentTeacher?.email,device=currentHardwareFingerprint;
-            if(!owner)throw Error('سجّل الدخول أولاً');
-            const invoke=async (op,extra)=>(await gradingCall({action:op,email:owner,device,session:gradeSession,...extra})).data;
-            if(!gradeSession){
-                const password=Q('gradePassword')?.value;
-                if(!password)throw Error('أدخل كلمة مرور حسابك في خانة تفعيل التصحيح ثم أعد المحاولة.');
-                const data=await invoke('login',{password});
-                if(currentTeacher?.email!==owner)throw Error('تغيّر الحساب');
-                gradeSession=data.session;
-                if(Q('gradePassword'))Q('gradePassword').value='';
-                Q('gradeLogin')?.classList.add('hidden');
-            }
-            try{return await invoke(action,fields);}catch(e){
-                if(e.code==='functions/unauthenticated'){gradeSession='';Q('gradeLogin')?.classList.remove('hidden');}
-                if(['functions/internal','functions/unavailable','functions/not-found'].includes(e.code))throw Error('تعذّر الاتصال بخدمة التصحيح. تأكد من نشر دالة Firebase والاتصال بالإنترنت.');
-                throw e;
-            }
-        }
+        // Server contract: qudwaGrading must authenticate the existing teacher session with a server-issued identity bound to the teacher, not merely the submitted email/device or anonymous Firebase UID. Independently enforce isSubscribed and qdFeatures.grading (owner exception). Firestore rules must prevent non-owner modifications of qdFeatures except a validated first code activation.
+        // The server must select gemini-3.5-flash-lite itself. Never put a Gemini API secret in this HTML.
+        const qGradeModel='gemini-3.5-flash-lite';
+        async function gradeApi(action,fields={}){if(!qActive('grading'))throw Error('التصحيح غير مفعل لحسابك');const owner=currentTeacher.email;try{const result=(await gradingCall({action,email:owner,device:currentHardwareFingerprint,model:qGradeModel,...fields})).data;if(currentTeacher?.email!==owner||!qActive('grading'))throw Error('تغيرت صلاحية الحساب');return result;}catch(e){if(['functions/unauthenticated','functions/permission-denied','functions/internal','functions/unavailable','functions/not-found'].includes(e.code))throw Error('تعذرت خدمة التصحيح. يلزم تحديث دالة qudwaGrading على الخادم لدعم جلسة الحساب الحالية ونموذج '+qGradeModel+' والتحقق من الصلاحيات.');throw e;}}
         function gradeScreen(){
-            const host=Q('sectionGrading');
+            const host=Q('sectionGrading');if(!qActive('grading')){host.innerHTML=qLockCard('grading');return;}
             if(!grading)loadGrading();
             const g=grading,locked=g.started;
             const editor=qActive('grading')?`<div class="qd-panel"><h3 class="qd-title">الأجوبة النموذجية</h3>
@@ -4399,9 +4384,9 @@
                 <label class="qd-check"><input type="checkbox" ${g.strict?'checked':''} ${locked?'disabled':''} onchange="gradeStrict(this.checked)"> مطابقة حرفية للجواب النموذجي</label><small>عند إيقافها تُقبل الإجابة بنفس المعنى وتُحتسب الدرجة الجزئية.</small>
                 ${g.answers.filter(Boolean).length<g.specs.length?qBtn(locked?'استكمال التصحيح':'بدء التصحيح','gradeRun()'):''}
                 <p id="gradeProgress" role="status"></p></div>`:qLockCard('grading');
-            host.innerHTML=`<div class="qd-panel" id="gradeLogin"><label class="qd-label">تأكيد كلمة مرور حسابك للتصحيح والسجل<input class="qd-input" id="gradePassword" type="password" autocomplete="current-password"></label></div>${editor}
+            host.innerHTML=`<button class="qd-btn secondary" onclick="showSection('examTypes')">رجوع إلى الرئيسية</button>${editor}
                 <div id="gradeResults"></div><div class="qd-panel"><h3 class="qd-title">سجل التصحيح</h3>${qBtn('عرض النتائج المحفوظة','gradeHistory(true)','secondary')}<div id="gradeHistoryRows"></div></div>`;
-            Q('gradeLogin').classList.toggle('hidden',!!gradeSession);
+
             if(g.answers.some(Boolean))drawGradeResults();
             drawGradeHistory();
         }
@@ -4440,7 +4425,7 @@
                     if(!g.answers.some(Boolean))g.started=false;
                     showCustomMessage('التصحيح',e.message,'warning');
                 }}
-            finally{if(grading===g){gradeBusy=false;gradeScreen();}}
+            finally{if(grading===g){gradeBusy=false;if(qActive('grading'))gradeScreen();else{clearGrading();showSection('examTypes');}}}
         };
         function answerDetails(b){
             return `<details><summary>${qEsc(b.label)} · ${b.score==null?'يحتاج مراجعة':qEsc(b.score)+' / '+qEsc(b.max)}</summary><p>الجواب المقروء: ${qEsc(b.text)}</p><p>النموذجي: ${qEsc(b.model)}</p><p>السبب: ${qEsc(b.reason)}</p>${b.overridden?'<p>عدّل الأستاذ الدرجة عند الاعتماد.</p>':''}</details>`;
@@ -4459,7 +4444,7 @@
         };
         window.gradeNext=()=>{releaseReviewUrls();loadGrading();gradeScreen();};
         window.gradeSave=async()=>{
-            if(gradeBusy)return;
+            if(gradeBusy||!qActive('grading'))return;
             const g=grading,student=Q('gradeStudent').value.trim(),group=Q('gradeClass').value.trim(),fields=[...document.querySelectorAll('.grade-final')];
             if(!student||!group||fields.some((x,i)=>!x.value.trim()||!Number.isFinite(+x.value)||+x.value<0||+x.value>g.answers[i].max))return showCustomMessage('راجع النتيجة','أدخل الاسم والشعبة ودرجة صالحة لكل فرع.','warning');
             gradeBusy=true;
