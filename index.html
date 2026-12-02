@@ -287,6 +287,13 @@
 .qb-workspace{display:grid;gap:12px}.qb-workspace canvas{width:100%;height:auto;display:block;border-radius:10px;border:1px solid #cbd5e1}.qb-workspace label{font-size:12px;font-weight:800}.qb-workspace input[type=range]{width:100%;accent-color:#0f766e}.qb-controls{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.qb-tools{display:flex;gap:6px;flex-wrap:wrap}.qb-preview{background:#edf2f1;border-radius:12px;padding:9px}.qb-preview img{max-height:380px;object-fit:contain;width:100%}.qb-page{display:grid;gap:8px}.qb-page img{max-height:350px;object-fit:contain;background:#edf2f1}.qb-upload{position:relative;display:grid;place-items:center;min-height:80px;border:1px dashed #0f766e;border-radius:12px;color:#0f766e;font-weight:800;font-size:12px;cursor:pointer}.qb-upload input{position:absolute;inset:0;opacity:0;width:100%;cursor:pointer}.qd-perm-list{display:grid;gap:8px}.qd-perm-list label{display:flex;justify-content:space-between;align-items:center;background:#f5f8f7;padding:10px;border-radius:9px;font-size:13px;font-weight:800}.qd-perm-list input{accent-color:#0f766e;width:18px;height:18px}
 @media(prefers-reduced-motion:reduce){#splashScreen:before,.brand-intro,.qd-brand-progress:after{animation:none}}
 
+
+/* Native Arabic shaping: keep the original logical Unicode text and join glyphs. */
+.exam-paper-base,.exam-paper-base *,.qd-print-page,.qd-print-page *{letter-spacing:normal!important;font-kerning:normal;text-rendering:optimizeLegibility}
+.exam-paper-base .rich-question-line{word-break:normal!important;overflow-wrap:break-word!important;white-space:pre-wrap;unicode-bidi:normal}
+#qdAccessModal{z-index:65}#qdAccessModal .qd-choice{justify-content:flex-start}
+#ownerRequestsList [data-saving="true"]{opacity:.78}
+#ownerRequestsList button:disabled{opacity:.5;cursor:wait;pointer-events:none}
 </style>
 </head>
 <body class="bg-slate-100 text-slate-800">
@@ -483,8 +490,8 @@
               <div class="qd-benefit"><i class="fa-solid fa-file-pen"></i><div><b>إنشاء الأسئلة الامتحانية</b><small>تصميم وتصدير الأسئلة بكل سهولة</small></div></div>
               <div class="qd-benefit"><i class="fa-solid fa-users"></i><div><b>إدارة الشعب</b><small>طلابك ودرجاتهم وكشوفهم في حسابك</small></div></div>
               <div class="qd-benefit"><i class="fa-solid fa-camera"></i><div><b>السبورة الذكية</b><small>تنظيف صور الشرح وتحويلها إلى ملازم</small></div></div>
-              <div class="qd-benefit"><i class="fa-solid fa-calendar-days"></i><div><b>التصحيح التلقائي</b><small>مراجعة الأجوبة وتوزيع الدرجات</small></div></div>
-              <a class="qd-wa" href="https://wa.me/9647773847800?text=%D8%A7%D8%B1%D8%BA%D8%A8%20%D8%A8%D8%B7%D9%84%D8%A8%20%D9%83%D9%88%D8%AF%20%D8%A7%D8%B4%D8%AA%D8%B1%D8%A7%D9%83%20%D8%A7%D9%84%D8%A7%D8%B3%D8%AA%D8%A7%D8%B0%20%D9%82%D8%AF%D9%88%D8%A9" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-whatsapp"></i> اضغط لطلب كود</a><small class="block text-center mt-3 text-emerald-100">تواصل مباشرةً عبر واتساب</small></div>
+              <div class="qd-benefit"><i class="fa-solid fa-calendar-days"></i><div><b>التصحيح التلقائي</b><small>مراجعة الأجوبة وتوزيع الدرجات (غير مشمولة بالتجربة المجانية)</small></div></div>
+              <a class="qd-wa" href="https://wa.me/9647773847800?text=%D8%A7%D8%B1%D8%BA%D8%A8%20%D8%A8%D8%B7%D9%84%D8%A8%20%D9%83%D9%88%D8%AF%20%D8%A7%D8%B4%D8%AA%D8%B1%D8%A7%D9%83%20%D8%A7%D9%84%D8%A7%D8%B3%D8%AA%D8%A7%D8%B0%20%D9%82%D8%AF%D9%88%D8%A9" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-whatsapp"></i> اضغط لطلب كود</a><small class="block text-center mt-3 text-emerald-100">تواصل مباشرةً عبر واتساب</small><button class="qd-btn secondary w-full mt-3" onclick="openSubscriptionModal()">لدي كود اشتراك — تفعيل الكود</button></div>
             </section>
 
             <!-- SECTION: EXAM HISTORY -->
@@ -765,7 +772,7 @@
                             <div class="w-8 h-8 rounded-lg bg-teal-100 text-teal-700 flex items-center justify-center text-sm shrink-0">
                                 <i class="fa-solid fa-gift"></i>
                             </div>
-                            <span class="text-xs sm:text-sm font-extrabold text-slate-800">طلب 4 تجارب مجانية</span>
+                            <span class="text-xs sm:text-sm font-extrabold text-slate-800">طلب 3 تجارب مجانية</span>
                         </div>
                         <i class="fa-solid fa-chevron-left text-slate-400 text-xs"></i>
                     </button>
@@ -857,7 +864,7 @@
                     <h3 class="text-xs sm:text-sm font-extrabold text-slate-800">إدارة الطلبات المجانية للأساتذة</h3>
                 </div>
 
-                <button class="qd-btn secondary" onclick="refreshTrialList()">تحديث الطلبات</button><div id="ownerRequestsList" class="space-y-2.5"></div>
+                <button class="qd-btn secondary" onclick="refreshTrialList()" id="ownerTrialRefresh">تحديث الطلبات</button><p id="ownerTrialSync" role="status" class="qd-muted"></p><p id="ownerTrialFeedback" role="status" class="text-xs font-bold text-teal-800" aria-live="polite"></p><div id="ownerRequestsList" class="space-y-2.5"></div>
             </section>
 
             <!-- OWNER SUB-PAGE 2: SUBSCRIPTION CODES -->
@@ -1234,7 +1241,7 @@
             </div>
             <h3 class="text-base font-extrabold text-slate-800">طلب تجربة مجانية</h3>
             <p class="text-xs text-slate-600 leading-relaxed">
-                هل ترغب بطلب ثلاث تجارب مجانية؟ بعد موافقة الإدارة تتاح محاولة واحدة لكل ميزة: الأسئلة، إدارة الشعب، السبورة. تبدأ المحاولة عند فتح الميزة وتنتهي عند مغادرتها أو تسجيل الخروج.
+                هل ترغب بطلب ثلاث تجارب مجانية؟ بعد موافقة الإدارة تتاح محاولة واحدة لكل ميزة: الأسئلة، إدارة الشعب، السبورة. التصحيح التلقائي غير مشمول بالتجربة. تبدأ المحاولة عند فتح الميزة وتنتهي عند مغادرتها أو تسجيل الخروج.
             </p>
             <div class="flex items-center gap-2 pt-1">
                 <button onclick="confirmFreeTrialRequest()" class="flex-1 py-2.5 rounded-xl bg-teal-700 hover:bg-teal-800 text-white font-extrabold text-xs shadow-sm transition">
@@ -1245,6 +1252,15 @@
                 </button>
             </div>
         </div>
+    </div>
+
+    <div id="qdAccessModal" class="hidden fixed inset-0 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="qdAccessTitle" onclick="if(event.target===this)closeQdAccess()">
+      <div class="bg-white rounded-3xl max-w-sm w-full p-5 shadow-2xl space-y-4">
+        <div class="flex justify-end"><button onclick="closeQdAccess()" aria-label="إغلاق" class="qd-icon-btn"><i class="fa-solid fa-xmark"></i></button></div>
+        <div class="text-center space-y-2"><div class="qd-choice-icon gold mx-auto"><i class="fa-solid fa-lock"></i></div><h3 id="qdAccessTitle" class="text-lg font-extrabold text-slate-800">يجب عليك الاشتراك</h3><p id="qdAccessNote" class="text-xs text-slate-600 leading-relaxed"></p></div>
+        <button id="qdAccessTrialBtn" class="qd-choice" onclick="qdAccessRequestTrial()"><span class="qd-choice-icon"><i class="fa-solid fa-gift"></i></span><span class="flex-1"><b>طلب تجربة مجانية</b><small>3 ميزات فقط — التصحيح التلقائي غير مشمول</small></span><i class="fa-solid fa-chevron-left"></i></button>
+        <button class="qd-choice" onclick="closeQdAccess();showSection('offer')"><span class="qd-choice-icon gold"><i class="fa-solid fa-crown"></i></span><span class="flex-1"><b>الاشتراك بباقة مدى الحياة</b><small>عرض التفاصيل والمميزات وطلب الكود</small></span><i class="fa-solid fa-chevron-left"></i></button>
+      </div>
     </div>
 
     <!-- 8. SUBSCRIPTION CODE MODAL -->
@@ -2082,7 +2098,7 @@
             if(!currentTeacher)return false;
             if(qActive(k))return true;
             if(qClaimBusy)return false;
-            if(!qCanStart(k)){showCustomMessage('الميزة مقفلة','فعّل الاشتراك الدائم أو اطلب تجربة مجانية من حسابي.','warning');return false;}
+            if(!qCanStart(k)){qShowAccess(k);return false;}
             if(!confirm('بدء التجربة المجانية لميزة '+qFeatures[k]+'؟ تُحتسب عند الدخول، وتنتهي عند مغادرة الميزة أو تسجيل الخروج.'))return false;
             const email=currentTeacher.email,epoch=qEpoch; qClaimBusy=true;
             try{
@@ -2099,6 +2115,17 @@
                 refreshAccountUI();return true;
             }catch(e){showCustomMessage('تعذر بدء التجربة',e.message||'تحقق من الاتصال.','warning');return false;}finally{qClaimBusy=false;}
         }
+        let qTrialRequestBusy=false;
+        function qShowAccess(k){
+            if(!currentTeacher)return;
+            if(qPaid()) {showCustomMessage('الميزة غير مفعّلة','هذه الميزة غير متاحة ضمن اشتراكك الحالي. تواصل مع مالك المنصة لتفعيلها.','info');return;}
+            const note=k==='grading'?'التصحيح التلقائي متاح بالاشتراك الدائم فقط، ولا يدخل ضمن التجربة المجانية.':'لاستخدام '+(qFeatures[k]||'هذه الميزة')+' اختر الاشتراك الدائم أو اطلب تجربة مجانية.';
+            Q('qdAccessNote').textContent=note;Q('qdAccessModal').classList.remove('hidden');
+            Q('qdAccessTrialBtn').disabled=qTrialRequestBusy;
+        }
+        window.closeQdAccess=()=>Q('qdAccessModal').classList.add('hidden');
+        window.qdAccessRequestTrial=()=>{closeQdAccess();if(!currentTeacher||qTrialRequestBusy)return;if(qPaid()||qApproved()||currentTeacher.trialRequestedAt>0||['pending','rejected'].includes(currentTeacher.trialStatus)){handleFreeTrialButtonClick();return;}confirmFreeTrialRequest();};
+        document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!Q('qdAccessModal').classList.contains('hidden'))closeQdAccess();});
         function qLockCard(k){if(qPaid()&&!qFeaturePaid(k))return `<div class="qd-lock"><i class="fa-solid fa-lock text-teal-700 text-xl"></i><h3>${qFeatures[k]}</h3><p>هذه الميزة غير مفعّلة لاشتراكك الحالي. تواصل مع مالك المنصة لتفعيلها.</p>${qBtn('رجوع للرئيسية',"showSection('examTypes')",'secondary')}</div>`;if(k==='grading'&&!qPaid())return `<div class="qd-lock"><h3>التصحيح التلقائي</h3><p>متاح للاشتراكات الجديدة المفعّلة أو بموافقة المالك.</p>${qBtn('عرض الاشتراك',"showSection('subscription')")}</div>`;const can=qCanStart(k);return `<div class="qd-lock"><div class="qd-choice-icon mx-auto"><i class="fa-solid fa-${can?'gift':'lock'}"></i></div><h3>${qFeatures[k]}</h3><p>${can?'تجربة مجانية واحدة متاحة. تحتسب عند بدء الاستخدام.':'هذه الميزة ضمن الاشتراك الدائم. يمكنك طلب تجربة مجانية من حسابي إذا لم تستخدمها.'}</p>${can?qBtn('بدء التجربة المجانية',`qStartTool('${k}')`):qBtn('عرض الاشتراك',"showSection('subscription')")}${qBtn('حسابي',"showSection('account')",'secondary')}</div>`;}
 
         function getTeacherRoleTitle() {
@@ -2181,6 +2208,7 @@
         // 9. NAVIGATION & FREE TRIAL / SUBSCRIPTION CODE FLOWS
         // ============================================================================
         function hideAllMainSections() {
+            Q('qdAccessModal')?.classList.add('hidden');
             const sections = [
                 'sectionExamTypes',
                 'sectionTutorialsViewer',
@@ -2214,8 +2242,8 @@
             if(qWriteBusy||gradeBusy){showCustomMessage('جاري الحفظ','انتظر اكتمال حفظ البيانات قبل الانتقال.','info');return;}
             if(qClaimBusy)qEpoch++;
             const desired=sectionName==='grading'?'grading':sectionName==='classes'?'classes':sectionName==='assistant'?qTab:sectionName==='examHistory'?'exam':null;
+            if(desired&&!qActive(desired)&&!qCanStart(desired)){qShowAccess(desired);return;}
             if(qTrialSession&&qTrialSession.feature!==desired)qEndTrial();
-            if(sectionName==='examHistory'&&!qActive('exam')&&!qCanStart('exam')){showCustomMessage('السجل مقفل','فعّل الاشتراك لعرض سجل الأسئلة.','warning');return;}
             if(sectionName==='examHistory'&&!qPaid()&&!qActive('exam')){showCustomMessage('السجل مقفل','ابدأ تجربة إنشاء الأسئلة أولاً.','warning');return;}
             if(typeof qClose==='function')qClose();
             hideAllMainSections();
@@ -2257,8 +2285,8 @@
         window.handleFreeTrialButtonClick = function(){
             if(!currentTeacher)return;
             if(qPaid()){showCustomMessage('اشتراكك مفعل','الميزات المفعّلة لاشتراكك متاحة لك مدى الحياة.','success');return;}
-            if(currentTeacher.trialStatus==='rejected'||(currentTeacher.trialStatus==='pending'&&(Number(currentTeacher.trialRequestedAt)||0)<Date.now()-trialWeek)){showCustomMessage('انتهت المحاولة','سبق تقديم طلب التجربة لهذا الحساب.','info');return;}
-            if(currentTeacher.trialStatus==='pending'){showCustomMessage('الطلب قيد المراجعة','بانتظار موافقة الإدارة على التجارب الثلاث.','info');return;}
+            if(currentTeacher.trialStatus==='rejected'){showCustomMessage('انتهت المحاولة','سبق تقديم طلب التجربة لهذا الحساب.','info');return;}
+            if(currentTeacher.trialStatus==='pending'){showCustomMessage('الطلب قيد المراجعة','بانتظار موافقة الإدارة على التجارب الثلاث (بدون التصحيح التلقائي).','info');return;}
             if(qApproved()){showCustomMessage('التجارب المجانية',Object.keys(qFeatures).filter(k=>k!=='grading').map(k=>qFeatures[k]+': '+(qUsed()[k]?'مستخدمة':'متاحة')).join(' | '),qRemaining()?'success':'warning');return;}
             Q('freeTrialModal').classList.remove('hidden');
         };
@@ -2268,18 +2296,18 @@
         };
 
         window.confirmFreeTrialRequest = async function() {
-            if (!currentTeacher) return;
+            if(!currentTeacher||qTrialRequestBusy)return;
             closeFreeTrialModal();
-            if(qPaid()||qApproved()||currentTeacher.trialRequestedAt>0||['pending','rejected'].includes(currentTeacher.trialStatus))return;
-
+            if(qPaid()||qApproved()||currentTeacher.trialRequestedAt>0||['pending','rejected'].includes(currentTeacher.trialStatus)){handleFreeTrialButtonClick();return;}
+            const email=currentTeacher.email, requestedAt=Date.now();qTrialRequestBusy=true;
             try {
-                const userRef = getUserDocRef(currentTeacher.email);
-                await runTransaction(db,async tx=>{const snap=await tx.get(userRef),u=snap.data();if(!u||qPaid(u)||qApproved(u)||u.trialRequestedAt>0||['pending','rejected'].includes(u.trialStatus))throw Error('الطلب غير متاح');tx.update(userRef,{trialStatus:'pending',trialRequestedAt:Date.now()});});
-                showCustomMessage("تم إرسال الطلب بنجاح", "تم إرسال طلبك للإدارة، انتظر الموافقة على التجارب الثلاث.", "success");
-            } catch (err) {
-                console.error("Trial request error:", err);
-                showCustomMessage("خطأ", "تعذر إرسال الطلب حالياً، حاول مرة أخرى.", "error");
-            }
+                const userRef=getUserDocRef(email);
+                const result=await runTransaction(db,async tx=>{const u=(await tx.get(userRef)).data();if(!u||qPaid(u)||qApproved(u)||u.trialStatus==='rejected')throw Error('الطلب غير متاح');if(u.trialStatus==='pending')return Number(u.trialRequestedAt)||requestedAt;if(u.trialRequestedAt>0)throw Error('سبق إرسال طلب');tx.update(userRef,{trialStatus:'pending',trialRequestedAt:requestedAt});return requestedAt;});
+                if(currentTeacher?.email!==email)return;
+                if(!qApproved()&&!qPaid()&&currentTeacher.trialStatus!=='rejected')Object.assign(currentTeacher,{trialStatus:'pending',trialRequestedAt:result});
+                refreshAccountUI();showCustomMessage('تم إرسال الطلب بنجاح','تم إرسال طلبك للإدارة. تشمل التجربة إنشاء الأسئلة، إدارة الشعب والسبورة فقط، ولا تشمل التصحيح التلقائي.','success');
+            }catch(err){console.error('Trial request error:',err);if(currentTeacher?.email===email)showCustomMessage('تعذر إرسال الطلب','تحقق من الاتصال وحاول مرة أخرى.','warning');}
+            finally{qTrialRequestBusy=false;Q('qdAccessTrialBtn').disabled=false;}
         };
 
         window.openSubscriptionModal = function() {
@@ -2472,50 +2500,32 @@
         // ============================================================================
         // 11. OWNER CONTROL PANEL (الطلبات المجانية + أكواد الاشتراك)
         // ============================================================================
-        const trialWeek=7*86400000;
-        let refreshTrials=()=>{},trialLocalDecision=()=>{};
+        let refreshTrials=()=>{};
+        const ownerTrialActions=new Map();
+        let ownerTrialEpoch=0,ownerLastDecision=0;
         function watchTrialRequests(){
-            const storageKey='qd.requests.'+appId+'.'+currentTeacher.email;
-            let cache={rows:[],requested:0,decided:0};
-            try{cache=JSON.parse(localStorage.getItem(storageKey))||cache;}catch{}
-            const rows=new Map((cache.rows||[]).map(u=>[u.email,u]));
-            let closed=false,loading=false,lastCheck=0;
-            function publish(){
-                if(closed)return;
-                for(const [email,u] of rows)if(u.trialRequestedAt<Date.now()-trialWeek)rows.delete(email);
-                allUsersCache=[...rows.values()].sort((a,b)=>(b.trialDecidedAt||b.trialRequestedAt)-(a.trialDecidedAt||a.trialRequestedAt));
-                try{localStorage.setItem(storageKey,JSON.stringify({...cache,rows:allUsersCache}));}catch{}
+            const epoch=++ownerTrialEpoch;ownerTrialActions.clear();allUsersCache=[];
+            let closed=false,refreshing=false;const requestsQuery=query(getUsersCollection(),where('trialRequestedAt','>',0));
+            const valid=()=>!closed&&epoch===ownerTrialEpoch&&qOwner();
+            const status=t=>{if(valid()&&Q('ownerTrialSync'))Q('ownerTrialSync').textContent=t;};
+            function publish(snap){
+                if(!valid())return;
+                const old=new Map(allUsersCache.map(u=>[u.email,u]));
+                allUsersCache=snap.docs.map(d=>{const u=d.data();return {email:u.email,name:u.name,trialStatus:u.trialStatus,trialRequestedAt:Number(u.trialRequestedAt)||0,trialDecidedAt:Number(u.trialDecidedAt)||0,qdTrialsUsed:u.qdTrialsUsed||{}};}).filter(u=>u.email&&u.trialRequestedAt>0).map(u=>{
+                    const prev=old.get(u.email);return prev&&(prev.trialDecidedAt||0)>(u.trialDecidedAt||0)?prev:u;
+                });
                 renderOwnerRequestsUI();
+                status(snap.metadata?.fromCache?'عرض البيانات المتوفرة — بانتظار اتصال الخادم':'متزامن مباشرة مع قاعدة البيانات');
             }
+            status('جاري تحميل الطلبات…');renderOwnerRequestsUI();
+            const stop=onSnapshot(requestsQuery,{includeMetadataChanges:true},publish,err=>{console.error('Trial listener:',err);status('تعذرت المزامنة المباشرة — اضغط تحديث الطلبات.');});
             refreshTrials=async(force=false)=>{
-                publish();
-                if(loading||closed||(!force&&Date.now()-lastCheck<15000))return;
-                loading=true;
-                try{
-                    const cutoff=Date.now()-trialWeek;
-                    const end=getUsersCollection();
-                    const result=await Promise.all([
-                        getDocs(query(end,where('trialRequestedAt','>=',Math.max(cutoff,cache.requested||0)))),
-                        getDocs(query(end,where('trialDecidedAt','>=',Math.max(cutoff,cache.decided||0))))
-                    ]);
-                    if(closed)return;
-                    for(const snap of result)for(const d of snap.docs){
-                        const {email,name,trialStatus,trialRequestedAt,trialDecidedAt=0,qdTrialsUsed={}}=d.data();
-                        if((rows.get(email)?.trialDecidedAt||0)>trialDecidedAt)continue;
-                        rows.set(email,{email,name,trialStatus,trialRequestedAt,trialDecidedAt,qdTrialsUsed});
-                        cache.requested=Math.max(cache.requested||0,trialRequestedAt||0);
-                        cache.decided=Math.max(cache.decided||0,trialDecidedAt);
-                    }
-                    lastCheck=Date.now();publish();
-                }catch{if(!closed)showCustomMessage('طلبات التجربة','تعذرت مزامنة الطلبات. يمكنك إعادة التحديث.','warning');}
-                finally{loading=false;}
+                if(!valid()||!force||refreshing)return;
+                refreshing=true;Q('ownerTrialRefresh').disabled=true;status('جاري تحديث الطلبات…');
+                try{const snap=await getDocs(requestsQuery);publish(snap);}catch(err){console.error(err);status('تعذر تحديث الطلبات. تحقق من الاتصال وقواعد قاعدة البيانات.');}
+                finally{refreshing=false;if(valid())Q('ownerTrialRefresh').disabled=false;}
             };
-            trialLocalDecision=(email,status,time)=>{
-                const old=rows.get(email);if(old){rows.set(email,{...old,trialStatus:status,trialDecidedAt:time});publish();}
-            };
-            const timer=setInterval(publish,60000);
-            unsubscribeOwnerUsers=()=>{closed=true;clearInterval(timer);refreshTrials=()=>{};trialLocalDecision=()=>{};};
-            refreshTrials();
+            unsubscribeOwnerUsers=()=>{closed=true;stop();ownerTrialEpoch++;ownerTrialActions.clear();refreshTrials=()=>{};Q('ownerTrialRefresh').disabled=false;Q('ownerTrialFeedback').textContent='';};
         }
         window.refreshTrialList=()=>refreshTrials(true);
         function startOwnerRealtimeListeners() {
@@ -2567,8 +2577,10 @@
         };
 
         function renderOwnerRequestsUI() {
-            const pendingUsers = allUsersCache.filter(u => u.trialStatus === 'pending');
-            const historyUsers = allUsersCache.filter(u => ['approved', 'rejected', 'used'].includes(u.trialStatus));
+            if(!qOwner())return;
+            const rows=allUsersCache.map(u=>{const a=ownerTrialActions.get(u.email);return a?{...u,trialStatus:a.decision,trialDecidedAt:a.time,saving:true}:u;});
+            const pendingUsers=rows.filter(u=>u.trialStatus==='pending').sort((a,b)=>b.trialRequestedAt-a.trialRequestedAt||a.email.localeCompare(b.email));
+            const historyUsers=rows.filter(u=>['approved','rejected','used'].includes(u.trialStatus)).sort((a,b)=>(b.trialDecidedAt||b.trialRequestedAt)-(a.trialDecidedAt||a.trialRequestedAt)||a.email.localeCompare(b.email));
 
             const count = pendingUsers.length;
             const c1 = document.getElementById('ownerPendingCounter');
@@ -2591,6 +2603,7 @@
 
             let html = '';
 
+            if(pendingUsers.length)html+=`<h4 class="text-xs font-extrabold text-amber-800">طلبات بانتظار الموافقة (${pendingUsers.length})</h4>`;
             pendingUsers.forEach(u => {
                 html += `
                     <div data-trial-time="${Number(u.trialRequestedAt)||0}" class="bg-white rounded-2xl p-4 border-2 border-amber-300 shadow-2xs flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
@@ -2611,14 +2624,16 @@
                 `;
             });
 
+            if(historyUsers.length)html+=`<h4 class="text-xs font-extrabold text-slate-600 mt-4">الطلبات التي تم اتخاذ قرار بشأنها (${historyUsers.length}) — الأحدث أولاً</h4>`;
             historyUsers.forEach(u => {
                 let badge = '';
-                if (qApproved(u)) badge = `<span class="px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 text-[10px] font-bold">تم القبول — المستخدم ${3-qRemaining(u)} من 3</span>`;
+                if(u.saving)badge='<span class="px-2 py-0.5 rounded-full bg-amber-100 text-amber-800 text-[10px] font-bold"><i class="fa-solid fa-spinner fa-spin"></i> جاري حفظ القرار…</span>';
+                else if (qApproved(u)) badge = `<span class="px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 text-[10px] font-bold">تم القبول — المستخدم ${3-qRemaining(u)} من 3</span>`;
                 else if (u.trialStatus === 'used') badge = '<span class="px-2 py-0.5 rounded-full bg-slate-100 text-slate-700 text-[10px] font-bold">أكمل المحاولة المجانية</span>';
                 else if (u.trialStatus === 'rejected') badge = '<span class="px-2 py-0.5 rounded-full bg-rose-100 text-rose-700 text-[10px] font-bold">مرفوض</span>';
 
                 html += `
-                    <div data-trial-time="${Number(u.trialDecidedAt||u.trialRequestedAt)||0}" class="bg-slate-50 rounded-xl p-3.5 border border-slate-200 flex items-center justify-between gap-3">
+                    <div data-saving="${!!u.saving}" data-trial-time="${Number(u.trialDecidedAt||u.trialRequestedAt)||0}" class="bg-slate-50 rounded-xl p-3.5 border border-slate-200 flex items-center justify-between gap-3">
                         <div>
                             ${badge}
                             <h4 class="text-xs font-bold text-slate-800 mt-1">${escapeHtml(u.name)}</h4>
@@ -2630,22 +2645,28 @@
             });
 
             container.innerHTML = html;
-            container.append(...Array.from(container.children).sort((a,b)=>Number(b.dataset.trialTime)-Number(a.dataset.trialTime)));
+            // Pending requests stay above the separately sorted decision history.
         }
 
         window.ownerHandleTrialDecision = async function(teacherEmail, decision) {
-            try {
-                const userRef = getUserDocRef(teacherEmail), decidedAt=Date.now();
-                await runTransaction(db,async tx=>{
-                    const u=(await tx.get(userRef)).data();
-                    if(u?.trialStatus!=='pending'||u.trialRequestedAt<Date.now()-trialWeek)throw Error('انتهت صلاحية الطلب');
-                    tx.update(userRef,{trialStatus:decision,trialDecidedAt:decidedAt});
-                });trialLocalDecision(teacherEmail,decision,decidedAt);
-                // Owner actions update the realtime lists automatically; no confirmation dialog.
-
-            } catch (err) {
-                showCustomMessage('تعذر حفظ القرار',err.message,'warning');
-            }
+            if(!qOwner()||!['approved','rejected'].includes(decision)||ownerTrialActions.has(teacherEmail))return;
+            const row=allUsersCache.find(u=>u.email===teacherEmail);if(row?.trialStatus!=='pending')return;
+            const epoch=ownerTrialEpoch, time=ownerLastDecision=Math.max(Date.now(),ownerLastDecision+1);
+            const feedback=(message,error=false)=>{if(epoch!==ownerTrialEpoch||!qOwner())return;const el=Q('ownerTrialFeedback');el.textContent=message;el.className='text-xs font-bold '+(error?'text-rose-700':'text-teal-800');};
+            ownerTrialActions.set(teacherEmail,{decision,time});renderOwnerRequestsUI();feedback('جاري حفظ القرار…');
+            try{
+                const saved=await runTransaction(db,async tx=>{
+                    const ref=getUserDocRef(teacherEmail),u=(await tx.get(ref)).data();
+                    if(!u)throw Error('الحساب غير موجود');
+                    if(u.trialStatus===decision||(decision==='approved'&&u.trialStatus==='used'))return {trialStatus:u.trialStatus,trialDecidedAt:Number(u.trialDecidedAt)||time};
+                    if(u.trialStatus!=='pending')throw Error('تم اتخاذ قرار سابق لهذا الطلب');
+                    tx.update(ref,{trialStatus:decision,trialDecidedAt:time});return {trialStatus:decision,trialDecidedAt:time};
+                });
+                if(epoch!==ownerTrialEpoch||!qOwner())return;
+                allUsersCache=allUsersCache.map(u=>u.email===teacherEmail&&(u.trialDecidedAt||0)<=saved.trialDecidedAt?{...u,...saved}:u);
+                feedback(decision==='approved'?'تم قبول الطلب بنجاح — 3 تجارب بدون التصحيح التلقائي.':'تم رفض الطلب بنجاح.');
+            }catch(err){console.error('Trial decision:',err);feedback('تعذر حفظ القرار: '+(err.message||'تحقق من الاتصال')+' — يمكنك المحاولة مجدداً.',true);}
+            finally{if(epoch===ownerTrialEpoch&&qOwner()){ownerTrialActions.delete(teacherEmail);renderOwnerRequestsUI();}}
         };
 
         window.generateNewSubscriptionCode = async function() {
@@ -3904,8 +3925,62 @@ firebase deploy --only functions:qudwaGradingV2</pre><button class="qd-btn" id="
             if(document.fonts?.ready)document.fonts.ready.then(()=>{qFitExamPages();adjustA4PreviewScale();});
         }
         function qFitExamPages(){const root=Q('printableExamSheet');for(const page of root.querySelectorAll('[data-q-page]')){const inner=page.firstElementChild;inner.style.transform='none';inner.style.width='100%';inner.style.flexShrink='0';const cs=getComputedStyle(page),avail=page.clientHeight-parseFloat(cs.paddingTop)-parseFloat(cs.paddingBottom);const natural=inner.scrollHeight;if(natural>avail+1){inner.style.transform=`scale(${avail/natural})`;inner.style.transformOrigin='top center';}}}
-        async function qCaptureExamPages(){const root=Q('printableExamSheet'),sc=Q('a4ScaleContainer'),vp=Q('a4PreviewViewport'),old=[sc.style.transform,vp.style.height,vp.style.overflow];try{sc.style.transform='none';vp.style.height='auto';vp.style.overflow='visible';if(document.fonts?.ready)await document.fonts.ready;await Promise.all([...root.querySelectorAll('img')].map(x=>x.decode().catch(()=>{})));qFitExamPages();await new Promise(r=>requestAnimationFrame(r));const canvases=[];for(const page of root.querySelectorAll('[data-q-page]'))canvases.push(await html2canvas(page,{scale:2,width:794,height:1122,backgroundColor:'#fff',logging:false,useCORS:true}));return canvases;}finally{[sc.style.transform,vp.style.height,vp.style.overflow]=old;}}
-        async function qDownloadMultiExam(format){const btn=Q(format==='pdf'?'btnDownloadPdf':'btnDownloadImg');btn.disabled=true;try{const cs=await qCaptureExamPages();if(format==='pdf'){const {jsPDF}=window.jspdf,pdf=new jsPDF({format:'a4',unit:'mm',compress:true});cs.forEach((c,i)=>{if(i)pdf.addPage();pdf.addImage(c.toDataURL('image/jpeg',.96),'JPEG',0,0,210,297);});showRealDownloadLinks(pdf.output('blob'),'اسئلة_'+Date.now()+'.pdf');}else{const out=document.createElement('canvas'),scale=Math.min(1,15000/(cs.length*cs[0].height),Math.sqrt(24000000/(cs.length*cs[0].width*cs[0].height)));out.width=Math.round(cs[0].width*scale);out.height=Math.round(cs.length*cs[0].height*scale);const ctx=out.getContext('2d');ctx.fillStyle='#fff';ctx.fillRect(0,0,out.width,out.height);cs.forEach((c,i)=>ctx.drawImage(c,0,i*c.height*scale,out.width,c.height*scale));showRealDownloadLinks(await canvasAsBlob(out),'اسئلة_'+Date.now()+'.png');}}catch(e){showCustomMessage('تعذر التصدير',e.message,'error');}finally{btn.disabled=false;}}
+        // Capture the layout using html2canvas, but draw logical text lines using native
+        // Canvas shaping (Arabic joining, ligatures and bidi). Never reverse letters.
+        async function qCaptureNativeText(page,options={}){
+            if(typeof window.html2canvas!=='function')throw Error('مكتبة التصدير غير متاحة. حدّث الصفحة وتحقق من الاتصال.');
+            if(document.fonts?.ready)await document.fonts.ready;
+            const nativeNodes=[];const walker=document.createTreeWalker(page,NodeFilter.SHOW_TEXT);
+            for(let node;node=walker.nextNode();){const p=node.parentElement;if(!p||!node.data.trim()||p.closest('script,style,svg,textarea,select'))continue;const st=getComputedStyle(p);if(st.display==='none'||st.visibility==='hidden'||!p.getClientRects().length)continue;nativeNodes.push({node,p});}
+            const fontOf=st=>`${st.fontStyle} ${st.fontWeight} ${st.fontSize} ${st.fontFamily}`;
+            // Explicitly request every font/weight in this page, including Arabic-only subsets.
+            if(document.fonts?.load){const fonts=new Map();for(const {node,p} of nativeNodes){const f=fontOf(getComputedStyle(p));fonts.set(f,(fonts.get(f)||'')+node.data);}await Promise.allSettled([...fonts].map(([f,t])=>document.fonts.load(f,t)));await document.fonts.ready;}
+            const rect=page.getBoundingClientRect(),w=options.width||page.offsetWidth,h=options.height||page.offsetHeight;
+            if(!w||!h)throw Error('تعذر قياس الورقة. افتح المعاينة أولاً.');
+            const lines=[],hiddenParents=new Map(),childColors=new Map(),ranges=document.createRange();
+            const segmenter=typeof Intl.Segmenter==='function'?new Intl.Segmenter(undefined,{granularity:'grapheme'}):null;
+            const sample=document.createElement('div');sample.style.cssText='position:fixed;left:-16000px;top:0;visibility:hidden;white-space:pre;display:inline-block;line-height:normal;padding:0;border:0;margin:0;pointer-events:none';
+            const measureText=document.createTextNode('');const baselineMarker=document.createElement('span');baselineMarker.style.cssText='display:inline-block;width:0;height:0;vertical-align:baseline;padding:0;border:0;margin:0';sample.append(measureText,baselineMarker);document.body.appendChild(sample);
+            const baselineCache=new Map();
+            const baselineFor=(font,text,rangeHeight)=>{const key=font+'|'+Math.round(rangeHeight*10)+'|'+(/[\u0600-\u08ff]/.test(text)?'ar':'other');if(baselineCache.has(key))return baselineCache.get(key);sample.style.font=font;measureText.data=text;const r=document.createRange();r.selectNodeContents(measureText);const top=r.getBoundingClientRect().top;const b=baselineMarker.getBoundingClientRect().top-top;baselineCache.set(key,b);return b;};
+            const scaleOf=p=>{let factor=1;for(let el=p;el&&el!==page;el=el.parentElement){const tr=getComputedStyle(el).transform;if(tr&&tr!=='none'){const m=new DOMMatrixReadOnly(tr);factor*=Math.hypot(m.a,m.b);}}return factor;};
+            let serial=0;
+            try{
+                for(const {node,p} of nativeNodes){
+                    const st=getComputedStyle(p),font=fontOf(st),factor=scaleOf(p),text=node.data;
+                    if(!factor)continue;
+                    let groups=[],g=null,offset=0;
+                    const chunks=segmenter?[...segmenter.segment(text)].map(x=>({start:x.index,end:x.index+x.segment.length})):Array.from(text,ch=>{const start=offset;offset+=ch.length;return {start,end:offset};});
+                    for(const chunk of chunks){ranges.setStart(node,chunk.start);ranges.setEnd(node,chunk.end);const r=ranges.getBoundingClientRect();
+                        if(!r.height||!r.width)continue;
+                        if(!g||Math.abs(r.top-g.top)>Math.max(1.5,2*factor)){g={start:chunk.start,end:chunk.end,top:r.top,left:r.left,right:r.right,height:r.height};groups.push(g);}
+                        else{g.end=chunk.end;g.left=Math.min(g.left,r.left);g.right=Math.max(g.right,r.right);g.height=Math.max(g.height,r.height);}
+                    }
+                    const before=lines.length;
+                    for(const g of groups){const value=text.slice(g.start,g.end);if(!value.trim())continue;const baseline=baselineFor(font,value,g.height/factor);let decorated=false;for(let el=p;el&&el!==page;el=el.parentElement){if(getComputedStyle(el).textDecorationLine.includes('underline')){decorated=true;break;}}
+                        lines.push({text:value,font,factor,x:g.left-rect.left,y:g.top-rect.top+baseline*factor,width:g.right-g.left,color:st.color,direction:st.direction,underline:decorated,size:parseFloat(st.fontSize)});
+                    }
+                    if(lines.length===before)continue;
+                    if(!hiddenParents.has(p)){hiddenParents.set(p,{id:'t'+(++serial),border:[st.borderTopColor,st.borderRightColor,st.borderBottomColor,st.borderLeftColor]});for(const child of p.children)childColors.set(child,getComputedStyle(child).color);}
+                }
+            }finally{sample.remove();}
+            // Preserve all borders/child colours. Only suppress text already drawn natively.
+            // Attributes are temporary and are removed even if export fails.
+            const marked=[];const mark=(el,id)=>{const old=el.getAttribute('data-qd-native-export');el.setAttribute('data-qd-native-export',id);marked.push([el,old]);};
+            const records=[];for(const [p,v] of hiddenParents){mark(p,v.id);records.push({...v,hide:true});}
+            for(const [el,color] of childColors){if(hiddenParents.has(el))continue;const id='c'+(++serial);mark(el,id);records.push({id,color,hide:false});}
+            let canvas;
+            try{canvas=await window.html2canvas(page,{...options,onclone:async(cloned,clonedPage)=>{
+                if(typeof options.onclone==='function')await options.onclone(cloned,clonedPage);
+                for(const item of records){const el=cloned.querySelector('[data-qd-native-export="'+item.id+'"]');if(!el)continue;if(item.hide){['top','right','bottom','left'].forEach((side,i)=>el.style.setProperty('border-'+side+'-color',item.border[i],'important'));el.style.setProperty('color','transparent','important');el.style.setProperty('text-shadow','none','important');}else el.style.setProperty('color',item.color,'important');}
+            }});}finally{for(const [el,old] of marked){if(old===null)el.removeAttribute('data-qd-native-export');else el.setAttribute('data-qd-native-export',old);}}
+            const ctx=canvas.getContext('2d');if(!ctx)throw Error('تعذر رسم النص');ctx.save();ctx.scale(canvas.width/w,canvas.height/h);
+            for(const line of lines){ctx.save();ctx.translate(line.x,line.y);ctx.scale(line.factor,line.factor);ctx.font=line.font;ctx.direction=line.direction==='rtl'?'rtl':'ltr';ctx.textAlign='left';ctx.textBaseline='alphabetic';ctx.fillStyle=line.color;const width=line.width/line.factor,actual=ctx.measureText(line.text).width;if(actual>0&&width>0)ctx.scale(width/actual,1);ctx.fillText(line.text,0,0);if(line.underline){ctx.strokeStyle=line.color;ctx.lineWidth=Math.max(1,line.size*.055);ctx.beginPath();ctx.moveTo(0,line.size*.12);ctx.lineTo(actual,line.size*.12);ctx.stroke();}ctx.restore();}
+            ctx.restore();return canvas;
+        }
+        async function qCaptureExamPages(){const root=Q('printableExamSheet'),sc=Q('a4ScaleContainer'),vp=Q('a4PreviewViewport'),old=[sc.style.transform,vp.style.height,vp.style.overflow];try{sc.style.transform='none';vp.style.height='auto';vp.style.overflow='visible';if(document.fonts?.ready)await document.fonts.ready;await Promise.all([...root.querySelectorAll('img')].map(x=>x.decode().catch(()=>{})));qFitExamPages();await new Promise(r=>requestAnimationFrame(r));const canvases=[];for(const page of root.querySelectorAll('[data-q-page]'))canvases.push(await qCaptureNativeText(page,{scale:2,width:794,height:1122,backgroundColor:'#fff',logging:false,useCORS:true}));return canvases;}finally{[sc.style.transform,vp.style.height,vp.style.overflow]=old;}}
+        let qExamExportBusy=false;
+        async function qDownloadMultiExam(format){if(qExamExportBusy)return;qExamExportBusy=true;const btn=Q(format==='pdf'?'btnDownloadPdf':'btnDownloadImg'),other=Q(format==='pdf'?'btnDownloadImg':'btnDownloadPdf'),old=btn.innerHTML;btn.disabled=true;other.disabled=true;btn.innerHTML='<i class="fa-solid fa-spinner fa-spin"></i> جاري التصدير…';try{const cs=await qCaptureExamPages();if(format==='pdf'){const {jsPDF}=window.jspdf,pdf=new jsPDF({format:'a4',unit:'mm',compress:true});cs.forEach((c,i)=>{if(i)pdf.addPage();pdf.addImage(c.toDataURL('image/png'),'PNG',0,0,210,297,undefined,'FAST');});showRealDownloadLinks(pdf.output('blob'),'اسئلة_'+Date.now()+'.pdf');}else{const out=document.createElement('canvas'),scale=Math.min(1,15000/(cs.length*cs[0].height),Math.sqrt(24000000/(cs.length*cs[0].width*cs[0].height)));out.width=Math.round(cs[0].width*scale);out.height=Math.round(cs.length*cs[0].height*scale);const ctx=out.getContext('2d');ctx.fillStyle='#fff';ctx.fillRect(0,0,out.width,out.height);cs.forEach((c,i)=>ctx.drawImage(c,0,i*c.height*scale,out.width,c.height*scale));showRealDownloadLinks(await canvasAsBlob(out),'اسئلة_'+Date.now()+'.png');}}catch(e){showCustomMessage('تعذر التصدير',e.message,'error');}finally{qExamExportBusy=false;btn.disabled=false;other.disabled=false;btn.innerHTML=old;}}
 
         function renderPrintablePage(data, sheet) {
             const isRtl = data.dir === 'rtl';
@@ -4150,7 +4225,7 @@ firebase deploy --only functions:qudwaGradingV2</pre><button class="qd-btn" id="
                 const height = Math.max(1122, sheet.scrollHeight, sheet.offsetHeight);
                 // Avoid GPU memory exhaustion on mid-range Android phones.
                 const scale = height > 4300 ? 1.3 : (height > 2400 ? 1.55 : 2);
-                return await window.html2canvas(sheet, {
+                return await qCaptureNativeText(sheet, {
                     scale,
                     useCORS: true,
                     allowTaint: false,
@@ -4342,7 +4417,7 @@ firebase deploy --only functions:qudwaGradingV2</pre><button class="qd-btn" id="
         function qGradeText(g){return !g?'—':g.max==null?String(g.score):`${g.score} / ${g.max}`;}
         function qModal(title,html){if(!qAllowed())return;Q('qdModalTitle').textContent=title;Q('qdModalBody').innerHTML=html;Q('qdModal').classList.remove('hidden');}
         window.qClose=()=>{Q('qdModal').classList.add('hidden');Q('qdModalBody').innerHTML='';};
-        function qClear(){clearGrading();allUsersCache=[];qEndTrial();qLoading=null;qSyncError='';window.qClose();qAccount='';qTab='board';questionsList=[];currentEditingHistoryId=null;qState={classes:[],plans:[]};qClassId='';qStudentId='';qBoard=[];qBoardOwner='';Q('sectionClasses').innerHTML='';Q('qdAssistantContent').innerHTML='';}
+        function qClear(){Q('qdAccessModal').classList.add('hidden');clearGrading();allUsersCache=[];qEndTrial();qLoading=null;qSyncError='';window.qClose();qAccount='';qTab='board';questionsList=[];currentEditingHistoryId=null;qState={classes:[],plans:[]};qClassId='';qStudentId='';qBoard=[];qBoardOwner='';Q('sectionClasses').innerHTML='';Q('qdAssistantContent').innerHTML='';}
         function qNotice(){return '<p class="qd-sync"><i class="fa-solid fa-cloud"></i> تحفظ سجلاتك في حسابك عند نجاح الحفظ.</p>';}
         async function qRenderClasses(){const host=Q('sectionClasses');if(!qActive('classes')){host.innerHTML=qLockCard('classes');return;}if(!qLoad()){host.innerHTML=qLoadingView();if(!(await qPrepare())){if(currentTeacher&&qActive('classes')&&!host.classList.contains('hidden'))host.innerHTML=qLoadError('classes');return;}if(host.classList.contains('hidden')||!qActive('classes'))return;}
             const c=qClass();if(!c){const count=qState.classes.reduce((n,x)=>n+x.students.length,0);host.innerHTML=`<div class="qd-hero"><span class="qd-eyebrow">مساحتك التعليمية</span><h2>إدارة الشعب</h2><p>${qState.classes.length} شعبة • ${count} طالب</p></div><div class="flex items-center justify-between gap-2"><div>${qNotice()}</div>${qBtn('<i class="fa-solid fa-plus"></i> إنشاء شعبة','qClassForm()')}</div><div class="qd-class-grid">${qState.classes.map(x=>`<article class="qd-class-card"><div class="qd-class-top"><span class="qd-choice-icon"><i class="fa-solid fa-users"></i></span><div class="min-w-0 flex-1"><h3>${qEsc(x.name)}</h3><p>${qEsc(x.grade)} • ${qEsc(x.subject)}</p></div></div><div class="qd-class-body"><p class="qd-muted"><i class="fa-solid fa-school"></i> ${qEsc(x.school)}</p><div class="qd-class-meta"><div><small>الطلاب</small><b>${x.students.length} طالب</b></div><div><small>العام الدراسي</small><b>${qEsc(x.year)}</b></div></div><div class="qd-card-actions">${qBtn('فتح الشعبة',`qOpenClass('${x.id}')`)}<button class="qd-icon-btn" title="تعديل الشعبة" aria-label="تعديل الشعبة" onclick="qClassForm('${x.id}')"><i class="fa-solid fa-pen"></i></button><button class="qd-icon-btn danger" title="حذف الشعبة" aria-label="حذف الشعبة" onclick="qDeleteClass('${x.id}')"><i class="fa-solid fa-trash"></i></button></div></div></article>`).join('')}</div>${!qState.classes.length?'<div class="qd-empty"><i class="fa-solid fa-users text-3xl mb-3 text-teal-700"></i><p>أنشئ شعبتك الأولى وابدأ بإضافة الطلاب والدرجات.</p></div>':''}`;return;}
@@ -4368,7 +4443,7 @@ firebase deploy --only functions:qudwaGradingV2</pre><button class="qd-btn" id="
         window.qSelectGrades=v=>document.querySelectorAll('.qd-grade-choice').forEach(x=>x.checked=v);
         function qTable(headers,rows){return `<table class="qd-print-table"><thead><tr>${headers.map(x=>`<th>${qEsc(x)}</th>`).join('')}</tr></thead><tbody>${rows.map(r=>`<tr>${r.map(x=>`<td>${qEsc(x)}</td>`).join('')}</tr>`).join('')}</tbody></table>`;}
         function qPage(title,subtitle,body){return `<div class="qd-print-page" dir="rtl"><h1>${qEsc(title)}</h1><p>${qEsc(subtitle)}</p>${body}<footer>الاستاذ قدوة</footer></div>`;}
-        async function qRenderPages(pages,format,name,target='qdDownload'){if(!qAllowed()||qBusy)return;qBusy=true;const owner=qAccount;const host=Q('qdExportStage');try{host.innerHTML=pages.join('');if(document.fonts?.ready)await document.fonts.ready;const canvases=[];for(const el of host.children){await Promise.all([...el.querySelectorAll('img')].map(x=>x.decode().catch(()=>{})));canvases.push(await html2canvas(el,{scale:1.6,backgroundColor:'#fff',logging:false,useCORS:true}));}if(qAllowed()&&qAccount===owner)await qExportCanvases(canvases,format,name,target);}catch(e){showCustomMessage('تعذّر التصدير',e.message,'error');}finally{host.innerHTML='';qBusy=false;}}
+        async function qRenderPages(pages,format,name,target='qdDownload'){if(!qAllowed()||qBusy)return;qBusy=true;const owner=qAccount;const host=Q('qdExportStage');try{host.innerHTML=pages.join('');if(document.fonts?.ready)await document.fonts.ready;const canvases=[];for(const el of host.children){await Promise.all([...el.querySelectorAll('img')].map(x=>x.decode().catch(()=>{})));canvases.push(await qCaptureNativeText(el,{scale:1.6,backgroundColor:'#fff',logging:false,useCORS:true}));}if(qAllowed()&&qAccount===owner)await qExportCanvases(canvases,format,name,target);}catch(e){showCustomMessage('تعذّر التصدير',e.message,'error');}finally{host.innerHTML='';qBusy=false;}}
         async function qExportCanvases(cs,format,name,target){if(!cs.length)return;let blob;if(format==='pdf'){const {jsPDF}=window.jspdf;const pdf=new jsPDF({unit:'mm',format:'a4',orientation:cs[0].width>cs[0].height?'landscape':'portrait',compress:true});cs.forEach((c,i)=>{if(i)pdf.addPage('a4',c.width>c.height?'landscape':'portrait');const w=pdf.internal.pageSize.getWidth(),h=pdf.internal.pageSize.getHeight(),s=Math.min(w/c.width,h/c.height);pdf.addImage(c.toDataURL('image/jpeg',.94),'JPEG',(w-c.width*s)/2,0,c.width*s,c.height*s);});blob=pdf.output('blob');}else{const joined=document.createElement('canvas');const w=Math.max(...cs.map(c=>c.width)),h=cs.reduce((a,c)=>a+c.height,0);const scale=Math.min(1,15000/h,Math.sqrt(24000000/(w*h)));joined.width=Math.max(1,Math.round(w*scale));joined.height=Math.max(1,Math.round(h*scale));const ctx=joined.getContext('2d');ctx.fillStyle='#fff';ctx.fillRect(0,0,joined.width,joined.height);let y=0;for(const c of cs){ctx.drawImage(c,0,y,c.width*scale,c.height*scale);y+=c.height*scale;}blob=await canvasAsBlob(joined);}qDownload(blob,name+'.'+format,target);if(target==='qdBoardDownload'&&!qPaid()&&qTrialSession?.feature==='board')qTrialSession.boardExported=true;}
         function qDownload(blob,name,target){const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download=name;a.textContent='اضغط هنا لتنزيل '+name;a.className='qd-btn';const container=Q(target);if(container){container.replaceChildren(a);}else{document.body.appendChild(a);}a.click();if(!container)a.remove();setTimeout(()=>URL.revokeObjectURL(url),300000);}
         window.qPrintGrades=(one,format)=>{const c=qClass(),s=qStudent();const indices=[...document.querySelectorAll('.qd-grade-choice:checked')].map(x=>Number(x.value));if(!indices.length)return alert('اختر نوع درجة واحداً على الأقل');const subtitle=[c.school,c.grade,c.name,c.subject,c.year,c.teacher].join(' | ');let pages=[];if(one){pages=[qPage('كشف درجات '+s.name,subtitle,qTable(['نوع الدرجة','الدرجة'],indices.map(i=>[qTypes[i],qGradeText(s.grades[i])])) )];}else{const all=qSorted(c);for(let j=0;j<Math.max(1,all.length);j+=22){pages.push(qPage('كشف درجات الشعبة',subtitle,qTable(['ت','اسم الطالب',...indices.map(i=>qTypes[i])],all.slice(j,j+22).map((s,k)=>[j+k+1,s.name,...indices.map(i=>qGradeText(s.grades[i]))]))));}}qRenderPages(pages,format,one?'درجات الطالب':'درجات الشعبة');};
