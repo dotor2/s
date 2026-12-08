@@ -280,6 +280,66 @@
 @media(prefers-reduced-motion:reduce){#splashScreen:before,#splashScreen:after,.brand-intro,.brand-intro span:after{animation:none}}
 .qb-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:10px}.qb-card{border:1px solid #dce6e1;border-radius:14px;padding:10px;background:white;display:grid;gap:8px}.qb-card img{width:100%;height:170px;object-fit:contain;background:#f1f5f9;border-radius:8px}.qb-preview{display:grid;gap:8px}.qb-preview canvas{width:100%;height:auto;display:block;max-height:420px;object-fit:contain}.qb-controls{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.qb-controls input[type=range]{width:100%;accent-color:#0f766e}.qb-toolbar{display:flex;gap:6px;flex-wrap:wrap}.qb-toolbar button{flex:1}.qd-btn:disabled{cursor:wait;opacity:.55}
 </style>
+<style id="qdExamPrintCSS">
+/* QD EXAM ENGINE: one fixed A4 frame per explicitly selected page. */
+.exam-pages-wrapper{width:794px;display:flex;flex-direction:column;gap:12px;flex:none}
+#a4ScaleContainer{width:794px;flex:0 0 794px;transform-origin:top center}
+.exam-pages-wrapper .exam-paper-base{position:relative;display:block;box-sizing:border-box;width:794px;height:1122px;min-height:1122px;padding:0;margin:0;background:white;color:#111827;overflow:hidden;flex:none;box-shadow:none;outline:none;font-family:Cairo,Arial,sans-serif;font-size:16px;line-height:1.5}
+.exam-pages-wrapper .exam-paper-base.exam-tier-daily{border:2px solid #1e293b}
+.exam-pages-wrapper .exam-paper-base.exam-tier-weekly{border:3px double #0f766e;box-shadow:inset 0 0 0 1px #99f6e4}
+.exam-pages-wrapper .exam-paper-base.exam-tier-monthly{border:3px solid #17212b;box-shadow:inset 0 0 0 2px white,inset 0 0 0 3px #334155}
+.exam-pages-wrapper .exam-paper-base.exam-tier-comprehensive{border:4px double #111827;box-shadow:inset 0 0 0 2px white,inset 0 0 0 3px #334155}
+.qd-exam-frame{position:absolute;inset:24px 32px 24px;box-sizing:border-box}
+.exam-pages-wrapper .exam-fit-inner{position:absolute;top:0;left:0;display:flex;flex-direction:column;justify-content:flex-start!important;box-sizing:border-box;min-height:0;width:100%;transform-origin:top left;gap:0}
+.exam-pages-wrapper .exam-fit-inner *{box-sizing:border-box;min-width:0;letter-spacing:normal!important;word-spacing:normal;font-kerning:normal;font-variant-ligatures:normal;text-transform:none;word-break:normal;overflow-wrap:break-word;text-rendering:optimizeLegibility}
+.exam-pages-wrapper .exam-fit-inner p,.exam-pages-wrapper .exam-fit-inner h2,.exam-pages-wrapper .exam-fit-inner figure{margin:0}
+.qd-exam-header,.qd-exam-footer{flex:none}
+.qd-exam-bismillah{text-align:center;font-size:14px;font-weight:800;margin-bottom:8px}
+.qd-exam-heading{display:flex;align-items:center;gap:12px;padding-bottom:10px;border-bottom:2px solid #1e293b}
+.qd-exam-heading>div{flex:1 1 0;min-width:0;font-size:14px;font-weight:800;line-height:1.55}
+.qd-exam-heading>div:nth-child(2){flex:1.35 1 0;text-align:center}
+.qd-exam-heading h2{font-size:18px;font-weight:800;line-height:1.45;margin:0 0 4px!important}
+.qd-exam-year{font-size:13px}
+.qd-exam-student{display:flex;gap:24px;align-items:baseline;padding:7px 0;border-bottom:1px solid #334155;font-size:13px;font-weight:800}
+.qd-exam-student>div{display:flex;align-items:baseline;gap:5px;flex:2;min-width:0}
+.qd-exam-student>div+div{flex:1}
+.qd-exam-dots{flex:1;min-width:15px;height:1em;border-bottom:1px dotted #475569}
+.qd-exam-note{font-size:13px;font-weight:800;text-align:center;padding:6px 0 0;white-space:pre-wrap}
+.qd-exam-continued{font-size:15px;font-weight:800;text-align:center;padding:0 0 9px;border-bottom:1px solid #334155}
+.exam-pages-wrapper .exam-fit-inner .exam-questions{display:flex;flex-direction:column;justify-content:flex-start!important;flex:0 0 auto!important;min-height:0;gap:0;margin:0;padding:12px 0 16px;line-height:1.55}
+.exam-pages-wrapper .exam-fit-inner .exam-questions>.qd-exam-question{display:block;flex:0 0 auto!important;min-height:0!important;min-width:0;width:100%;margin:0;padding:7px 0;break-inside:avoid}
+.exam-pages-wrapper .qd-exam-question+.qd-exam-question{border-top:1px solid #cbd5e1}
+.qd-exam-question:first-child{padding-top:0!important}
+.qd-exam-question-row{display:flex;align-items:flex-start;gap:7px;width:100%;min-width:0}
+.qd-exam-number{flex:none;white-space:nowrap;font-weight:800}
+.qd-exam-text{flex:1 1 0;min-width:0;font-weight:800}
+.qd-exam-grade{flex:0 1 auto;max-width:24%;font-weight:800;text-align:end;white-space:normal;line-height:1.55}
+.qd-exam-section{font-weight:800;text-decoration:underline;margin-bottom:4px;white-space:pre-wrap}
+.exam-pages-wrapper .rich-question-line{display:block;white-space:pre-wrap;overflow-wrap:break-word;word-break:normal;min-height:0;line-height:inherit;font-weight:800}
+.exam-pages-wrapper .rich-question-line.quote{text-align:center}
+.exam-pages-wrapper .rich-table-holder{display:flex;justify-content:center;max-width:100%;width:100%;margin:5px 0;overflow:visible}
+.exam-pages-wrapper .rich-table-holder table{border-collapse:collapse;table-layout:fixed;width:100%;max-width:100%;min-width:0;font-size:.86em;line-height:1.4;background:#fff;margin:0}
+.exam-pages-wrapper .rich-table-holder td,.exam-pages-wrapper .rich-table-holder th{border:1px solid #1e293b;padding:4px 5px;min-width:0;text-align:center;vertical-align:middle;white-space:pre-wrap;overflow-wrap:break-word}
+.exam-pages-wrapper .rich-table-holder th{background:#f1f5f9;font-weight:800}
+.exam-pages-wrapper .rich-table-holder .rich-table-title{background:#e2e8f0}
+.exam-pages-wrapper .rich-image-wrap{display:flex;width:100%;max-width:100%;margin:6px 0}
+.exam-pages-wrapper .rich-image-wrap figure{max-width:100%;flex:0 1 auto;margin:0}
+.exam-pages-wrapper .rich-image-wrap img{display:block;width:100%;height:auto;max-width:100%;object-fit:contain;border-radius:0}
+.exam-pages-wrapper .rich-image-wrap figcaption{font-size:.78em;text-align:center;line-height:1.4;margin-top:3px;color:#334155}
+.exam-pages-wrapper .math-fraction{display:inline-flex;flex-direction:column;align-items:center;justify-content:center;vertical-align:middle;direction:ltr;line-height:1.1;margin:0 .12em;white-space:nowrap;text-align:center}
+.exam-pages-wrapper .math-fraction .numerator{display:block;border-bottom:1.5px solid currentColor;padding:0 .22em .1em;min-width:1.2em}
+.exam-pages-wrapper .math-fraction .denominator{display:block;padding:.1em .22em 0}
+.exam-pages-wrapper .math-mixed{display:inline-flex;align-items:center;gap:.1em;direction:ltr;white-space:nowrap}
+.exam-pages-wrapper .font-cairo{font-family:Cairo,Arial,sans-serif}
+.exam-pages-wrapper .font-amiri{font-family:Amiri,'Noto Naskh Arabic',Arial,serif}
+.exam-pages-wrapper .font-tajawal{font-family:Tajawal,Arial,sans-serif}
+.exam-pages-wrapper .font-almarai{font-family:Almarai,Arial,sans-serif}
+.exam-pages-wrapper .font-kufi{font-family:'Noto Kufi Arabic',Arial,sans-serif}
+.exam-pages-wrapper .qd-exam-footer{display:flex;align-items:flex-end;justify-content:space-between;gap:10px;margin-top:auto;padding-top:9px;border-top:1.5px solid #1e293b;font-size:13px;font-weight:800;line-height:1.5}
+.qd-exam-footer>div{flex:1 1 0;min-width:0;text-align:center;white-space:pre-wrap}
+.qd-exam-footer>div:nth-child(2){flex:1.25 1 0}
+.qd-exam-footer.qd-next-page{display:block;text-align:center;font-size:12px}
+</style>
 </head>
 <body class="bg-slate-100 text-slate-800">
 
@@ -658,7 +718,7 @@
                     </div>
 
                     <div class="pt-1">
-                        <label class="qd-check"><input id="secondPage" type="checkbox"> إضافة صفحة ثانية وتوزيع الأسئلة عليها</label><button onclick="saveAndGenerateExam()" class="w-full py-2.5 px-4 rounded-xl bg-gradient-to-r from-teal-700 to-emerald-600 hover:from-teal-800 hover:to-emerald-700 text-white font-extrabold text-xs shadow-md shadow-teal-700/20 transition flex items-center justify-center gap-2">
+                        <label class="qd-check"><input id="secondPage" type="checkbox"> إضافة صفحة ثانية (السؤال ٧ وما بعده فقط)</label><p class="qd-muted" style="margin:-2px 0 8px">بدون تحديد هذا الخيار تبقى جميع الأسئلة في صفحة واحدة. إذا كان عدد الأسئلة أقل من ٧ فلن تُضاف صفحة فارغة.</p><button onclick="saveAndGenerateExam()" class="w-full py-2.5 px-4 rounded-xl bg-gradient-to-r from-teal-700 to-emerald-600 hover:from-teal-800 hover:to-emerald-700 text-white font-extrabold text-xs shadow-md shadow-teal-700/20 transition flex items-center justify-center gap-2">
                             <i class="fa-solid fa-file-circle-check"></i>
                             <span>حفظ ومعاينة ورقة الأسئلة (A4)</span>
                         </button>
@@ -681,7 +741,7 @@
                         </div>
                     </div>
 
-                    <!-- Page count selected in the builder -->
+                    <p id="qdExamFitNote" class="hidden text-xs text-amber-800 bg-amber-50 px-3 py-2" role="status"></p>
                 </div>
 
                 <!-- Scaled A4 Sheet Viewport -->
@@ -3729,7 +3789,7 @@
             document.getElementById('downloadFallbackBox').classList.add('hidden');
             window.scrollTo({ top: 0, behavior: 'smooth' });
 
-            setTimeout(adjustA4PreviewScale, 60);
+            await qPrepareExamLayout();
         };
 
         function buildAndRenderOfficialExamSheet() {
@@ -3764,7 +3824,7 @@
                 questions: filledQuestions
             });
 
-            setTimeout(adjustA4PreviewScale, 50);
+
         }
 
         window.backToBuilderFromPreview = function() {
@@ -3788,13 +3848,15 @@
             const sheet = document.getElementById('printableExamSheet');
             if (!viewport || !scaleContainer || !sheet) return;
 
-            const availableWidth = viewport.clientWidth - 16;
+            if (!viewport.clientWidth) return;
+            const style = getComputedStyle(viewport);
+            const availableWidth = viewport.clientWidth - parseFloat(style.paddingLeft) - parseFloat(style.paddingRight);
             const sheetNaturalWidth = 794;
             const scale = Math.min(1, availableWidth / sheetNaturalWidth);
 
             scaleContainer.style.transform = `scale(${scale})`;
             const scaledHeight = sheet.offsetHeight * scale;
-            viewport.style.height = `${scaledHeight + 20}px`;
+            viewport.style.height = `${Math.ceil(scaledHeight + parseFloat(style.paddingTop) + parseFloat(style.paddingBottom) + 2)}px`;
         }
 
         // Helper to render sub-lines and automatically convert pipe-table rows (`| س | ١ | ٢ |`) into real bordered HTML tables
@@ -3843,233 +3905,203 @@
             return html;
         }
 
+        // Strict pagination: a second page exists ONLY by choice and starts at Q7.
+        function qExamBatches(questions, secondPage) {
+            return secondPage && questions.length > 6
+                ? [{offset:0,questions:questions.slice(0,6)}, {offset:6,questions:questions.slice(6)}]
+                : [{offset:0,questions:questions.slice()}];
+        }
+
         function renderPrintableSheet(data) {
             const root=Q('printableExamSheet');
             root.innerHTML='';
             root.className='exam-pages-wrapper';root.removeAttribute('dir');
-            const count=data.questions.length;
-            const sizes=data.questions.map(q=>1+String(q.text||'').length/65+(String(q.text||'').match(/\n|\[\[[IT]:/g)||[]).length);
-            const half=sizes.reduce((a,b)=>a+b,0)/2;
-            let split=1,weight=sizes[0];
-            while(split<count-1 && Math.abs(weight+sizes[split]-half)<Math.abs(weight-half))weight+=sizes[split++];
-            const batches=Q('secondPage').checked && count>1 ? [{offset:0,questions:data.questions.slice(0,split)},{offset:split,questions:data.questions.slice(split)}] : [{offset:0,questions:data.questions}];
-            batches.forEach((b,i)=>{const page=document.createElement('div');root.appendChild(page);renderPrintablePage({...data,...b,isLast:i===batches.length-1},page);page.dataset.qPage=String(i+1);const inner=document.createElement('div');inner.className='exam-fit-inner';while(page.firstChild)inner.appendChild(page.firstChild);page.appendChild(inner);inner.style.minHeight='100%';});
-            Q('qdPageCount').textContent=batches.length===1?'صفحة A4 واحدة':'صفحتان A4';
-            requestAnimationFrame(()=>qFitExamPages());
-            Promise.all([...root.querySelectorAll('img')].map(img=>img.decode().catch(()=>{}))).then(()=>{qFitExamPages();adjustA4PreviewScale();});
-            if(document.fonts?.ready)document.fonts.ready.then(()=>{qFitExamPages();adjustA4PreviewScale();});
-        }
-        function qFitExamPages(){const root=Q('printableExamSheet');for(const page of root.querySelectorAll('[data-q-page]')){const inner=page.firstElementChild;inner.style.transform='none';inner.style.width='100%';inner.style.flexShrink='0';const cs=getComputedStyle(page),avail=page.clientHeight-parseFloat(cs.paddingTop)-parseFloat(cs.paddingBottom);const natural=inner.scrollHeight;if(natural>avail+1){inner.style.transform=`scale(${avail/natural})`;inner.style.transformOrigin='top center';}}}
-        async function qCaptureExamPages(){const root=Q('printableExamSheet'),sc=Q('a4ScaleContainer'),vp=Q('a4PreviewViewport'),old=[sc.style.transform,vp.style.height,vp.style.overflow];try{sc.style.transform='none';vp.style.height='auto';vp.style.overflow='visible';if(document.fonts?.ready)await document.fonts.ready;await Promise.all([...root.querySelectorAll('img')].map(x=>x.decode().catch(()=>{})));qFitExamPages();await new Promise(r=>requestAnimationFrame(r));const canvases=[];for(const page of root.querySelectorAll('[data-q-page]'))canvases.push(await html2canvas(page,{scale:2,width:794,height:1122,backgroundColor:'#fff',logging:false,useCORS:true}));return canvases;}finally{[sc.style.transform,vp.style.height,vp.style.overflow]=old;}}
-        async function qDownloadMultiExam(format){const btn=Q(format==='pdf'?'btnDownloadPdf':'btnDownloadImg');btn.disabled=true;try{const cs=await qCaptureExamPages();if(format==='pdf'){const {jsPDF}=window.jspdf,pdf=new jsPDF({format:'a4',unit:'mm',compress:true});cs.forEach((c,i)=>{if(i)pdf.addPage();pdf.addImage(c.toDataURL('image/jpeg',.96),'JPEG',0,0,210,297);});showRealDownloadLinks(pdf.output('blob'),'اسئلة_'+Date.now()+'.pdf');}else{const out=document.createElement('canvas'),scale=Math.min(1,15000/(cs.length*cs[0].height),Math.sqrt(24000000/(cs.length*cs[0].width*cs[0].height)));out.width=Math.round(cs[0].width*scale);out.height=Math.round(cs.length*cs[0].height*scale);const ctx=out.getContext('2d');ctx.fillStyle='#fff';ctx.fillRect(0,0,out.width,out.height);cs.forEach((c,i)=>ctx.drawImage(c,0,i*c.height*scale,out.width,c.height*scale));showRealDownloadLinks(await canvasAsBlob(out),'اسئلة_'+Date.now()+'.png');}}catch(e){showCustomMessage('تعذر التصدير',e.message,'error');}finally{btn.disabled=false;}}
-
-        function renderPrintablePage(data, sheet) {
-            const isRtl = data.dir === 'rtl';
-
-            const tierClasses = {
-                daily: 'exam-tier-daily',
-                weekly: 'exam-tier-weekly',
-                monthly: 'exam-tier-monthly',
-                comprehensive: 'exam-tier-comprehensive'
-            };
-
-            sheet.className = `exam-paper-base shadow-xl mx-auto ${tierClasses[data.type]||'exam-tier-monthly'}`;
-            sheet.setAttribute('dir', data.dir);
-
-            const qCount = data.questions.length;
-            const totalLines = data.questions.reduce((acc, q) => {
-                const lines = String(q.text || '').trim().split('\n').filter(l => l.trim() !== '').length;
-                const assets = (String(q.text || '').match(/\[\[[IT]:/g) || []).length;
-                return acc + Math.max(1, lines) + (assets * 3) + (q.sectionTitle && q.sectionTitle.trim() ? 1 : 0);
-            }, 0);
-
-            let mainFontSize = '20px';
-            let subFontSize = '19px';
-            let quoteFontSize = '21px';
-            let gradeFontSize = '16.5px';
-            let secTitleFontSize = '18px';
-            let lineHeightVal = '1.85';
-
-            {
-                if (qCount <= 4 && totalLines <= 10) {
-                    mainFontSize = '23px';
-                    subFontSize = '21.5px';
-                    quoteFontSize = '24px';
-                    gradeFontSize = '18.5px';
-                    secTitleFontSize = '20px';
-                    lineHeightVal = '1.95';
-                } else if (qCount <= 4) {
-                    mainFontSize = '20.5px';
-                    subFontSize = '19.5px';
-                    quoteFontSize = '21.5px';
-                    gradeFontSize = '17px';
-                    secTitleFontSize = '18.5px';
-                    lineHeightVal = '1.85';
-                } else if (qCount === 5 && totalLines <= 13) {
-                    mainFontSize = '21px';
-                    subFontSize = '19.5px';
-                    quoteFontSize = '22px';
-                    gradeFontSize = '17.5px';
-                    secTitleFontSize = '19px';
-                    lineHeightVal = '1.85';
-                } else if (qCount === 5) {
-                    mainFontSize = '18.5px';
-                    subFontSize = '17.5px';
-                    quoteFontSize = '19.5px';
-                    gradeFontSize = '15.5px';
-                    secTitleFontSize = '17px';
-                    lineHeightVal = '1.75';
-                } else if (qCount === 6 && totalLines <= 16) {
-                    mainFontSize = '19px';
-                    subFontSize = '18px';
-                    quoteFontSize = '20px';
-                    gradeFontSize = '16px';
-                    secTitleFontSize = '17.5px';
-                    lineHeightVal = '1.78';
-                } else if (qCount === 6) {
-                    mainFontSize = '17px';
-                    subFontSize = '16px';
-                    quoteFontSize = '18px';
-                    gradeFontSize = '14.5px';
-                    secTitleFontSize = '16px';
-                    lineHeightVal = '1.68';
-                } else {
-                    mainFontSize = totalLines <= 18 ? '17.5px' : '15.5px';
-                    subFontSize = totalLines <= 18 ? '16.5px' : '14.5px';
-                    quoteFontSize = totalLines <= 18 ? '18.5px' : '16.5px';
-                    gradeFontSize = totalLines <= 18 ? '15px' : '13.5px';
-                    secTitleFontSize = totalLines <= 18 ? '16.5px' : '15px';
-                    lineHeightVal = '1.62';
-                }
-            }
-
-            // Plain, small, neat "بسم الله الرحمن الرحيم" at the top center of the page (without ornate decorations)
-            const plainBismillah = isRtl ? 'بسم الله الرحمن الرحيم' : 'In the Name of Allah, the Most Gracious, the Most Merciful';
-
-            // Optional Student Name & Section Row
-            const studentNameRowHtml = (data.showStudentNameLine !== false)
-                ? `
-                    <div class="border-b-2 border-slate-800 pb-2 mb-1 flex items-center justify-between text-xs font-extrabold text-slate-900">
-                        <div class="flex-1">${isRtl ? 'اسم الطالب:' : 'Student Name:'} ......................................................................................</div>
-                        <div class="w-48">${isRtl ? 'الشعبة:' : 'Section:'} .....................................</div>
-                    </div>
-                `
-                : '';
-
-            // Small, subtle Exam Note right below the header / student name line and before Q1
-            const examNoteHtml = data.examNote
-                ? `<div class="pt-1 pb-0.5 text-center text-[12px] font-extrabold text-slate-800">( ${escapeHtml(data.examNote)} )</div>`
-                : '';
-
-            // 1. Top Iraqi Official Header (مع بسم الله الرحمن الرحيم صغيرة ومرتبة وبدون زخرفة في أعلى الوسط)
-            const headerHtml = `
-                <div class="shrink-0">
-                    <!-- Top-Center Small Plain Bismillah -->
-                    <div class="text-center pb-1.5">
-                        <span class="text-[13px] font-extrabold text-slate-900 tracking-normal">${plainBismillah}</span>
-                    </div>
-
-                    <div class="border-b-2 border-slate-900 pb-2.5 mb-2">
-                        <div class="grid grid-cols-3 items-center gap-2 text-slate-900">
-                            <div class="font-extrabold text-sm leading-relaxed">
-                                <p>${escapeHtml(data.schoolName)}</p>
-                            </div>
-
-                            <div class="text-center space-y-0.5">
-                                <h2 class="text-base font-extrabold text-slate-950">${escapeHtml(data.examTitle)}</h2>
-                                <p class="text-xs font-extrabold text-slate-800">${escapeHtml(data.academicYear)}</p>
-                            </div>
-
-                            <div class="${isRtl ? 'text-right pr-10' : 'text-left pl-10'} text-xs font-extrabold space-y-0.5 leading-snug">
-                                <p>${isRtl ? 'الصف:' : 'Class:'} ${escapeHtml(data.examClass)}</p>
-                                <p>${isRtl ? 'المادة:' : 'Subject:'} ${escapeHtml(data.examSubject)}</p>
-                                <p>${isRtl ? 'الوقت:' : 'Time:'} ${escapeHtml(data.examTime)}</p>
-                                ${data.totalMark ? `<p>${isRtl ? 'الدرجة الكلية:' : 'Total Marks:'} ${escapeHtml(data.totalMark)}</p>` : ''}
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- Optional Student Name & Section Row -->
-                    ${studentNameRowHtml}
-
-                    <!-- Subtle Note Below Header / Student Name Line -->
-                    ${examNoteHtml}
-                </div>
-            `;
-
-            // 2. Questions List
-            let questionsHtml = `<div class="exam-questions flex-1 flex flex-col justify-between divide-y divide-slate-400/85 my-1" style="line-height: ${lineHeightVal};">`;
-
-            data.questions.forEach((q, idx) => {
-                const num = idx + 1 + (data.offset || 0);
-                const qNumStr = isRtl ? `س${toArabicNumerals(num)}/` : `Q${num}/`;
-                const gradeText = q.grade.trim() ? `(${escapeHtml(q.grade)})` : '';
-                const sectionHeadingHtml = q.sectionTitle && q.sectionTitle.trim()
-                    ? `<div class="mb-1"><span class="inline-block font-extrabold underline underline-offset-4" style="font-size: ${secTitleFontSize};">${escapeHtml(q.sectionTitle)}:</span></div>`
-                    : '';
-
-                const textLines = String(q.text || '').trim().split('\n');
-                const assetWeight = (String(q.text || '').match(/\[\[[IT]:/g) || []).length;
-                const blockFlexWeight = Math.max(1, 0.85 + ((textLines.length - 1) * 0.35) + (assetWeight * 1.3) + (q.sectionTitle ? 0.25 : 0)).toFixed(2);
-                const richQuestionHtml = renderQuestionRichLines(q, q.text, { mainSize: mainFontSize, subSize: subFontSize, quoteSize: quoteFontSize });
-
-                questionsHtml += `
-                    <div class="flex flex-col justify-center py-2 ${q.font}" style="color: ${q.color}; flex: ${blockFlexWeight} 1 0%;">
-                        ${sectionHeadingHtml}
-                        <div class="flex items-start justify-between gap-4">
-                            <div class="flex-1">
-                                <div class="flex items-start gap-1 font-extrabold">
-                                    <span class="shrink-0" style="font-size:${mainFontSize};">${qNumStr}</span>
-                                    <div class="flex-1 min-w-0" style="overflow-wrap:anywhere;">${richQuestionHtml}</div>
-                                </div>
-                            </div>
-                            ${gradeText ? `<div class="shrink-0 font-extrabold pt-0.5" style="font-size: ${gradeFontSize};">${gradeText}</div>` : ''}
-                        </div>
-                    </div>
-                `;
+            const batches=qExamBatches(data.questions,Q('secondPage').checked);
+            batches.forEach((batch,i)=>{
+                const page=document.createElement('div');
+                renderPrintablePage({...data,...batch,isLast:i===batches.length-1},page);
+                page.dataset.qPage=String(i+1);
+                root.appendChild(page);
             });
-            questionsHtml += `</div>`;
-
-            // 3. Official Footer
-            const wishesText = isRtl ? 'مع تمنياتنا لكم بالنجاح والموفقية' : 'Best Wishes for Success';
-            const roleArabicTitle = getTeacherRoleTitle();
-            const teacherTitleLabel = isRtl ? roleArabicTitle : 'Subject Teacher';
-            const assistantRoleLabel = isRtl
-                ? (currentTeacher && currentTeacher.teacherRole === 'معلم' ? 'معلم المادة المساعد' : 'مدرس المادة المساعد')
-                : 'Assistant Teacher';
-
-            const assistantBlockHtml = data.assistantName
-                ? `
-                    <div class="${isRtl ? 'text-right pr-4' : 'text-left pl-4'} space-y-0.5">
-                        <div class="text-center inline-block">
-                            <p>${assistantRoleLabel}</p>
-                            <p>${escapeHtml(data.assistantName)}</p>
-                        </div>
-                    </div>
-                `
-                : `<div></div>`;
-
-            const footerHtml = `
-                <div class="exam-footer shrink-0 pt-3 border-t-2 border-slate-800">
-                    <div class="grid grid-cols-3 items-end text-xs sm:text-sm font-extrabold text-slate-900">
-                        ${assistantBlockHtml}
-                        <div class="text-center pb-1.5">${wishesText}</div>
-                        <div class="${isRtl ? 'text-left pl-4' : 'text-right pr-4'} space-y-0.5">
-                            <div class="text-center inline-block">
-                                <p>${teacherTitleLabel}</p>
-                                <p>${escapeHtml(data.teacherName)}</p>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            `;
-
-            sheet.innerHTML = `
-                ${data.offset ? `<div class="text-center border-b border-slate-400 pb-2 font-bold text-sm">${escapeHtml(data.examTitle)} — ${isRtl ? "تابع الأسئلة" : "Continued"}</div>` : headerHtml}
-                ${questionsHtml}
-                ${data.isLast === false ? `<div class="text-center text-xs font-bold border-t pt-2">${isRtl?"تتمة الأسئلة في الصفحة التالية":"Continued on next page"}</div>` : footerHtml}
-            `;
+            Q('qdPageCount').textContent=batches.length===1?'صفحة A4 واحدة':'صفحتان A4';
+            Q('qdExamFitNote').classList.add('hidden');
         }
+
+        // Measure actual DOM text, tables, images and headers; no character-count guesses.
+        // The fixed A4 border never scales. Only its content is fitted when needed.
+        function qFitExamPages() {
+            const root=Q('printableExamSheet');
+            if(!root || !root.offsetWidth) return;
+            let smallest=1;
+            for(const page of root.querySelectorAll('[data-q-page]')) {
+                const frame=page.querySelector('.qd-exam-frame'),inner=frame.firstElementChild;
+                const width=frame.clientWidth,height=frame.clientHeight;
+                if(!width||!height) continue;
+                inner.style.transform='none';inner.style.height='auto';
+                const fits=(scale)=>{
+                    inner.style.width=(width/scale)+'px';
+                    // Measure overlong table cells and mixed mathematical content too.
+                    const h=Math.max(inner.scrollHeight,inner.offsetHeight);
+                    const w=Math.max(inner.scrollWidth,inner.offsetWidth);
+                    return h*scale<=height-2 && w*scale<=width+0.75;
+                };
+                let scale=1;
+                if(!fits(1)) {
+                    let lo=1,hi=1;
+                    do{hi=lo;lo/=2;}while(!fits(lo)&&lo>0.00001);
+                    if(!fits(lo)) throw new Error('محتوى الورقة كبير جداً. قلّل طول الأسئلة أو الصور.');
+                    for(let i=0;i<15;i++) {
+                        const mid=(lo+hi)/2;
+                        if(fits(mid))lo=mid;else hi=mid;
+                    }
+                    scale=lo;
+                }
+                inner.style.width=(width/scale)+'px';
+                inner.style.height=((height-1)/scale)+'px';
+                inner.style.transform=scale===1?'none':`scale(${scale})`;
+                page.dataset.qFit=String(scale);
+                smallest=Math.min(smallest,scale);
+            }
+            const notice=Q('qdExamFitNote');
+            if(notice){
+                notice.textContent=smallest<0.66?'تنبيه: النص كثيف جداً؛ صُغّر المحتوى ليلائم عدد الصفحات الذي اخترته. للحصول على خط أوضح اختصر النص أو أضف الصفحة الثانية إذا بلغ عدد الأسئلة ٧.':smallest<0.98?'تم ضبط حجم المحتوى تلقائياً ليبقى داخل إطار الورقة، دون نقل أي سؤال إلى صفحة أخرى.':'';
+                notice.classList.toggle('hidden',smallest>=0.98);
+            }
+        }
+        async function qPrepareExamLayout() {
+            const root=Q('printableExamSheet');
+            if(!root.querySelector('[data-q-page]'))return;
+            // First layout immediately, then repeat with decoded images and loaded fonts.
+            qFitExamPages();adjustA4PreviewScale();
+            await Promise.all([...root.querySelectorAll('img')].map(img=>img.decode?img.decode().catch(()=>{}):Promise.resolve()));
+            if(document.fonts?.ready)await document.fonts.ready;
+            await new Promise(resolve=>requestAnimationFrame(resolve));
+            qFitExamPages();adjustA4PreviewScale();
+        }
+
+        function renderPrintablePage(data,sheet) {
+            const rtl=data.dir==='rtl', tr=(ar,en)=>rtl?ar:en, esc=v=>escapeHtml(String(v??''));
+            const tier={daily:'exam-tier-daily',weekly:'exam-tier-weekly',monthly:'exam-tier-monthly',comprehensive:'exam-tier-comprehensive'};
+            sheet.className='exam-paper-base '+(tier[data.type]||tier.monthly);
+            sheet.dir=rtl?'rtl':'ltr';sheet.lang=rtl?'ar':'en';
+            const fonts=['font-amiri','font-cairo','font-tajawal','font-almarai','font-kufi'];
+            const count=data.questions.length;
+            const main=count<=4?22:count<=6?20:18;
+            const sub=main-1,quote=main+1;
+            const header=data.offset?`<div class="qd-exam-header qd-exam-continued">${esc(data.examTitle)} — ${tr('تابع الأسئلة','Continued')}</div>`:`<div class="qd-exam-header">
+                <div class="qd-exam-bismillah">${tr('بسم الله الرحمن الرحيم','In the Name of Allah, the Most Gracious, the Most Merciful')}</div>
+                <div class="qd-exam-heading">
+                    <div>${esc(data.schoolName)}</div>
+                    <div><h2>${esc(data.examTitle)}</h2><p class="qd-exam-year">${esc(data.academicYear)}</p></div>
+                    <div><p>${tr('الصف:','Class:')} ${esc(data.examClass)}</p><p>${tr('المادة:','Subject:')} ${esc(data.examSubject)}</p><p>${tr('الوقت:','Time:')} ${esc(data.examTime)}</p>${data.totalMark?`<p>${tr('الدرجة الكلية:','Total Marks:')} ${esc(data.totalMark)}</p>`:''}</div>
+                </div>
+                ${data.showStudentNameLine!==false?`<div class="qd-exam-student"><div><span>${tr('اسم الطالب:','Student Name:')}</span><span class="qd-exam-dots"></span></div><div><span>${tr('الشعبة:','Section:')}</span><span class="qd-exam-dots"></span></div></div>`:''}
+                ${data.examNote?`<div class="qd-exam-note">( ${esc(data.examNote)} )</div>`:''}
+            </div>`;
+            const questions=data.questions.map((q,i)=>{
+                const n=i+1+(data.offset||0),num=tr(`س${toArabicNumerals(n)}/`,`Q${n}/`);
+                const grade=String(q.grade??'').trim(),section=String(q.sectionTitle??'').trim();
+                const font=fonts.includes(q.font)?q.font:'font-amiri';
+                const color=/^#[0-9a-f]{3,8}$/i.test(q.color||'')?q.color:'#0f172a';
+                const size=Number(q.pointSize),chosen=size>=8&&size<=72?size*4/3:main;
+                const rich=renderQuestionRichLines(q,q.text,{mainSize:main+'px',subSize:sub+'px',quoteSize:quote+'px'});
+                return `<div class="qd-exam-question ${font}" style="color:${color};font-size:${chosen}px">${section?`<div class="qd-exam-section">${esc(section)}:</div>`:''}<div class="qd-exam-question-row"><span class="qd-exam-number">${num}</span><div class="qd-exam-text">${rich}</div>${grade?`<span class="qd-exam-grade" style="font-size:${Math.min(20,Math.max(12,chosen*.82))}px">(${esc(grade)})</span>`:''}</div></div>`;
+            }).join('');
+            const footer=data.isLast===false?`<div class="qd-exam-footer qd-next-page">${tr('تتمة الأسئلة في الصفحة التالية','Continued on next page')}</div>`:`<div class="qd-exam-footer"><div>${data.assistantName?`${tr(currentTeacher?.teacherRole==='معلم'?'معلم المادة المساعد':'مدرس المادة المساعد','Assistant Teacher')}<p>${esc(data.assistantName)}</p>`:''}</div><div>${tr('مع تمنياتنا لكم بالنجاح والموفقية','Best Wishes for Success')}</div><div>${tr(getTeacherRoleTitle(),'Subject Teacher')}<p>${esc(data.teacherName)}</p></div></div>`;
+            sheet.innerHTML=`<div class="qd-exam-frame"><div class="exam-fit-inner">${header}<div class="exam-questions">${questions}</div>${footer}</div></div>`;
+        }
+
+        // Native SVG/HTML rasterization keeps browser Arabic shaping and bidi intact.
+        // Embed the SAME web fonts in the temporary SVG (not an external font dependency).
+        const qExamFontCache=new Map();
+        async function qExamFetch(url){
+            const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),12000);
+            try{const response=await fetch(url,{signal:controller.signal});if(!response.ok)throw new Error('Font HTTP '+response.status);return response;}
+            finally{clearTimeout(timer);}
+        }
+        function qExamBlobData(blob){return new Promise((resolve,reject)=>{const reader=new FileReader();reader.onload=()=>resolve(reader.result);reader.onerror=reject;reader.readAsDataURL(blob);});}
+        async function qExamEmbeddedFonts(root){
+            const link=[...document.querySelectorAll('link[rel="stylesheet"]')].find(l=>l.href.includes('fonts.googleapis.com/css2'));
+            if(!link)return '';
+            const families=new Set(['Cairo']);
+            const names={'font-amiri':'Amiri','font-cairo':'Cairo','font-tajawal':'Tajawal','font-almarai':'Almarai','font-kufi':'Noto Kufi Arabic'};
+            for(const [cls,family] of Object.entries(names))if(root.querySelector('.'+cls))families.add(family);
+            // Only loaded faces matter; if network fonts are unavailable both preview and export use fallbacks.
+            const loaded=new Set([...document.fonts].filter(f=>f.status==='loaded').map(f=>f.family.replace(/["']/g,'')));
+            const used=[...families].filter(f=>loaded.has(f));if(!used.length)return '';
+            const key=used.sort().join('|');
+            if(qExamFontCache.has(key))return qExamFontCache.get(key);
+            const work=(async()=>{
+                const css=await (await qExamFetch(link.href)).text();
+                const blocks=(css.match(/@font-face\s*\{[^}]*\}/g)||[]).filter(b=>{
+                    const family=b.match(/font-family:\s*['"]?([^;'"]+)/)?.[1]?.trim();
+                    const weight=b.match(/font-weight:\s*([^;]+)/)?.[1]?.trim();
+                    return used.includes(family)&&!/font-style:\s*italic/.test(b)&&(!weight||weight==='700'||weight==='800'||weight==='900'||weight.includes(' '));
+                });
+                if(!blocks.length)throw new Error('تعذر تضمين الخطوط');
+                return (await Promise.all(blocks.map(async b=>{
+                    const m=b.match(/url\(['"]?([^'"\)]+)['"]?\)/);if(!m)return b;
+                    const blob=await (await qExamFetch(new URL(m[1],link.href))).blob();
+                    return b.replace(m[0],`url("${await qExamBlobData(blob)}")`);
+                }))).join('\n');
+            })();
+            qExamFontCache.set(key,work);try{return await work;}catch(e){qExamFontCache.delete(key);throw e;}
+        }
+        async function qNativeExamCanvas(page,fonts){
+            const wrap=document.createElement('div');wrap.setAttribute('xmlns','http://www.w3.org/1999/xhtml');wrap.className='exam-pages-wrapper';wrap.style.cssText='width:794px;height:1122px;margin:0;padding:0;display:block;background:#fff;';
+            const style=document.createElement('style');style.textContent=fonts+'\n'+Q('qdExamPrintCSS').textContent;wrap.appendChild(style);
+            wrap.appendChild(page.cloneNode(true));
+            const svg=`<svg xmlns="http://www.w3.org/2000/svg" width="1588" height="2244" viewBox="0 0 794 1122"><foreignObject x="0" y="0" width="794" height="1122">${new XMLSerializer().serializeToString(wrap)}</foreignObject></svg>`;
+            const img=new Image();
+            const src=await qExamBlobData(new Blob([svg],{type:'image/svg+xml;charset=utf-8'}));
+            await new Promise((resolve,reject)=>{img.onload=resolve;img.onerror=()=>reject(new Error('المتصفح لا يدعم تصدير SVG'));img.src=src;});
+            const canvas=document.createElement('canvas');canvas.width=1588;canvas.height=2244;
+            const ctx=canvas.getContext('2d');ctx.fillStyle='#fff';ctx.fillRect(0,0,canvas.width,canvas.height);ctx.drawImage(img,0,0,canvas.width,canvas.height);
+            // Guard against WebViews that silently omit foreignObject content.
+            const edge=ctx.getImageData(0,0,canvas.width,12).data;
+            let ink=0;for(let i=0;i<edge.length;i+=4)if(edge[i]<180&&edge[i+1]<180&&edge[i+2]<180)ink++;
+            if(ink<100)throw new Error('تعذر الرسم الأصلي للورقة');
+            return canvas;
+        }
+        async function qCaptureExamPages(){
+            const root=Q('printableExamSheet'),sc=Q('a4ScaleContainer'),vp=Q('a4PreviewViewport'),old=[sc.style.transform,vp.style.height,vp.style.overflow];
+            await qPrepareExamLayout();
+            try{
+                sc.style.transform='none';vp.style.height='auto';vp.style.overflow='visible';
+                const pages=[...root.querySelectorAll('[data-q-page]')];
+                if(!pages.length)throw new Error('لا توجد ورقة للتصدير');
+                try{
+                    const fonts=await qExamEmbeddedFonts(root),canvases=[];
+                    for(const page of pages)canvases.push(await qNativeExamCanvas(page,fonts));
+                    return canvases;
+                }catch(error){
+                    console.warn('Native exam export unavailable; using compatible renderer.',error);
+                    if(typeof window.html2canvas!=='function')throw error;
+                    const canvases=[];
+                    for(const page of pages)canvases.push(await html2canvas(page,{scale:2,width:794,height:1122,backgroundColor:'#fff',logging:false,useCORS:true,letterRendering:false}));
+                    return canvases;
+                }
+            }finally{[sc.style.transform,vp.style.height,vp.style.overflow]=old;adjustA4PreviewScale();}
+        }
+        async function qDownloadMultiExam(format){
+            const btn=Q(format==='pdf'?'btnDownloadPdf':'btnDownloadImg'),other=Q(format==='pdf'?'btnDownloadImg':'btnDownloadPdf');
+            if(btn.disabled||other.disabled)return;
+            const previous=btn.innerHTML;btn.disabled=other.disabled=true;btn.innerHTML='<i class="fa-solid fa-spinner fa-spin"></i> جاري تجهيز الملف...';
+            try{
+                const cs=await qCaptureExamPages();
+                if(format==='pdf'){
+                    if(!window.jspdf?.jsPDF)throw new Error('مكتبة PDF لم تُحمّل. أعد المحاولة بعد الاتصال بالإنترنت.');
+                    const {jsPDF}=window.jspdf,pdf=new jsPDF({format:'a4',unit:'mm',orientation:'portrait',compress:true});
+                    cs.forEach((c,i)=>{if(i)pdf.addPage();pdf.addImage(c.toDataURL('image/png'),'PNG',0,0,210,297);});
+                    showRealDownloadLinks(pdf.output('blob'),'اسئلة_'+Date.now()+'.pdf');
+                }else{
+                    const out=document.createElement('canvas');out.width=cs[0].width;out.height=cs.reduce((sum,c)=>sum+c.height,0);
+                    const ctx=out.getContext('2d');ctx.fillStyle='#fff';ctx.fillRect(0,0,out.width,out.height);let y=0;for(const c of cs){ctx.drawImage(c,0,y);y+=c.height;}
+                    showRealDownloadLinks(await canvasAsBlob(out),'اسئلة_'+Date.now()+'.png');
+                }
+            }catch(e){showCustomMessage('تعذر التصدير',e.message,'error');}finally{btn.disabled=other.disabled=false;btn.innerHTML=previous;}
+        }
+
 
         // ============================================================================
         // 16. PNG & PDF export suitable for Chrome/Android, with direct-click fallback
