@@ -343,6 +343,15 @@
 .exam-pages-wrapper .qd-exam-answer-label{font-size:11px;line-height:1.5;font-weight:700;text-align:start}
 .exam-pages-wrapper .qd-exam-answer-line{height:29px;border-bottom:1px dotted #94a3b8;width:100%}
 .exam-pages-wrapper .qd-exam-answer:last-child{margin-bottom:2px}
+.qd-answer-grip{display:none}
+</style>
+<style id="qdAnswerInteractionCSS">
+#printableExamSheet:not(.qd-exporting) .qd-exam-answer{position:relative}
+#printableExamSheet:not(.qd-exporting) .qd-answer-grip{display:flex;position:absolute;bottom:0;left:50%;transform:translate(-50%,50%);width:86px;height:34px;align-items:center;justify-content:center;background:transparent;border:0;padding:0;cursor:ns-resize;touch-action:none;z-index:4;user-select:none;color:#fff}
+#printableExamSheet:not(.qd-exporting) .qd-answer-grip span{display:flex;align-items:center;justify-content:center;gap:4px;width:58px;height:18px;border-radius:9px;background:#0f766e;font:800 11px/1 Arial,sans-serif;box-shadow:0 0 0 2px white;pointer-events:none}
+#printableExamSheet:not(.qd-exporting) .qd-answer-grip:focus-visible{outline:3px solid #f59e0b;border-radius:9px}
+#printableExamSheet:not(.qd-exporting) .qd-exam-answer.qd-answer-dragging{border-color:#0f766e;outline:2px solid #0f766e;outline-offset:-2px}
+#printableExamSheet.qd-exporting .qd-answer-grip{display:none!important}
 </style>
 </head>
 <body class="bg-slate-100 text-slate-800">
@@ -751,6 +760,11 @@
                     </div>
 
                     <p id="qdExamFitNote" class="hidden text-xs text-amber-800 bg-amber-50 px-3 py-2" role="status"></p>
+                    <div id="qdAnswerResizePanel" class="hidden px-3 py-3 border-t border-teal-100 bg-teal-50 space-y-2">
+                        <p class="text-xs font-extrabold text-teal-900">تعديل مساحة الأجوبة</p>
+                        <p class="text-[11px] leading-relaxed text-teal-800">اسحب المقبض الأخضر أسفل أي حقل للأعلى أو للأسفل لتغيير عدد الأسطر. تتوزع المساحة بين الحقول داخل الصفحة تلقائياً. يمكنك استخدام سهمي الأعلى والأسفل بلوحة المفاتيح أيضاً.</p>
+                        <div class="flex items-center flex-wrap gap-2"><button type="button" id="qdSaveAnswerSizes" class="qd-btn" onclick="qdSaveAnswerSizes()" disabled>حفظ الأحجام في السجل</button><span id="qdAnswerResizeStatus" class="qd-muted" role="status">الأحجام الحالية جاهزة للتصدير.</span></div>
+                    </div>
                 </div>
 
                 <!-- Scaled A4 Sheet Viewport -->
@@ -2912,6 +2926,7 @@
         };
 
         window.deleteExamFromHistory = async function(examId) {
+            if(qdAnswerSizesSaving)return;
             if(!hasExamAccess())return;
             if (!currentTeacher || !Array.isArray(currentTeacher.savedExams)) return;
             const updatedList = currentTeacher.savedExams.filter(x => x.id !== examId);
@@ -2936,7 +2951,7 @@
 
             if(currentEditingHistoryId)questionsList=[];
             currentEditingHistoryId = null;
-            selectedExamType = type; Q('secondPage').checked=false; Q('answerFields').checked=false; Q('footerWishes').value=qdDefaultWishes(examDirection);
+            selectedExamType = type; Q('secondPage').checked=false; Q('answerFields').checked=false; Q('footerWishes').value=qdDefaultWishes(examDirection); questionsList.forEach(q=>delete q.answerLines);
             document.getElementById('builderExamTypeBadge').textContent = EXAM_TYPE_LABELS[type];
 
             const titleInput = document.getElementById('headerExamTitle');
@@ -3747,6 +3762,7 @@
             hint.style.color=error?'#b45309':'';
         };
         window.saveAndGenerateExam = async function() {
+            if(qdAnswerSizesSaving){showCustomMessage('حفظ الأحجام','انتظر اكتمال حفظ أحجام الأجوبة ثم أعد المحاولة.','info');return;}
             if (!hasExamAccess()) {
                 showCustomMessage("انتهت الصلاحية", "لا تملك صلاحية فعالة لتكوين الأسئلة. يرجى تفعيل اشتراكك.", "error");
                 return;
@@ -3943,6 +3959,114 @@
             return html;
         }
 
+        // Answer space belongs to its question, not its current position on the sheet.
+        // Use measured available paper space; never add a page or shrink the question text during a drag.
+        const QD_ANSWER_MIN=2,QD_ANSWER_MAX=28,QD_ANSWER_DEFAULT=4;
+        let qdAnswerSizesDirty=false,qdAnswerSizesSaving=false,qdAnswerDrag=null;
+        function qdAnswerLineCount(value){
+            const n=Number(value);
+            return Number.isFinite(n)&&n>=QD_ANSWER_MIN?Math.min(QD_ANSWER_MAX,Math.round(n)):QD_ANSWER_DEFAULT;
+        }
+        function qdAnswerLineMarkup(n){return '<div class="qd-exam-answer-line"></div>'.repeat(qdAnswerLineCount(n));}
+        function qdAnswerStatus(message){const el=Q('qdAnswerResizeStatus');if(el)el.textContent=message;}
+        function qdAnswerFilledQuestions(){return questionsList.filter(q=>String(q.text||'').trim());}
+        function qdAnswerMarkDirty(){
+            qdAnswerSizesDirty=true;
+            const btn=Q('qdSaveAnswerSizes');if(btn)btn.disabled=qdAnswerSizesSaving;
+            qdAnswerStatus('تم تعديل الأحجام. احفظها في السجل لتستخدمها لاحقاً.');
+        }
+        function qdAnswerMeasure(box){
+            const page=box.closest('[data-q-page]'),inner=page?.querySelector('.exam-fit-inner');
+            if(!inner)return null;
+            const boxes=[...page.querySelectorAll('.qd-exam-answer')],index=boxes.indexOf(box);
+            const original=boxes.map(b=>b.querySelectorAll('.qd-exam-answer-line').length);
+            const row=box.querySelector('.qd-exam-answer-line');
+            const lineHeight=row?.getBoundingClientRect().height||0;
+            if(!lineHeight||index<0)return null;
+            const questions=inner.querySelector('.exam-questions'),footer=inner.querySelector('.qd-exam-footer');
+            const gap=footer.getBoundingClientRect().top-questions.getBoundingClientRect().bottom;
+            const spare=Math.max(0,Math.floor((gap+0.1)/lineHeight));
+            const max=Math.min(QD_ANSWER_MAX,original[index]+spare+original.reduce((sum,n,i)=>sum+(i===index?0:Math.max(0,n-QD_ANSWER_MIN)),0));
+            return {page,boxes,index,original,lineHeight,spare,max,applied:original.slice()};
+        }
+        function qdAnswerApply(d,wanted){
+            const next=d.original.slice(),requested=Math.round(wanted);
+            const size=Math.max(QD_ANSWER_MIN,Math.min(d.max,requested));
+            next[d.index]=size;
+            // Spend blank space first. Then borrow from the largest neighbouring fields,
+            // keeping a minimum of two writing lines per question and preserving the page break.
+            let borrow=Math.max(0,size-d.original[d.index]-d.spare);
+            while(borrow>0){
+                let donor=-1;
+                for(let i=0;i<next.length;i++)if(i!==d.index&&next[i]>QD_ANSWER_MIN&&(donor<0||next[i]>next[donor]))donor=i;
+                if(donor<0)break;
+                next[donor]--;borrow--;
+            }
+            if(next.every((n,i)=>n===d.applied[i]))return;
+            const filled=qdAnswerFilledQuestions();
+            d.boxes.forEach((b,i)=>{
+                if(next[i]===d.applied[i])return;
+                b.querySelector('.qd-answer-line-list').innerHTML=qdAnswerLineMarkup(next[i]);
+                const q=filled[Number(b.dataset.answerIndex)];if(q)q.answerLines=next[i];
+            });
+            d.applied=next;
+            qdAnswerMarkDirty();
+            if(requested>d.max)qdAnswerStatus('وصل الحقل إلى أقصى مساحة متاحة داخل الصفحة.');
+        }
+        function qdAnswerEndDrag(d){
+            if(qdAnswerDrag!==d)return;
+            qdAnswerDrag=null;d.boxes[d.index].classList.remove('qd-answer-dragging');
+            // Refit once after releasing the pointer, not on each touch move.
+            qFitExamPages();adjustA4PreviewScale();
+        }
+        function qdBindAnswerResizers(enabled){
+            qdAnswerDrag=null;qdAnswerSizesDirty=false;
+            const panel=Q('qdAnswerResizePanel'),btn=Q('qdSaveAnswerSizes');
+            if(panel)panel.classList.toggle('hidden',!enabled);
+            if(btn)btn.disabled=true;
+            qdAnswerStatus('الأحجام الحالية جاهزة للتصدير.');
+            if(!enabled)return;
+            for(const handle of Q('printableExamSheet').querySelectorAll('.qd-answer-grip')){
+                const box=handle.closest('.qd-exam-answer');
+                handle.addEventListener('pointerdown',e=>{
+                    if(e.button!==0||qdAnswerDrag||qdAnswerSizesSaving||Q('btnDownloadImg')?.disabled||Q('btnDownloadPdf')?.disabled)return;
+                    const d=qdAnswerMeasure(box);if(!d)return;
+                    e.preventDefault();d.y=e.clientY;d.pointerId=e.pointerId;
+                    qdAnswerDrag=d;box.classList.add('qd-answer-dragging');
+                    try{handle.setPointerCapture(e.pointerId);}catch(err){}
+                });
+                handle.addEventListener('pointermove',e=>{
+                    const d=qdAnswerDrag;if(!d||d.pointerId!==e.pointerId||d.boxes[d.index]!==box)return;
+                    e.preventDefault();qdAnswerApply(d,d.original[d.index]+Math.round((e.clientY-d.y)/d.lineHeight));
+                });
+                const end=e=>{const d=qdAnswerDrag;if(d&&d.pointerId===e.pointerId&&d.boxes[d.index]===box)qdAnswerEndDrag(d);};
+                handle.addEventListener('pointerup',end);handle.addEventListener('pointercancel',end);handle.addEventListener('lostpointercapture',end);
+                handle.addEventListener('keydown',e=>{
+                    if(!['ArrowUp','ArrowDown'].includes(e.key)||qdAnswerDrag||qdAnswerSizesSaving||Q('btnDownloadImg')?.disabled||Q('btnDownloadPdf')?.disabled)return;
+                    e.preventDefault();const d=qdAnswerMeasure(box);if(!d)return;
+                    qdAnswerApply(d,d.original[d.index]+(e.key==='ArrowDown'?1:-1));qFitExamPages();adjustA4PreviewScale();
+                });
+            }
+        }
+        window.qdSaveAnswerSizes=async function(){
+            if(qdAnswerSizesSaving||qdAnswerDrag||!qdAnswerSizesDirty||!hasExamAccess())return;
+            const teacher=currentTeacher,examId=currentEditingHistoryId;
+            const existing=Array.isArray(teacher?.savedExams)?teacher.savedExams:[];
+            const idx=existing.findIndex(e=>e.id===examId);
+            if(idx<0){qdAnswerStatus('لم تُحفظ الورقة في السجل بعد. ارجع إلى تعديل الأسئلة ثم اضغط حفظ ومعاينة.');return;}
+            const byId=new Map(qdAnswerFilledQuestions().map(q=>[q.id,qdAnswerLineCount(q.answerLines)]));
+            const updated=existing.slice(),record=existing[idx];
+            updated[idx]={...record,questions:record.questions.map(q=>byId.has(q.id)?{...q,answerLines:byId.get(q.id)}:q),updatedAt:Date.now()};
+            const btn=Q('qdSaveAnswerSizes');qdAnswerSizesSaving=true;btn.disabled=true;qdAnswerStatus('جاري حفظ الأحجام...');
+            try{
+                if(new Blob([JSON.stringify({...teacher,savedExams:updated})]).size>850000)throw new Error('مساحة سجل الحساب غير كافية.');
+                await updateDoc(getUserDocRef(teacher.email),{savedExams:updated});
+                teacher.savedExams=updated;
+                if(currentTeacher===teacher&&currentEditingHistoryId===examId){qdAnswerSizesDirty=false;qdAnswerStatus('تم حفظ أحجام الأجوبة في السجل.');}
+            }catch(err){console.error('Answer size save error:',err);qdAnswerStatus('تعذر حفظ الأحجام. أعد المحاولة؛ تبقى الأحجام الحالية متاحة للتصدير.');}
+            finally{qdAnswerSizesSaving=false;btn.disabled=!qdAnswerSizesDirty;}
+        };
+
         // Strict pagination: Q5 with answers (automatic), Q7 without answers (manual).
         function qExamBatches(questions, secondPage, answerFields=false) {
             const limit=qdPageLimit(answerFields);
@@ -3966,6 +4090,7 @@
             });
             Q('qdPageCount').textContent=batches.length===1?'صفحة A4 واحدة':'صفحتان A4';
             Q('qdExamFitNote').classList.add('hidden');
+            qdBindAnswerResizers(data.answerFields===true);
         }
 
         // Measure actual DOM text, tables, images and headers; no character-count guesses.
@@ -4049,7 +4174,8 @@
                 const chosen=printSize===null?main:printSize*4/3;
                 const printQuestion=data.answerFields&&customSize?{...q,pointSize:printSize}:q;
                 const rich=renderQuestionRichLines(printQuestion,q.text,{mainSize:main+'px',subSize:sub+'px',quoteSize:quote+'px'});
-                const answer=data.answerFields?`<div class="qd-exam-answer"><div class="qd-exam-answer-label">${tr('الإجابة:','Answer:')}</div>${'<div class="qd-exam-answer-line"></div>'.repeat(4)}</div>`:'';
+                const lines=qdAnswerLineCount(q.answerLines);
+                const answer=data.answerFields?`<div class="qd-exam-answer" data-answer-index="${n-1}"><div class="qd-exam-answer-label">${tr('الإجابة:','Answer:')}</div><div class="qd-answer-line-list">${qdAnswerLineMarkup(lines)}</div><button type="button" class="qd-answer-grip" aria-label="${tr('تغيير مساحة إجابة السؤال','Resize answer for question')} ${n}" title="${tr('اسحب لتغيير المساحة','Drag to resize')}"><span aria-hidden="true">↕ &nbsp; ⋯</span></button></div>`:'';
                 return `<div class="qd-exam-question ${font}" style="color:${color};font-size:${chosen}px">${section?`<div class="qd-exam-section">${esc(section)}:</div>`:''}<div class="qd-exam-question-row"><span class="qd-exam-number">${num}</span><div class="qd-exam-text">${rich}</div>${grade?`<span class="qd-exam-grade" style="font-size:${Math.min(20,Math.max(12,chosen*.82))}px">(${esc(grade)})</span>`:''}</div>${answer}</div>`;
             }).join('');
             const footer=data.isLast===false?`<div class="qd-exam-footer qd-next-page">${tr('تتمة الأسئلة في الصفحة التالية','Continued on next page')}</div>`:`<div class="qd-exam-footer"><div>${data.assistantName?`${tr(currentTeacher?.teacherRole==='معلم'?'معلم المادة المساعد':'مدرس المادة المساعد','Assistant Teacher')}<p>${esc(data.assistantName)}</p>`:''}</div><div>${esc(typeof data.footerWishes==='string'?data.footerWishes:qdDefaultWishes(data.dir))}</div><div>${tr(getTeacherRoleTitle(),'Subject Teacher')}<p>${esc(data.teacherName)}</p></div></div>`;
@@ -4095,7 +4221,7 @@
         async function qNativeExamCanvas(page,fonts){
             const wrap=document.createElement('div');wrap.setAttribute('xmlns','http://www.w3.org/1999/xhtml');wrap.className='exam-pages-wrapper';wrap.style.cssText='width:794px;height:1122px;margin:0;padding:0;display:block;background:#fff;';
             const style=document.createElement('style');style.textContent=fonts+'\n'+Q('qdExamPrintCSS').textContent;wrap.appendChild(style);
-            wrap.appendChild(page.cloneNode(true));
+            const clone=page.cloneNode(true);clone.querySelectorAll('.qd-answer-grip').forEach(b=>b.remove());wrap.appendChild(clone);
             const svg=`<svg xmlns="http://www.w3.org/2000/svg" width="1588" height="2244" viewBox="0 0 794 1122"><foreignObject x="0" y="0" width="794" height="1122">${new XMLSerializer().serializeToString(wrap)}</foreignObject></svg>`;
             const img=new Image();
             const src=await qExamBlobData(new Blob([svg],{type:'image/svg+xml;charset=utf-8'}));
@@ -4112,7 +4238,7 @@
             const root=Q('printableExamSheet'),sc=Q('a4ScaleContainer'),vp=Q('a4PreviewViewport'),old=[sc.style.transform,vp.style.height,vp.style.overflow];
             await qPrepareExamLayout();
             try{
-                sc.style.transform='none';vp.style.height='auto';vp.style.overflow='visible';
+                root.classList.add('qd-exporting');sc.style.transform='none';vp.style.height='auto';vp.style.overflow='visible';
                 const pages=[...root.querySelectorAll('[data-q-page]')];
                 if(!pages.length)throw new Error('لا توجد ورقة للتصدير');
                 try{
@@ -4126,11 +4252,11 @@
                     for(const page of pages)canvases.push(await html2canvas(page,{scale:2,width:794,height:1122,backgroundColor:'#fff',logging:false,useCORS:true,letterRendering:false}));
                     return canvases;
                 }
-            }finally{[sc.style.transform,vp.style.height,vp.style.overflow]=old;adjustA4PreviewScale();}
+            }finally{root.classList.remove('qd-exporting');[sc.style.transform,vp.style.height,vp.style.overflow]=old;adjustA4PreviewScale();}
         }
         async function qDownloadMultiExam(format){
             const btn=Q(format==='pdf'?'btnDownloadPdf':'btnDownloadImg'),other=Q(format==='pdf'?'btnDownloadImg':'btnDownloadPdf');
-            if(btn.disabled||other.disabled)return;
+            if(btn.disabled||other.disabled||qdAnswerDrag)return;
             const previous=btn.innerHTML;btn.disabled=other.disabled=true;btn.innerHTML='<i class="fa-solid fa-spinner fa-spin"></i> جاري تجهيز الملف...';
             try{
                 const cs=await qCaptureExamPages();
