@@ -339,6 +339,10 @@
 .qd-exam-footer>div{flex:1 1 0;min-width:0;text-align:center;white-space:pre-wrap}
 .qd-exam-footer>div:nth-child(2){flex:1.25 1 0}
 .qd-exam-footer.qd-next-page{display:block;text-align:center;font-size:12px}
+.exam-pages-wrapper .qd-exam-answer{box-sizing:border-box;margin:7px 0 3px;padding:5px 11px 9px;border:1px solid #64748b;border-radius:4px;color:#475569;font-family:Cairo,Arial,sans-serif;break-inside:avoid}
+.exam-pages-wrapper .qd-exam-answer-label{font-size:11px;line-height:1.5;font-weight:700;text-align:start}
+.exam-pages-wrapper .qd-exam-answer-line{height:29px;border-bottom:1px dotted #94a3b8;width:100%}
+.exam-pages-wrapper .qd-exam-answer:last-child{margin-bottom:2px}
 </style>
 </head>
 <body class="bg-slate-100 text-slate-800">
@@ -718,7 +722,12 @@
                     </div>
 
                     <div class="pt-1">
-                        <label class="qd-check"><input id="secondPage" type="checkbox"> إضافة صفحة ثانية (السؤال ٧ وما بعده فقط)</label><p class="qd-muted" style="margin:-2px 0 8px">بدون تحديد هذا الخيار تبقى جميع الأسئلة في صفحة واحدة. إذا كان عدد الأسئلة أقل من ٧ فلن تُضاف صفحة فارغة.</p><button onclick="saveAndGenerateExam()" class="w-full py-2.5 px-4 rounded-xl bg-gradient-to-r from-teal-700 to-emerald-600 hover:from-teal-800 hover:to-emerald-700 text-white font-extrabold text-xs shadow-md shadow-teal-700/20 transition flex items-center justify-center gap-2">
+                        <div class="mb-3"><label for="footerWishes" class="block text-[11px] font-extrabold text-slate-700 mb-1">عبارة التمنيات (أسفل الورقة الامتحانية)</label><input id="footerWishes" type="text" maxlength="250" value="مع تمنياتنا لكم بالنجاح والموفقية" placeholder="اكتب عبارة التمنيات، أو اتركها فارغة لإخفائها" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-slate-50 focus:bg-white focus:border-teal-600 outline-none text-xs font-bold" dir="auto"></div>
+                        <div class="rounded-xl border border-slate-200 bg-slate-50 p-2 mb-3">
+                            <label class="qd-check font-bold"><input id="secondPage" type="checkbox" class="accent-teal-700" onchange="qdUpdateAnswerOptions()"><span id="qdSecondPageLabel">إضافة صفحة ثانية (السؤال ٧ وما بعده)</span></label>
+                            <label class="qd-check font-bold border-t border-slate-200"><input id="answerFields" type="checkbox" class="accent-teal-700" onchange="qdUpdateAnswerOptions()"><span>اضافة حقول للاجوبة</span></label>
+                            <p id="qdAnswerHint" class="qd-muted px-2 pb-1" role="status">الحد الأقصى ٦ أسئلة لكل صفحة. لإضافة السؤال السابع وما بعده فعّل الصفحة الثانية.</p>
+                        </div><button onclick="saveAndGenerateExam()" class="w-full py-2.5 px-4 rounded-xl bg-gradient-to-r from-teal-700 to-emerald-600 hover:from-teal-800 hover:to-emerald-700 text-white font-extrabold text-xs shadow-md shadow-teal-700/20 transition flex items-center justify-center gap-2">
                             <i class="fa-solid fa-file-circle-check"></i>
                             <span>حفظ ومعاينة ورقة الأسئلة (A4)</span>
                         </button>
@@ -2872,7 +2881,7 @@
             const found = currentTeacher.savedExams.find(x => x.id === examId);
             if (!found) return;
 
-            currentEditingHistoryId = found.id; Q('secondPage').checked=found.secondPage===true;
+            currentEditingHistoryId = found.id; Q('secondPage').checked=found.secondPage===true; Q('answerFields').checked=found.answerFields===true; Q('footerWishes').value=typeof found.footerWishes==='string'?found.footerWishes:qdDefaultWishes(found.dir||'rtl');
             selectedExamType = found.type || 'monthly';
             examDirection = found.dir || 'rtl';
 
@@ -2927,7 +2936,7 @@
 
             if(currentEditingHistoryId)questionsList=[];
             currentEditingHistoryId = null;
-            selectedExamType = type; Q('secondPage').checked=false;
+            selectedExamType = type; Q('secondPage').checked=false; Q('answerFields').checked=false; Q('footerWishes').value=qdDefaultWishes(examDirection);
             document.getElementById('builderExamTypeBadge').textContent = EXAM_TYPE_LABELS[type];
 
             const titleInput = document.getElementById('headerExamTitle');
@@ -2958,6 +2967,8 @@
         };
 
         window.setExamDirection = function(dir) {
+            const wishes=Q('footerWishes');
+            if(wishes && wishes.value===qdDefaultWishes(examDirection))wishes.value=qdDefaultWishes(dir);
             examDirection = dir;
             const btnRtl = document.getElementById('dirBtnRtl');
             const btnLtr = document.getElementById('dirBtnLtr');
@@ -3028,6 +3039,7 @@
             });
 
             container.innerHTML = html;
+            qdUpdateAnswerOptions();
         }
 
         // ============================================================================
@@ -3716,6 +3728,24 @@
             return String(num).replace(/[0-9]/g, d => arabicDigits[d]);
         }
 
+        function qdDefaultWishes(dir){return dir==='ltr'?'Best Wishes for Success':'مع تمنياتنا لكم بالنجاح والموفقية';}
+        function qdPageLimit(answerFields){return answerFields?4:6;}
+        function qdPaginationError(count,secondPage,answerFields){
+            const limit=qdPageLimit(answerFields);
+            if(count>limit*2)return answerFields?'حقول الأجوبة تسمح بثمانية أسئلة كحد أقصى في صفحتين (٤ لكل صفحة). قلّل عدد الأسئلة أو عطّل حقول الأجوبة.':'يمكن وضع ١٢ سؤالاً كحد أقصى في صفحتين (٦ لكل صفحة). قلّل عدد الأسئلة.';
+            if(!answerFields&&!secondPage&&count>limit)return 'تحتوي الصفحة الواحدة على ٦ أسئلة كحد أقصى. فعّل خيار إضافة صفحة ثانية للسؤال السابع وما بعده.';
+            return '';
+        }
+        window.qdUpdateAnswerOptions=function(){
+            const answers=Q('answerFields'),second=Q('secondPage');if(!answers||!second)return;
+            const count=questionsList.filter(q=>String(q.text||'').trim()).length;
+            if(answers.checked&&count>4)second.checked=true;
+            second.disabled=answers.checked&&count>4;
+            Q('qdSecondPageLabel').textContent=answers.checked?'إضافة صفحة ثانية (السؤال ٥ وما بعده)':'إضافة صفحة ثانية (السؤال ٧ وما بعده)';
+            const error=qdPaginationError(count,second.checked,answers.checked);
+            const hint=Q('qdAnswerHint');hint.textContent=error||(answers.checked?(count>4?'تم تفعيل الصفحة الثانية تلقائياً: ٤ أسئلة في الأولى والبقية في الثانية، مع مساحة للأجوبة.':'تُضاف مساحة مسطرة أسفل كل سؤال. عند تجاوز ٤ أسئلة تُضاف صفحة ثانية تلقائياً (٨ أسئلة كحد أقصى).'):'الحد الأقصى ٦ أسئلة لكل صفحة. لإضافة السؤال السابع وما بعده فعّل الصفحة الثانية.');
+            hint.style.color=error?'#b45309':'';
+        };
         window.saveAndGenerateExam = async function() {
             if (!hasExamAccess()) {
                 showCustomMessage("انتهت الصلاحية", "لا تملك صلاحية فعالة لتكوين الأسئلة. يرجى تفعيل اشتراكك.", "error");
@@ -3728,6 +3758,9 @@
                 return;
             }
 
+            qdUpdateAnswerOptions();
+            const paginationError=qdPaginationError(filledQuestions.length,Q('secondPage').checked,Q('answerFields').checked);
+            if(paginationError){showCustomMessage('توزيع الأسئلة',paginationError,'warning');return;}
             const isOwner = currentTeacher.email.toLowerCase() === OWNER_EMAIL.toLowerCase();
             const trialUpdate = {};
 
@@ -3749,6 +3782,8 @@
                 teacherName: document.getElementById('footerTeacherName').value.trim() || `أ. ${currentTeacher ? currentTeacher.name : ''}`,
                 assistantName: document.getElementById('footerAssistantName').value.trim(),
                 secondPage: Q('secondPage').checked,
+                answerFields: Q('answerFields').checked,
+                footerWishes: Q('footerWishes').value.trim(),
                 questions: filledQuestions,
                 updatedAt: Date.now()
             };
@@ -3821,6 +3856,9 @@
                 examNote,
                 teacherName,
                 assistantName,
+                secondPage: Q('secondPage').checked,
+                answerFields: Q('answerFields').checked,
+                footerWishes: Q('footerWishes').value.trim(),
                 questions: filledQuestions
             });
 
@@ -3905,10 +3943,13 @@
             return html;
         }
 
-        // Strict pagination: a second page exists ONLY by choice and starts at Q7.
-        function qExamBatches(questions, secondPage) {
-            return secondPage && questions.length > 6
-                ? [{offset:0,questions:questions.slice(0,6)}, {offset:6,questions:questions.slice(6)}]
+        // Strict pagination: Q5 with answers (automatic), Q7 without answers (manual).
+        function qExamBatches(questions, secondPage, answerFields=false) {
+            const limit=qdPageLimit(answerFields);
+            const error=qdPaginationError(questions.length,secondPage,answerFields);
+            if(error)throw new Error(error);
+            return (answerFields||secondPage) && questions.length>limit
+                ? [{offset:0,questions:questions.slice(0,limit)}, {offset:limit,questions:questions.slice(limit)}]
                 : [{offset:0,questions:questions.slice()}];
         }
 
@@ -3916,7 +3957,7 @@
             const root=Q('printableExamSheet');
             root.innerHTML='';
             root.className='exam-pages-wrapper';root.removeAttribute('dir');
-            const batches=qExamBatches(data.questions,Q('secondPage').checked);
+            const batches=qExamBatches(data.questions,data.secondPage??Q('secondPage').checked,data.answerFields===true);
             batches.forEach((batch,i)=>{
                 const page=document.createElement('div');
                 renderPrintablePage({...data,...batch,isLast:i===batches.length-1},page);
@@ -3964,7 +4005,7 @@
             }
             const notice=Q('qdExamFitNote');
             if(notice){
-                notice.textContent=smallest<0.66?'تنبيه: النص كثيف جداً؛ صُغّر المحتوى ليلائم عدد الصفحات الذي اخترته. للحصول على خط أوضح اختصر النص أو أضف الصفحة الثانية إذا بلغ عدد الأسئلة ٧.':smallest<0.98?'تم ضبط حجم المحتوى تلقائياً ليبقى داخل إطار الورقة، دون نقل أي سؤال إلى صفحة أخرى.':'';
+                notice.textContent=smallest<0.66?'تنبيه: النص كثيف جداً؛ صُغّر المحتوى ليلائم عدد الصفحات الذي اخترته. للحصول على خط ومساحة أوضح للأجوبة، اختصر النصوص أو قلّل حجم الصور أو عدد الأسئلة في الورقة.':smallest<0.98?'تم ضبط حجم المحتوى تلقائياً ليبقى داخل إطار الورقة، دون نقل أي سؤال إلى صفحة أخرى.':'';
                 notice.classList.toggle('hidden',smallest>=0.98);
             }
         }
@@ -3986,7 +4027,7 @@
             sheet.dir=rtl?'rtl':'ltr';sheet.lang=rtl?'ar':'en';
             const fonts=['font-amiri','font-cairo','font-tajawal','font-almarai','font-kufi'];
             const count=data.questions.length;
-            const main=count<=4?22:count<=6?20:18;
+            const main=data.answerFields?18:count<=4?22:count<=6?20:18;
             const sub=main-1,quote=main+1;
             const header=data.offset?`<div class="qd-exam-header qd-exam-continued">${esc(data.examTitle)} — ${tr('تابع الأسئلة','Continued')}</div>`:`<div class="qd-exam-header">
                 <div class="qd-exam-bismillah">${tr('بسم الله الرحمن الرحيم','In the Name of Allah, the Most Gracious, the Most Merciful')}</div>
@@ -4003,11 +4044,15 @@
                 const grade=String(q.grade??'').trim(),section=String(q.sectionTitle??'').trim();
                 const font=fonts.includes(q.font)?q.font:'font-amiri';
                 const color=/^#[0-9a-f]{3,8}$/i.test(q.color||'')?q.color:'#0f172a';
-                const size=Number(q.pointSize),chosen=size>=8&&size<=72?size*4/3:main;
-                const rich=renderQuestionRichLines(q,q.text,{mainSize:main+'px',subSize:sub+'px',quoteSize:quote+'px'});
-                return `<div class="qd-exam-question ${font}" style="color:${color};font-size:${chosen}px">${section?`<div class="qd-exam-section">${esc(section)}:</div>`:''}<div class="qd-exam-question-row"><span class="qd-exam-number">${num}</span><div class="qd-exam-text">${rich}</div>${grade?`<span class="qd-exam-grade" style="font-size:${Math.min(20,Math.max(12,chosen*.82))}px">(${esc(grade)})</span>`:''}</div></div>`;
+                const size=Number(q.pointSize),customSize=size>=8&&size<=72;
+                const printSize=customSize?(data.answerFields?Math.max(8,size*.85):size):null;
+                const chosen=printSize===null?main:printSize*4/3;
+                const printQuestion=data.answerFields&&customSize?{...q,pointSize:printSize}:q;
+                const rich=renderQuestionRichLines(printQuestion,q.text,{mainSize:main+'px',subSize:sub+'px',quoteSize:quote+'px'});
+                const answer=data.answerFields?`<div class="qd-exam-answer"><div class="qd-exam-answer-label">${tr('الإجابة:','Answer:')}</div>${'<div class="qd-exam-answer-line"></div>'.repeat(4)}</div>`:'';
+                return `<div class="qd-exam-question ${font}" style="color:${color};font-size:${chosen}px">${section?`<div class="qd-exam-section">${esc(section)}:</div>`:''}<div class="qd-exam-question-row"><span class="qd-exam-number">${num}</span><div class="qd-exam-text">${rich}</div>${grade?`<span class="qd-exam-grade" style="font-size:${Math.min(20,Math.max(12,chosen*.82))}px">(${esc(grade)})</span>`:''}</div>${answer}</div>`;
             }).join('');
-            const footer=data.isLast===false?`<div class="qd-exam-footer qd-next-page">${tr('تتمة الأسئلة في الصفحة التالية','Continued on next page')}</div>`:`<div class="qd-exam-footer"><div>${data.assistantName?`${tr(currentTeacher?.teacherRole==='معلم'?'معلم المادة المساعد':'مدرس المادة المساعد','Assistant Teacher')}<p>${esc(data.assistantName)}</p>`:''}</div><div>${tr('مع تمنياتنا لكم بالنجاح والموفقية','Best Wishes for Success')}</div><div>${tr(getTeacherRoleTitle(),'Subject Teacher')}<p>${esc(data.teacherName)}</p></div></div>`;
+            const footer=data.isLast===false?`<div class="qd-exam-footer qd-next-page">${tr('تتمة الأسئلة في الصفحة التالية','Continued on next page')}</div>`:`<div class="qd-exam-footer"><div>${data.assistantName?`${tr(currentTeacher?.teacherRole==='معلم'?'معلم المادة المساعد':'مدرس المادة المساعد','Assistant Teacher')}<p>${esc(data.assistantName)}</p>`:''}</div><div>${esc(typeof data.footerWishes==='string'?data.footerWishes:qdDefaultWishes(data.dir))}</div><div>${tr(getTeacherRoleTitle(),'Subject Teacher')}<p>${esc(data.teacherName)}</p></div></div>`;
             sheet.innerHTML=`<div class="qd-exam-frame"><div class="exam-fit-inner">${header}<div class="exam-questions">${questions}</div>${footer}</div></div>`;
         }
 
