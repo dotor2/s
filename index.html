@@ -281,6 +281,8 @@
 .qb-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:10px}.qb-card{border:1px solid #dce6e1;border-radius:14px;padding:10px;background:white;display:grid;gap:8px}.qb-card img{width:100%;height:170px;object-fit:contain;background:#f1f5f9;border-radius:8px}.qb-preview{display:grid;gap:8px}.qb-preview canvas{width:100%;height:auto;display:block;max-height:420px;object-fit:contain}.qb-controls{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.qb-controls input[type=range]{width:100%;accent-color:#0f766e}.qb-toolbar{display:flex;gap:6px;flex-wrap:wrap}.qb-toolbar button{flex:1}.qd-btn:disabled{cursor:wait;opacity:.55}
 </style>
 <style id="qdExamPrintCSS">
+.qd-longdiv{display:inline-flex;vertical-align:middle;direction:ltr;align-items:flex-end;white-space:nowrap;line-height:1.25;margin:0 .22em;max-width:100%}.qd-divisor{padding:0 .25em .15em 0}.qd-div-body{display:flex;flex-direction:column;min-width:2em;align-items:stretch;text-align:right}.qd-div-quotient{min-height:1.2em;padding:0 .25em .05em}.qd-dividend{border-top:1.6px solid currentColor;border-left:1.6px solid currentColor;border-top-left-radius:.22em;padding:.12em .32em .12em .42em}.qd-radical{display:inline-flex;align-items:stretch;vertical-align:middle;direction:ltr;white-space:nowrap;line-height:1.2;margin:0 .15em}.qd-root-sign{font-family:Arial,sans-serif;font-size:1.35em;line-height:1;align-self:flex-start}.qd-radicand{border-top:1.5px solid currentColor;padding:.08em .18em 0 .08em}.qd-root-index{font-size:.6em;align-self:flex-start;margin-right:-.12em;line-height:1}.qd-power{display:inline-flex;align-items:flex-start;direction:ltr;white-space:nowrap;line-height:1.2}.qd-power sup{position:static;font-size:.7em;line-height:1;margin-left:.05em;transform:translateY(-.25em)}
+
 /* QD EXAM ENGINE: one fixed A4 frame per explicitly selected page. */
 .exam-pages-wrapper{width:794px;display:flex;flex-direction:column;gap:12px;flex:none}
 #a4ScaleContainer{width:794px;flex:0 0 794px;transform-origin:top center}
@@ -346,12 +348,13 @@
 .qd-answer-grip{display:none}
 </style>
 <style id="qdAnswerInteractionCSS">
-#printableExamSheet:not(.qd-exporting) .qd-exam-answer{position:relative}
-#printableExamSheet:not(.qd-exporting) .qd-answer-grip{display:flex;position:absolute;bottom:0;left:50%;transform:translate(-50%,50%);width:86px;height:34px;align-items:center;justify-content:center;background:transparent;border:0;padding:0;cursor:ns-resize;touch-action:none;z-index:4;user-select:none;color:#fff}
-#printableExamSheet:not(.qd-exporting) .qd-answer-grip span{display:flex;align-items:center;justify-content:center;gap:4px;width:58px;height:18px;border-radius:9px;background:#0f766e;font:800 11px/1 Arial,sans-serif;box-shadow:0 0 0 2px white;pointer-events:none}
-#printableExamSheet:not(.qd-exporting) .qd-answer-grip:focus-visible{outline:3px solid #f59e0b;border-radius:9px}
-#printableExamSheet:not(.qd-exporting) .qd-exam-answer.qd-answer-dragging{border-color:#0f766e;outline:2px solid #0f766e;outline-offset:-2px}
+#printableExamSheet.qd-answer-editing:not(.qd-exporting) .qd-exam-answer{position:relative}
+#printableExamSheet.qd-answer-editing:not(.qd-exporting) .qd-answer-grip{display:flex;position:absolute;bottom:0;left:50%;transform:translate(-50%,50%);width:86px;height:34px;align-items:center;justify-content:center;background:transparent;border:0;padding:0;cursor:ns-resize;touch-action:none;z-index:4;user-select:none;color:#fff}
+#printableExamSheet.qd-answer-editing:not(.qd-exporting) .qd-answer-grip span{display:flex;align-items:center;justify-content:center;gap:4px;width:58px;height:18px;border-radius:9px;background:#0f766e;font:800 11px/1 Arial,sans-serif;box-shadow:0 0 0 2px white;pointer-events:none}
+#printableExamSheet.qd-answer-editing:not(.qd-exporting) .qd-answer-grip:focus-visible{outline:3px solid #f59e0b;border-radius:9px}
+#printableExamSheet.qd-answer-editing:not(.qd-exporting) .qd-exam-answer.qd-answer-dragging{border-color:#0f766e;outline:2px solid #0f766e;outline-offset:-2px}
 #printableExamSheet.qd-exporting .qd-answer-grip{display:none!important}
+.qd-roster-table{table-layout:fixed!important;width:100%}.qd-roster-table .qd-roster-name{white-space:nowrap!important;overflow:hidden;overflow-wrap:normal!important;word-break:normal!important;text-align:right}.qd-roster-name span{display:inline-block;white-space:nowrap;line-height:1.5;overflow-wrap:normal!important;word-break:normal!important;font-size:11px}
 </style>
 </head>
 <body class="bg-slate-100 text-slate-800">
@@ -606,6 +609,7 @@
                     </div>
                 </div>
 
+                <div class="qd-panel"><label class="qd-label" for="qdDigitStyle">شكل الأرقام في الورقة (مستقل عن لغة الأسئلة)</label><select id="qdDigitStyle" class="qd-input" onchange="qdChangeDigitStyle()"><option value="arabic">عربية: ١٢٣٤٥٦٧٨٩٠</option><option value="western">إنكليزية: 1234567890</option></select><p class="qd-muted">اختر لكل امتحان، ويمكن تخصيص الأرقام لكل سؤال من حقل السؤال. يشمل الترقيم والدرجات والأرقام المكتوبة والمعادلات في المعاينة والتصدير.</p></div>
                 <!-- TOP 3 HEADER FIELDS + OPTIONAL STUDENT NAME TOGGLE + EXAM NOTE -->
                 <div class="bg-white rounded-2xl p-4 border border-slate-200 shadow-2xs space-y-3">
                     <div class="flex items-center gap-2 border-b border-slate-100 pb-2">
@@ -760,10 +764,11 @@
                     </div>
 
                     <p id="qdExamFitNote" class="hidden text-xs text-amber-800 bg-amber-50 px-3 py-2" role="status"></p>
+                    <div id="qdAnswerResizeToggle" class="hidden px-3 py-2 border-t border-slate-100"><button id="qdStartAnswerSizes" type="button" class="qd-btn w-full" onclick="qdBeginAnswerSizes()"><i class="fa-solid fa-up-down ml-2"></i> تعديل حجم الأجوبة</button></div>
                     <div id="qdAnswerResizePanel" class="hidden px-3 py-3 border-t border-teal-100 bg-teal-50 space-y-2">
                         <p class="text-xs font-extrabold text-teal-900">تعديل مساحة الأجوبة</p>
                         <p class="text-[11px] leading-relaxed text-teal-800">اسحب المقبض الأخضر أسفل أي حقل للأعلى أو للأسفل لتغيير عدد الأسطر. تتوزع المساحة بين الحقول داخل الصفحة تلقائياً. يمكنك استخدام سهمي الأعلى والأسفل بلوحة المفاتيح أيضاً.</p>
-                        <div class="flex items-center flex-wrap gap-2"><button type="button" id="qdSaveAnswerSizes" class="qd-btn" onclick="qdSaveAnswerSizes()" disabled>حفظ الأحجام في السجل</button><span id="qdAnswerResizeStatus" class="qd-muted" role="status">الأحجام الحالية جاهزة للتصدير.</span></div>
+                        <div class="flex items-center flex-wrap gap-2"><button type="button" id="qdSaveAnswerSizes" class="qd-btn" onclick="qdSaveAnswerSizes()">حفظ</button><button type="button" id="qdCancelAnswerSizes" class="qd-btn secondary" onclick="qdCancelAnswerSizes()">إلغاء</button><span id="qdAnswerResizeStatus" class="qd-muted" role="status">الأحجام الحالية جاهزة للتصدير.</span></div>
                     </div>
                 </div>
 
@@ -1194,6 +1199,19 @@
                     <button type="button" id="richTabFraction" onclick="switchRichInsertTab('fraction')" class="py-2 rounded-xl bg-teal-700 text-white font-extrabold text-xs">⁄ كسر بسط ومقام</button>
                     <button type="button" id="richTabTable" onclick="switchRichInsertTab('table')" class="py-2 rounded-xl bg-white border border-slate-300 text-slate-800 font-extrabold text-xs">▦ جدول حقيقي</button>
                     <button type="button" id="richTabImage" onclick="switchRichInsertTab('image')" class="py-2 rounded-xl bg-white border border-slate-300 text-slate-800 font-extrabold text-xs">▧ إدراج صورة</button>
+                </div>
+                <div class="grid grid-cols-2 gap-1.5"><button type="button" id="richTabDivision" onclick="switchRichInsertTab('division')" class="py-2 rounded-xl bg-white border border-slate-300 text-slate-800 font-extrabold text-xs">القسمة الطويلة</button><button type="button" id="richTabRoot" onclick="switchRichInsertTab('root')" class="py-2 rounded-xl bg-white border border-slate-300 text-slate-800 font-extrabold text-xs">√ الجذور والأسس</button></div>
+                <div id="richDivisionEditor" class="hidden space-y-2">
+                    <p class="qd-muted">اكتب المقسوم والمقسوم عليه. اترك الناتج فارغاً حتى يحله الطالب، أو أدخله إن أردت. يُدرج الشكل الرياضي في موضع المؤشر.</p>
+                    <div class="grid grid-cols-2 gap-2"><label class="qd-label">المقسوم<input id="qdDivDividend" class="qd-input" dir="auto" placeholder="144" oninput="qdMathExample('division')"></label><label class="qd-label">المقسوم عليه<input id="qdDivDivisor" class="qd-input" dir="auto" placeholder="12" oninput="qdMathExample('division')"></label></div>
+                    <label class="qd-label">الناتج (اختياري)<input id="qdDivQuotient" class="qd-input" dir="auto" oninput="qdMathExample('division')"></label>
+                    <div id="qdDivisionExample" class="bg-white rounded-lg p-3 text-center" dir="ltr"></div><button type="button" class="qd-btn w-full" onclick="qdInsertMath('division')">إدراج القسمة الطويلة</button>
+                </div>
+                <div id="richRootEditor" class="hidden space-y-2">
+                    <p class="qd-muted">اكتب المقدار تحت الجذر؛ اترك الرتبة فارغة للجذر التربيعي، أو اكتب 3 للتكعيبي. ويمكنك إدراج أس فوق مقدار.</p>
+                    <div class="grid grid-cols-2 gap-2"><label class="qd-label">المقدار تحت الجذر<input id="qdRootValue" dir="auto" class="qd-input" placeholder="س + 4" oninput="qdMathExample('root')"></label><label class="qd-label">رتبة الجذر (اختياري)<input id="qdRootIndex" dir="auto" class="qd-input" placeholder="3" oninput="qdMathExample('root')"></label></div>
+                    <div id="qdRootExample" class="bg-white rounded-lg p-3 text-center" dir="ltr"></div><button type="button" class="qd-btn w-full" onclick="qdInsertMath('root')">إدراج الجذر</button>
+                    <div class="grid grid-cols-2 gap-2"><label class="qd-label">الأساس<input id="qdPowerBase" dir="auto" class="qd-input" placeholder="س" oninput="qdMathExample('root')"></label><label class="qd-label">الأس<input id="qdPowerExponent" dir="auto" class="qd-input" placeholder="2" oninput="qdMathExample('root')"></label></div><div id="qdPowerExample" class="bg-white rounded-lg p-2 text-center"></div><button type="button" class="qd-btn w-full" onclick="qdInsertMath('power')">إدراج الأس</button>
                 </div>
                 <div id="richFractionEditor" class="space-y-2">
                     <p class="text-[11px] text-slate-600 font-semibold">اكتب البسط والمقام وسيتكوّن الكسر بخط أفقي حقيقي، ويظهر نفسه بالمعاينة والملف. العدد الصحيح اختياري للكسر المختلط.</p>
@@ -2298,6 +2316,8 @@
 
         window.showSection = function(sectionName) {
             if(!currentTeacher)return;
+            if(qdAnswerSizesSaving)return;
+            if(qdAnswerEditing){if(hasExamAccess()&&qdAnswerSizesDirty&&!confirm('إلغاء تعديلات أحجام الأجوبة غير المحفوظة؟'))return;qdCancelAnswerSizes();}
             if(qWriteBusy||gradeBusy){showCustomMessage('جاري الحفظ','انتظر اكتمال حفظ البيانات قبل الانتقال.','info');return;}
             if(qClaimBusy)qEpoch++;
             const desired=sectionName==='grading'?'grading':sectionName==='classes'?'classes':sectionName==='assistant'?qTab:sectionName==='examHistory'?'exam':null;
@@ -2896,6 +2916,7 @@
             if (!found) return;
 
             currentEditingHistoryId = found.id; Q('secondPage').checked=found.secondPage===true; Q('answerFields').checked=found.answerFields===true; Q('footerWishes').value=typeof found.footerWishes==='string'?found.footerWishes:qdDefaultWishes(found.dir||'rtl');
+            Q('qdDigitStyle').value=found.digitStyle==='western'?'western':found.digitStyle==='arabic'?'arabic':found.dir==='ltr'?'western':'arabic';
             selectedExamType = found.type || 'monthly';
             examDirection = found.dir || 'rtl';
 
@@ -2951,7 +2972,7 @@
 
             if(currentEditingHistoryId)questionsList=[];
             currentEditingHistoryId = null;
-            selectedExamType = type; Q('secondPage').checked=false; Q('answerFields').checked=false; Q('footerWishes').value=qdDefaultWishes(examDirection); questionsList.forEach(q=>delete q.answerLines);
+            selectedExamType = type; Q('qdDigitStyle').value=examDirection==='ltr'?'western':'arabic'; questionsList.forEach(q=>delete q.digitStyle); Q('secondPage').checked=false; Q('answerFields').checked=false; Q('footerWishes').value=qdDefaultWishes(examDirection); questionsList.forEach(q=>delete q.answerLines);
             document.getElementById('builderExamTypeBadge').textContent = EXAM_TYPE_LABELS[type];
 
             const titleInput = document.getElementById('headerExamTitle');
@@ -3007,7 +3028,8 @@
             let html = '';
 
             questionsList.forEach((q, idx) => {
-                const qLabel = isRtl ? `السؤال ${idx + 1} (س${idx + 1})` : `Question ${idx + 1} (Q${idx + 1})`;
+                const digits=qdQuestionDigits(q), number=qdDigits(idx+1,digits);
+                const qLabel = isRtl ? `السؤال ${number} (س${number})` : `Question ${number} (Q${number})`;
                 const fontObj = ARABIC_FONTS.find(f => f.id === q.font) || ARABIC_FONTS[0];
                 const hasText = q.text && q.text.trim().length > 0;
                 const displayPreview = hasText
@@ -3028,13 +3050,14 @@
                                     <i class="fa-solid fa-trash-can text-[10px]"></i>
                                     <span>حذف</span>
                                 </button>
-                                ${q.sectionTitle ? `<span class="px-2 py-0.5 rounded-md bg-amber-100 text-amber-900 text-[10px] font-bold">${escapeHtml(q.sectionTitle)}</span>` : ''}
+                                ${q.sectionTitle ? `<span class="px-2 py-0.5 rounded-md bg-amber-100 text-amber-900 text-[10px] font-bold">${escapeHtml(qdDigits(q.sectionTitle,digits))}</span>` : ''}
                             </div>
 
-                            <div class="flex items-center gap-1.5">
+                            <div class="flex items-center gap-1.5 flex-wrap">
+                                <label class="text-[10px] font-bold text-slate-600">أرقام السؤال <select class="border border-slate-300 rounded-md bg-white p-1" onchange="qdSetQuestionDigits(${idx},this.value)"><option value="inherit" ${!q.digitStyle?'selected':''}>حسب الورقة</option><option value="arabic" ${q.digitStyle==='arabic'?'selected':''}>١٢٣</option><option value="western" ${q.digitStyle==='western'?'selected':''}>123</option></select></label>
                                 <span class="w-3.5 h-3.5 rounded-full border border-slate-300" style="background-color: ${q.color};" title="لون السؤال"></span>
                                 <span class="text-[10px] font-bold text-slate-500 bg-white px-2 py-0.5 rounded border border-slate-200">${fontObj.short}</span>
-                                <input type="text" value="${escapeHtml(q.grade)}" placeholder="${isRtl ? 'الدرجة (٢٠ درجة)' : 'Marks'}"
+                                <input type="text" value="${escapeHtml(qdDigits(q.grade,digits))}" placeholder="${isRtl ? 'الدرجة (٢٠ درجة)' : 'Marks'}"
                                     oninput="updateQuestionFieldGrade(${idx}, this.value)"
                                     class="w-24 px-2 py-0.5 rounded-lg border border-slate-300 bg-white focus:border-teal-600 outline-none text-[11px] font-extrabold text-center">
                             </div>
@@ -3071,6 +3094,7 @@
                 : `Question ${idx + 1} Editor (Q${idx + 1})`;
             document.getElementById('fsCanvasQuestionPrefix').textContent = isRtl ? `س${idx + 1}/` : `Q${idx + 1}:`;
 
+            document.getElementById('fsCanvasQuestionPrefix').textContent = (isRtl?'س':'Q')+qdDigits(idx+1,qdQuestionDigits(q))+(isRtl?'/':':');
             const textarea = document.getElementById('fsEditorTextarea');
             const gradeInput = document.getElementById('fsEditorGrade');
             const secInput = document.getElementById('fsEditorSectionTitle');
@@ -3078,7 +3102,7 @@
 
             textarea.value = q.text || '';
             textarea.setAttribute('dir', examDirection);
-            gradeInput.value = q.grade || '';
+            gradeInput.value = qdDigits(q.grade,qdQuestionDigits(q));
             secInput.value = q.sectionTitle || '';
             customColor.value = q.color || '#0f172a';
 
@@ -3337,22 +3361,25 @@
             try { return decodeURIComponent(str || ''); } catch(e) { return String(str || ''); }
         }
 
-        function renderMathInline(raw) {
-            const value = String(raw == null ? '' : raw);
-            const parts = value.split(/(\[\[F:[^\]\n]*\]\])/g);
-            return parts.map(part => {
-                const m = part.match(/^\[\[F:([^|\]]*)\|([^|\]]*)\|([^\]]*)\]\]$/);
-                if (!m) return escapeHtml(part);
-                const whole = escapeHtml(safeRichDecode(m[1]));
-                const numerator = escapeHtml(safeRichDecode(m[2]));
-                const denominator = escapeHtml(safeRichDecode(m[3]));
-                if (!numerator || !denominator) return escapeHtml(part);
-                const frac = `<span class="math-fraction" aria-label="${numerator} على ${denominator}"><span class="numerator">${numerator}</span><span class="denominator">${denominator}</span></span>`;
-                return whole ? `<span class="math-mixed"><span>${whole}</span>${frac}</span>` : frac;
+        function renderMathInline(raw,digits=qdExamDigits()) {
+            const value=String(raw??''), esc=t=>escapeHtml(qdDigits(t,digits));
+            return value.split(/(\[\[[FDRP]:[^\]\n]*\]\])/g).map(part=>{
+                const m=part.match(/^\[\[([FDRP]):([^\]]*)\]\]$/);if(!m)return esc(part);
+                const v=m[2].split('|').map(x=>esc(safeRichDecode(x)));
+                const [a,b,c]=v;
+                if(m[1]==='F'&&b&&c){const frac=`<span class="math-fraction"><span class="numerator">${b}</span><span class="denominator">${c}</span></span>`;return a?`<span class="math-mixed"><span>${a}</span>${frac}</span>`:frac;}
+                if(m[1]==='D'&&a&&b)return `<span class="qd-longdiv" dir="ltr"><span class="qd-divisor">${b}</span><span class="qd-div-body"><span class="qd-div-quotient">${c||'&nbsp;'}</span><span class="qd-dividend">${a}</span></span></span>`;
+                if(m[1]==='R'&&a)return `<span class="qd-radical" dir="ltr">${b?`<sup class="qd-root-index">${b}</sup>`:''}<span class="qd-root-sign">√</span><span class="qd-radicand" dir="auto">${a}</span></span>`;
+                if(m[1]==='P'&&a&&b)return `<span class="qd-power" dir="ltr"><span dir="auto">${a}</span><sup dir="auto">${b}</sup></span>`;
+                return esc(part);
             }).join('');
         }
+        function qdMathValues(kind){return (kind==='division'?['qdDivDividend','qdDivDivisor','qdDivQuotient']:kind==='root'?['qdRootValue','qdRootIndex']:['qdPowerBase','qdPowerExponent']).map(id=>Q(id).value.trim());}
+        function qdMathToken(kind,values){return `[[${{division:'D',root:'R',power:'P'}[kind]}:${values.map(encodeURIComponent).join('|')}]]`;}
+        window.qdMathExample=kind=>{const digits=qdQuestionDigits(getActiveRichQuestion());for(const k of kind==='root'?['root','power']:['division']){const vals=qdMathValues(k),id={root:'qdRootExample',power:'qdPowerExample',division:'qdDivisionExample'}[k];Q(id).innerHTML=vals[0]&&(k==='root'||vals[1])?renderMathInline(qdMathToken(k,vals),digits):'<span class="qd-muted">معاينة الشكل هنا</span>';}};
+        window.qdInsertMath=kind=>{const vals=qdMathValues(kind);if(!vals[0]||(kind!=='root'&&!vals[1]))return showCustomMessage('أكمل الحقول','اكتب القيم الأساسية أولاً.','warning');insertSymbolIntoFsEditor(qdMathToken(kind,vals));};
 
-        function renderAcademicTable(table) {
+        function renderAcademicTable(table,digits=qdExamDigits()) {
             if (!table || !Array.isArray(table.cells)) return '';
             const cells = table.cells.slice(0, 12);
             const maxCols = Math.min(10, Math.max(1, ...cells.map(row => Array.isArray(row) ? row.length : 1)));
@@ -3361,34 +3388,35 @@
                 const tag = table.header && i === 0 ? 'th' : 'td';
                 const items = Array.from({length:maxCols}, (_, col) => {
                     const cell = Array.isArray(row) ? String(row[col] || '') : '';
-                    return `<${tag}>${renderMathInline(cell) || '&nbsp;'}</${tag}>`;
+                    return `<${tag}>${renderMathInline(cell,digits) || '&nbsp;'}</${tag}>`;
                 });
                 return `<tr>${items.join('')}</tr>`;
             });
-            return `<div class="rich-table-holder"><table dir="${examDirection}" class="exam-inline-table"><tbody>${title ? `<tr><th colspan="${maxCols}" class="rich-table-title">${escapeHtml(title)}</th></tr>` : ''}${rows.join('')}</tbody></table></div>`;
+            return `<div class="rich-table-holder"><table dir="${examDirection}" class="exam-inline-table"><tbody>${title ? `<tr><th colspan="${maxCols}" class="rich-table-title">${escapeHtml(qdDigits(title,digits))}</th></tr>` : ''}${rows.join('')}</tbody></table></div>`;
         }
 
-        function renderAcademicImage(img) {
+        function renderAcademicImage(img,digits=qdExamDigits()) {
             if (!img || typeof img.src !== 'string' || !/^data:image\/(?:jpeg|png|webp);base64,[A-Za-z0-9+/=]+$/.test(img.src)) {
                 return '<div class="text-xs text-rose-600">الصورة غير متاحة في هذا السؤال</div>';
             }
             const width = Math.max(100, Math.min(690, Number(img.width) || 380));
             const align = ['left', 'center', 'right'].includes(img.align) ? img.align : 'center';
             const justification = align === 'left' ? 'flex-start' : (align === 'right' ? 'flex-end' : 'center');
-            const caption = String(img.caption || '').trim();
+            const caption = qdDigits(String(img.caption || '').trim(),digits);
             return `<div class="rich-image-wrap" dir="ltr" style="display:flex;justify-content:${justification};"><figure style="width:${width}px"><img src="${img.src}" alt="${escapeHtml(caption || 'صورة ضمن السؤال')}" loading="eager" decoding="sync">${caption ? `<figcaption dir="auto">${escapeHtml(caption)}</figcaption>` : ''}</figure></div>`;
         }
 
-        function renderPipeRowsAsTable(rowStrings) {
+        function renderPipeRowsAsTable(rowStrings,digits) {
             const cells = rowStrings.map(line => line.trim().slice(1,-1).split('|').map(part => part.trim()));
-            return renderAcademicTable({ cells, title: '', header: false });
+            return renderAcademicTable({ cells, title: '', header: false },digits);
         }
 
         function renderQuestionRichLines(q, raw, opts = {}) {
             if (!q) return '';
             const media = ensureQuestionEmbeds(q);
+            const digits=qdQuestionDigits(q,opts.digits||qdExamDigits());
             const pointSize=Number(q.pointSize);
-            if(pointSize>=8&&pointSize<=72)opts={mainSize:pointSize+'pt',subSize:pointSize+'pt',quoteSize:pointSize+'pt'};
+            if(pointSize>=8&&pointSize<=72)opts={...opts,mainSize:pointSize+'pt',subSize:pointSize+'pt',quoteSize:pointSize+'pt'};
             const mainSize = opts.mainSize || '20px';
             const subSize = opts.subSize || '18px';
             const quoteSize = opts.quoteSize || '20px';
@@ -3402,7 +3430,7 @@
                     while (i < lines.length && /^\|.*\|$/.test(lines[i].trim()) && lines[i].trim().split('|').length > 2) {
                         block.push(lines[i].trim()); i++;
                     }
-                    output.push(renderPipeRowsAsTable(block));
+                    output.push(renderPipeRowsAsTable(block,digits));
                     continue;
                 }
                 const line = lines[i++];
@@ -3412,7 +3440,7 @@
                     const quote = /^(﴿.*﴾|«.*»)$/.test(text.trim());
                     const size = quote ? quoteSize : (firstText ? mainSize : subSize);
                     firstText = false;
-                    return `<div class="rich-question-line ${quote ? 'quote' : ''}" style="font-size:${size};">${renderMathInline(text)}</div>`;
+                    return `<div class="rich-question-line ${quote ? 'quote' : ''}" style="font-size:${size};">${renderMathInline(text,digits)}</div>`;
                 };
                 let last = 0, match, seenToken = false;
                 while ((match = tokens.exec(line)) !== null) {
@@ -3420,8 +3448,8 @@
                     if (prior.trim()) output.push(makeTextLine(prior));
                     seenToken = true;
                     const asset = media[match[1] === 'I' ? 'images' : 'tables'][match[2]];
-                    if (match[1] === 'I') output.push(renderAcademicImage(asset));
-                    else output.push(asset ? renderAcademicTable(asset) : '<div class="text-xs text-rose-600">الجدول غير متاح</div>');
+                    if (match[1] === 'I') output.push(renderAcademicImage(asset,digits));
+                    else output.push(asset ? renderAcademicTable(asset,digits) : '<div class="text-xs text-rose-600">الجدول غير متاح</div>');
                     last = tokens.lastIndex;
                 }
                 const remaining = line.slice(last);
@@ -3445,7 +3473,7 @@
         }
 
         window.switchRichInsertTab = function(tab) {
-            ['fraction', 'table', 'image'].forEach(key => {
+            ['fraction', 'table', 'image','division','root'].forEach(key => {
                 const capitalized = key.charAt(0).toUpperCase() + key.slice(1);
                 const editor = document.getElementById(`rich${capitalized}Editor`);
                 const button = document.getElementById(`richTab${capitalized}`);
@@ -3454,6 +3482,7 @@
                     ? 'py-2 rounded-xl bg-teal-700 text-white font-extrabold text-xs'
                     : 'py-2 rounded-xl bg-white border border-slate-300 text-slate-800 font-extrabold text-xs';
             });
+            if(tab==='division'||tab==='root')qdMathExample(tab);
         };
 
         function openRichPanel(tab) {
@@ -3743,6 +3772,14 @@
             return String(num).replace(/[0-9]/g, d => arabicDigits[d]);
         }
 
+        function qdDigits(value,style){
+            const ascii=String(value??'').replace(/[٠-٩۰-۹]/g,c=>String(c.charCodeAt(0)-(c.charCodeAt(0)>=0x06f0?0x06f0:0x0660)));
+            return style==='arabic'?toArabicNumerals(ascii):ascii;
+        }
+        function qdExamDigits(){return Q('qdDigitStyle')?.value==='western'?'western':'arabic';}
+        function qdQuestionDigits(q,fallback=qdExamDigits()){return ['arabic','western'].includes(q?.digitStyle)?q.digitStyle:fallback;}
+        window.qdChangeDigitStyle=()=>renderQuestionFields();
+        window.qdSetQuestionDigits=(idx,style)=>{const q=questionsList[idx];if(!q)return;if(['arabic','western'].includes(style))q.digitStyle=style;else delete q.digitStyle;renderQuestionFields();};
         function qdDefaultWishes(dir){return dir==='ltr'?'Best Wishes for Success':'مع تمنياتنا لكم بالنجاح والموفقية';}
         function qdPageLimit(answerFields){return answerFields?4:6;}
         function qdPaginationError(count,secondPage,answerFields){
@@ -3786,6 +3823,7 @@
                 id: currentEditingHistoryId || crypto.randomUUID(),
                 type: selectedExamType,
                 dir: examDirection,
+                digitStyle: qdExamDigits(),
                 schoolName: document.getElementById('headerSchoolName').value.trim() || 'ثانوية الرافدين',
                 examTitle: document.getElementById('headerExamTitle').value.trim() || EXAM_TYPE_LABELS[selectedExamType],
                 academicYear: document.getElementById('headerAcademicYear').value.trim() || 'للعام الدراسي ٢٠٢٦ - ٢٠٢٧',
@@ -3800,7 +3838,7 @@
                 secondPage: Q('secondPage').checked,
                 answerFields: Q('answerFields').checked,
                 footerWishes: Q('footerWishes').value.trim(),
-                questions: filledQuestions,
+                questions: JSON.parse(JSON.stringify(filledQuestions)),
                 updatedAt: Date.now()
             };
 
@@ -3861,6 +3899,7 @@
             renderPrintableSheet({
                 type: selectedExamType,
                 dir: examDirection,
+                digitStyle: qdExamDigits(),
                 schoolName,
                 examTitle,
                 academicYear,
@@ -3882,6 +3921,8 @@
         }
 
         window.backToBuilderFromPreview = function() {
+            if(qdAnswerSizesSaving)return;
+            if(qdAnswerEditing){if(hasExamAccess()&&qdAnswerSizesDirty&&!confirm('إلغاء تعديلات أحجام الأجوبة غير المحفوظة؟'))return;qdCancelAnswerSizes();}
             if (!hasExamAccess()) {
                 showCustomMessage(
                     "انتهت التجربة المجانية الواحدة",
@@ -3962,7 +4003,7 @@
         // Answer space belongs to its question, not its current position on the sheet.
         // Use measured available paper space; never add a page or shrink the question text during a drag.
         const QD_ANSWER_MIN=2,QD_ANSWER_MAX=28,QD_ANSWER_DEFAULT=4;
-        let qdAnswerSizesDirty=false,qdAnswerSizesSaving=false,qdAnswerDrag=null;
+        let qdAnswerSizesDirty=false,qdAnswerSizesSaving=false,qdAnswerDrag=null,qdAnswerEditing=false,qdAnswerSnapshot=null;
         function qdAnswerLineCount(value){
             const n=Number(value);
             return Number.isFinite(n)&&n>=QD_ANSWER_MIN?Math.min(QD_ANSWER_MAX,Math.round(n)):QD_ANSWER_DEFAULT;
@@ -4019,17 +4060,35 @@
             // Refit once after releasing the pointer, not on each touch move.
             qFitExamPages();adjustA4PreviewScale();
         }
+        function qdAnswerModeUI(){
+            const root=Q('printableExamSheet'),enabled=!!root.querySelector('.qd-exam-answer');
+            root.classList.toggle('qd-answer-editing',enabled&&qdAnswerEditing);
+            Q('qdAnswerResizeToggle').classList.toggle('hidden',!enabled||qdAnswerEditing);
+            Q('qdAnswerResizePanel').classList.toggle('hidden',!enabled||!qdAnswerEditing);
+            Q('qdSaveAnswerSizes').disabled=qdAnswerSizesSaving;
+            Q('qdCancelAnswerSizes').disabled=qdAnswerSizesSaving;
+            Q('btnDownloadImg').disabled=Q('btnDownloadPdf').disabled=qdAnswerEditing;
+        }
+        window.qdBeginAnswerSizes=()=>{
+            if(qdAnswerEditing||qdAnswerSizesSaving||Q('btnDownloadImg').disabled||!Q('printableExamSheet').querySelector('.qd-exam-answer'))return;
+            qdAnswerSnapshot=qdAnswerFilledQuestions().map(q=>({id:q.id,lines:q.answerLines}));
+            qdAnswerEditing=true;qdAnswerSizesDirty=false;qdAnswerModeUI();qdAnswerStatus('اسحب الحقول كما تريد ثم احفظ أو ألغِ.');
+        };
+        function qdExitAnswerSizes(){qdAnswerEditing=false;qdAnswerSizesDirty=false;qdAnswerSnapshot=null;qdAnswerDrag=null;qdAnswerModeUI();}
+        window.qdCancelAnswerSizes=()=>{
+            if(!qdAnswerEditing||qdAnswerSizesSaving)return;
+            const filled=qdAnswerFilledQuestions(),original=new Map((qdAnswerSnapshot||[]).map(x=>[x.id,x.lines]));
+            for(const q of filled)if(original.has(q.id)){const lines=original.get(q.id);if(lines===undefined)delete q.answerLines;else q.answerLines=lines;}
+            for(const box of Q('printableExamSheet').querySelectorAll('.qd-exam-answer')){const q=filled[Number(box.dataset.answerIndex)];if(q)box.querySelector('.qd-answer-line-list').innerHTML=qdAnswerLineMarkup(q.answerLines);box.classList.remove('qd-answer-dragging');}
+            qdExitAnswerSizes();qFitExamPages();adjustA4PreviewScale();
+        };
         function qdBindAnswerResizers(enabled){
-            qdAnswerDrag=null;qdAnswerSizesDirty=false;
-            const panel=Q('qdAnswerResizePanel'),btn=Q('qdSaveAnswerSizes');
-            if(panel)panel.classList.toggle('hidden',!enabled);
-            if(btn)btn.disabled=true;
-            qdAnswerStatus('الأحجام الحالية جاهزة للتصدير.');
+            qdAnswerDrag=null;qdAnswerSizesDirty=false;qdAnswerEditing=false;qdAnswerSnapshot=null;qdAnswerModeUI();
             if(!enabled)return;
             for(const handle of Q('printableExamSheet').querySelectorAll('.qd-answer-grip')){
                 const box=handle.closest('.qd-exam-answer');
                 handle.addEventListener('pointerdown',e=>{
-                    if(e.button!==0||qdAnswerDrag||qdAnswerSizesSaving||Q('btnDownloadImg')?.disabled||Q('btnDownloadPdf')?.disabled)return;
+                    if(!qdAnswerEditing||e.button!==0||qdAnswerDrag||qdAnswerSizesSaving)return;
                     const d=qdAnswerMeasure(box);if(!d)return;
                     e.preventDefault();d.y=e.clientY;d.pointerId=e.pointerId;
                     qdAnswerDrag=d;box.classList.add('qd-answer-dragging');
@@ -4042,14 +4101,16 @@
                 const end=e=>{const d=qdAnswerDrag;if(d&&d.pointerId===e.pointerId&&d.boxes[d.index]===box)qdAnswerEndDrag(d);};
                 handle.addEventListener('pointerup',end);handle.addEventListener('pointercancel',end);handle.addEventListener('lostpointercapture',end);
                 handle.addEventListener('keydown',e=>{
-                    if(!['ArrowUp','ArrowDown'].includes(e.key)||qdAnswerDrag||qdAnswerSizesSaving||Q('btnDownloadImg')?.disabled||Q('btnDownloadPdf')?.disabled)return;
+                    if(!qdAnswerEditing||!['ArrowUp','ArrowDown'].includes(e.key)||qdAnswerDrag||qdAnswerSizesSaving)return;
                     e.preventDefault();const d=qdAnswerMeasure(box);if(!d)return;
                     qdAnswerApply(d,d.original[d.index]+(e.key==='ArrowDown'?1:-1));qFitExamPages();adjustA4PreviewScale();
                 });
             }
         }
         window.qdSaveAnswerSizes=async function(){
-            if(qdAnswerSizesSaving||qdAnswerDrag||!qdAnswerSizesDirty||!hasExamAccess())return;
+            if(!qdAnswerEditing||qdAnswerSizesSaving||qdAnswerDrag)return;
+            if(!qdAnswerSizesDirty){qdExitAnswerSizes();return;}
+            if(!hasExamAccess()){qdAnswerStatus('لا توجد صلاحية لحفظ التعديلات.');return;}
             const teacher=currentTeacher,examId=currentEditingHistoryId;
             const existing=Array.isArray(teacher?.savedExams)?teacher.savedExams:[];
             const idx=existing.findIndex(e=>e.id===examId);
@@ -4057,14 +4118,14 @@
             const byId=new Map(qdAnswerFilledQuestions().map(q=>[q.id,qdAnswerLineCount(q.answerLines)]));
             const updated=existing.slice(),record=existing[idx];
             updated[idx]={...record,questions:record.questions.map(q=>byId.has(q.id)?{...q,answerLines:byId.get(q.id)}:q),updatedAt:Date.now()};
-            const btn=Q('qdSaveAnswerSizes');qdAnswerSizesSaving=true;btn.disabled=true;qdAnswerStatus('جاري حفظ الأحجام...');
+            const btn=Q('qdSaveAnswerSizes');qdAnswerSizesSaving=true;qdAnswerModeUI();qdAnswerStatus('جاري حفظ الأحجام...');
             try{
                 if(new Blob([JSON.stringify({...teacher,savedExams:updated})]).size>850000)throw new Error('مساحة سجل الحساب غير كافية.');
                 await updateDoc(getUserDocRef(teacher.email),{savedExams:updated});
                 teacher.savedExams=updated;
-                if(currentTeacher===teacher&&currentEditingHistoryId===examId){qdAnswerSizesDirty=false;qdAnswerStatus('تم حفظ أحجام الأجوبة في السجل.');}
-            }catch(err){console.error('Answer size save error:',err);qdAnswerStatus('تعذر حفظ الأحجام. أعد المحاولة؛ تبقى الأحجام الحالية متاحة للتصدير.');}
-            finally{qdAnswerSizesSaving=false;btn.disabled=!qdAnswerSizesDirty;}
+                if(currentTeacher?.email===teacher.email&&currentEditingHistoryId===examId){currentTeacher.savedExams=updated;qdExitAnswerSizes();}
+            }catch(err){console.error('Answer size save error:',err);qdAnswerStatus('تعذر حفظ الأحجام. أعد محاولة الحفظ أو اضغط إلغاء لاسترجاع الأحجام السابقة.');}
+            finally{qdAnswerSizesSaving=false;qdAnswerModeUI();}
         };
 
         // Strict pagination: Q5 with answers (automatic), Q7 without answers (manual).
@@ -4146,7 +4207,7 @@
         }
 
         function renderPrintablePage(data,sheet) {
-            const rtl=data.dir==='rtl', tr=(ar,en)=>rtl?ar:en, esc=v=>escapeHtml(String(v??''));
+            const rtl=data.dir==='rtl', tr=(ar,en)=>rtl?ar:en,digits=data.digitStyle||qdExamDigits(), esc=v=>escapeHtml(qdDigits(v,digits));
             const tier={daily:'exam-tier-daily',weekly:'exam-tier-weekly',monthly:'exam-tier-monthly',comprehensive:'exam-tier-comprehensive'};
             sheet.className='exam-paper-base '+(tier[data.type]||tier.monthly);
             sheet.dir=rtl?'rtl':'ltr';sheet.lang=rtl?'ar':'en';
@@ -4165,7 +4226,7 @@
                 ${data.examNote?`<div class="qd-exam-note">( ${esc(data.examNote)} )</div>`:''}
             </div>`;
             const questions=data.questions.map((q,i)=>{
-                const n=i+1+(data.offset||0),num=tr(`س${toArabicNumerals(n)}/`,`Q${n}/`);
+                const n=i+1+(data.offset||0),qd=qdQuestionDigits(q,digits), num=tr(`س${qdDigits(n,qd)}/`,`Q${qdDigits(n,qd)}/`),qesc=v=>escapeHtml(qdDigits(v,qd));
                 const grade=String(q.grade??'').trim(),section=String(q.sectionTitle??'').trim();
                 const font=fonts.includes(q.font)?q.font:'font-amiri';
                 const color=/^#[0-9a-f]{3,8}$/i.test(q.color||'')?q.color:'#0f172a';
@@ -4173,10 +4234,10 @@
                 const printSize=customSize?(data.answerFields?Math.max(8,size*.85):size):null;
                 const chosen=printSize===null?main:printSize*4/3;
                 const printQuestion=data.answerFields&&customSize?{...q,pointSize:printSize}:q;
-                const rich=renderQuestionRichLines(printQuestion,q.text,{mainSize:main+'px',subSize:sub+'px',quoteSize:quote+'px'});
+                const rich=renderQuestionRichLines(printQuestion,q.text,{mainSize:main+'px',subSize:sub+'px',quoteSize:quote+'px',digits:qd});
                 const lines=qdAnswerLineCount(q.answerLines);
                 const answer=data.answerFields?`<div class="qd-exam-answer" data-answer-index="${n-1}"><div class="qd-exam-answer-label">${tr('الإجابة:','Answer:')}</div><div class="qd-answer-line-list">${qdAnswerLineMarkup(lines)}</div><button type="button" class="qd-answer-grip" aria-label="${tr('تغيير مساحة إجابة السؤال','Resize answer for question')} ${n}" title="${tr('اسحب لتغيير المساحة','Drag to resize')}"><span aria-hidden="true">↕ &nbsp; ⋯</span></button></div>`:'';
-                return `<div class="qd-exam-question ${font}" style="color:${color};font-size:${chosen}px">${section?`<div class="qd-exam-section">${esc(section)}:</div>`:''}<div class="qd-exam-question-row"><span class="qd-exam-number">${num}</span><div class="qd-exam-text">${rich}</div>${grade?`<span class="qd-exam-grade" style="font-size:${Math.min(20,Math.max(12,chosen*.82))}px">(${esc(grade)})</span>`:''}</div>${answer}</div>`;
+                return `<div class="qd-exam-question ${font}" style="color:${color};font-size:${chosen}px">${section?`<div class="qd-exam-section">${qesc(section)}:</div>`:''}<div class="qd-exam-question-row"><span class="qd-exam-number">${num}</span><div class="qd-exam-text">${rich}</div>${grade?`<span class="qd-exam-grade" style="font-size:${Math.min(20,Math.max(12,chosen*.82))}px">(${qesc(grade)})</span>`:''}</div>${answer}</div>`;
             }).join('');
             const footer=data.isLast===false?`<div class="qd-exam-footer qd-next-page">${tr('تتمة الأسئلة في الصفحة التالية','Continued on next page')}</div>`:`<div class="qd-exam-footer"><div>${data.assistantName?`${tr(currentTeacher?.teacherRole==='معلم'?'معلم المادة المساعد':'مدرس المادة المساعد','Assistant Teacher')}<p>${esc(data.assistantName)}</p>`:''}</div><div>${esc(typeof data.footerWishes==='string'?data.footerWishes:qdDefaultWishes(data.dir))}</div><div>${tr(getTeacherRoleTitle(),'Subject Teacher')}<p>${esc(data.teacherName)}</p></div></div>`;
             sheet.innerHTML=`<div class="qd-exam-frame"><div class="exam-fit-inner">${header}<div class="exam-questions">${questions}</div>${footer}</div></div>`;
@@ -4256,7 +4317,7 @@
         }
         async function qDownloadMultiExam(format){
             const btn=Q(format==='pdf'?'btnDownloadPdf':'btnDownloadImg'),other=Q(format==='pdf'?'btnDownloadImg':'btnDownloadPdf');
-            if(btn.disabled||other.disabled||qdAnswerDrag)return;
+            if(btn.disabled||other.disabled||qdAnswerDrag||qdAnswerEditing)return;
             const previous=btn.innerHTML;btn.disabled=other.disabled=true;btn.innerHTML='<i class="fa-solid fa-spinner fa-spin"></i> جاري تجهيز الملف...';
             try{
                 const cs=await qCaptureExamPages();
@@ -4525,9 +4586,10 @@
         window.qSaveGrade=async divide=>{const classId=qClassId,studentId=qStudentId;const i=Number(Q('qdGradeType').value),maxRaw=Q('qdMax').value.trim(),max=maxRaw?qNumber(maxRaw):null;let score;if(divide){const calc=qCalc();if(!calc)return alert('تحقق من الدرجات ورقم القسمة');score=calc.score;}else{if(!Q('qdScore').value.trim()||max===null)return alert('أكمل الحقلين');score=qNumber(Q('qdScore').value);}if(!Number.isFinite(score)||score<0||(max!==null&&(!Number.isFinite(max)||max<=0||score>max)))return alert('الدرجة غير صالحة');if(qStudent().grades[i]&&!confirm('استبدال الدرجة السابقة؟'))return;if(await qEdit(d=>d.classes.find(c=>c.id===classId).students.find(s=>s.id===studentId).grades[i]={score,max}))qStudentView(qStudentId);};
         window.qPrintForm=(one=false)=>{qModal(one?'طباعة درجات الطالب':'طباعة درجات الشعبة',`<label class="qd-check"><input type="checkbox" checked onchange="qSelectGrades(this.checked)"> تحديد الكل</label>${qTypes.map((t,i)=>`<label class="qd-check"><input type="checkbox" class="qd-grade-choice" value="${i}" checked>${t}</label>`).join('')}<div class="qd-actions">${qBtn('تنزيل PDF',`qPrintGrades(${one},'pdf')`)}${qBtn('تنزيل صورة',`qPrintGrades(${one},'png')`,'secondary')}</div><div id="qdDownload"></div>`);};
         window.qSelectGrades=v=>document.querySelectorAll('.qd-grade-choice').forEach(x=>x.checked=v);
-        function qTable(headers,rows){return `<table class="qd-print-table"><thead><tr>${headers.map(x=>`<th>${qEsc(x)}</th>`).join('')}</tr></thead><tbody>${rows.map(r=>`<tr>${r.map(x=>`<td>${qEsc(x)}</td>`).join('')}</tr>`).join('')}</tbody></table>`;}
+        function qTable(headers,rows){const nameIndex=headers.indexOf('اسم الطالب');const hasName=nameIndex>=0;return `<table class="qd-print-table ${hasName?'qd-roster-table':''}">${hasName?`<colgroup><col style="width:5%"><col style="width:${headers.length<=3?65:headers.length<=6?44:38}%">${headers.slice(2).map(()=>'<col>').join('')}</colgroup>`:''}<thead><tr>${headers.map(x=>`<th>${qEsc(x)}</th>`).join('')}</tr></thead><tbody>${rows.map(r=>`<tr>${r.map((x,i)=>i===nameIndex?`<td class="qd-roster-name"><span>${qEsc(String(x??'').replace(/\s+/g,' ').trim())}</span></td>`:`<td>${qEsc(x)}</td>`).join('')}</tr>`).join('')}</tbody></table>`;}
+        function qFitRosterNames(root){for(const td of root.querySelectorAll('.qd-roster-name')){const span=td.firstElementChild,cs=getComputedStyle(td),width=td.clientWidth-parseFloat(cs.paddingLeft)-parseFloat(cs.paddingRight)-2;span.style.fontSize='11px';if(width<=0)continue;const measured=span.getBoundingClientRect().width;if(measured>width)span.style.fontSize=Math.max(.5,11*width/measured*.98)+'px';}}
         function qPage(title,subtitle,body){return `<div class="qd-print-page" dir="rtl"><h1>${qEsc(title)}</h1><p>${qEsc(subtitle)}</p>${body}<footer>الاستاذ قدوة</footer></div>`;}
-        async function qRenderPages(pages,format,name,target='qdDownload'){if(!qAllowed()||qBusy)return;qBusy=true;const owner=qAccount;const host=Q('qdExportStage');try{host.innerHTML=pages.join('');if(document.fonts?.ready)await document.fonts.ready;const canvases=[];for(const el of host.children){await Promise.all([...el.querySelectorAll('img')].map(x=>x.decode().catch(()=>{})));canvases.push(await html2canvas(el,{scale:target==='qdBoardDownload'?2.2:1.6,backgroundColor:'#fff',logging:false,useCORS:true}));}if(qAllowed()&&qAccount===owner)await qExportCanvases(canvases,format,name,target);}catch(e){showCustomMessage('تعذّر التصدير',e.message,'error');}finally{host.innerHTML='';qBusy=false;}}
+        async function qRenderPages(pages,format,name,target='qdDownload'){if(!qAllowed()||qBusy)return;qBusy=true;const owner=qAccount;const host=Q('qdExportStage');try{host.innerHTML=pages.join('');if(document.fonts?.ready)await document.fonts.ready;qFitRosterNames(host);const canvases=[];for(const el of host.children){await Promise.all([...el.querySelectorAll('img')].map(x=>x.decode().catch(()=>{})));canvases.push(await html2canvas(el,{scale:target==='qdBoardDownload'?2.2:1.6,backgroundColor:'#fff',logging:false,useCORS:true}));}if(qAllowed()&&qAccount===owner)await qExportCanvases(canvases,format,name,target);}catch(e){showCustomMessage('تعذّر التصدير',e.message,'error');}finally{host.innerHTML='';qBusy=false;}}
         async function qExportCanvases(cs,format,name,target){if(!cs.length)return;let blob;if(format==='pdf'){const {jsPDF}=window.jspdf;const pdf=new jsPDF({unit:'mm',format:'a4',orientation:cs[0].width>cs[0].height?'landscape':'portrait',compress:true});cs.forEach((c,i)=>{if(i)pdf.addPage('a4',c.width>c.height?'landscape':'portrait');const w=pdf.internal.pageSize.getWidth(),h=pdf.internal.pageSize.getHeight(),s=Math.min(w/c.width,h/c.height);pdf.addImage(c.toDataURL('image/jpeg',.94),'JPEG',(w-c.width*s)/2,0,c.width*s,c.height*s);});blob=pdf.output('blob');}else{const joined=document.createElement('canvas');const w=Math.max(...cs.map(c=>c.width)),h=cs.reduce((a,c)=>a+c.height,0);const scale=Math.min(1,15000/h,Math.sqrt(24000000/(w*h)));joined.width=Math.max(1,Math.round(w*scale));joined.height=Math.max(1,Math.round(h*scale));const ctx=joined.getContext('2d');ctx.fillStyle='#fff';ctx.fillRect(0,0,joined.width,joined.height);let y=0;for(const c of cs){ctx.drawImage(c,0,y,c.width*scale,c.height*scale);y+=c.height*scale;}blob=await canvasAsBlob(joined);}qDownload(blob,name+'.'+format,target);if(target==='qdBoardDownload'&&!qPaid()&&qTrialSession?.feature==='board')qTrialSession.boardExported=true;}
         function qDownload(blob,name,target){const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download=name;a.textContent='اضغط هنا لتنزيل '+name;a.className='qd-btn';const container=Q(target);if(container){container.replaceChildren(a);}else{document.body.appendChild(a);}a.click();if(!container)a.remove();setTimeout(()=>URL.revokeObjectURL(url),300000);}
         window.qPrintGrades=(one,format)=>{const c=qClass(),s=qStudent();const indices=[...document.querySelectorAll('.qd-grade-choice:checked')].map(x=>Number(x.value));if(!indices.length)return alert('اختر نوع درجة واحداً على الأقل');const subtitle=[c.school,c.grade,c.name,c.subject,c.year,c.teacher].join(' | ');let pages=[];if(one){pages=[qPage('كشف درجات '+s.name,subtitle,qTable(['نوع الدرجة','الدرجة'],indices.map(i=>[qTypes[i],qGradeText(s.grades[i])])) )];}else{const all=qSorted(c);for(let j=0;j<Math.max(1,all.length);j+=22){pages.push(qPage('كشف درجات الشعبة',subtitle,qTable(['ت','اسم الطالب',...indices.map(i=>qTypes[i])],all.slice(j,j+22).map((s,k)=>[j+k+1,s.name,...indices.map(i=>qGradeText(s.grades[i]))]))));}}qRenderPages(pages,format,one?'درجات الطالب':'درجات الشعبة');};
