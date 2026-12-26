@@ -279,6 +279,24 @@
 @media(prefers-reduced-motion:reduce){#splashScreen:before,#splashScreen:after,.brand-intro,.brand-intro span:after{animation:none}}
 .qb-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:10px}.qb-card{border:1px solid #dce6e1;border-radius:14px;padding:10px;background:white;display:grid;gap:8px}.qb-card img{width:100%;height:170px;object-fit:contain;background:#f1f5f9;border-radius:8px}.qb-preview{display:grid;gap:8px}.qb-preview canvas{width:100%;height:auto;display:block;max-height:420px;object-fit:contain}.qb-controls{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.qb-controls input[type=range]{width:100%;accent-color:#0f766e}.qb-toolbar{display:flex;gap:6px;flex-wrap:wrap}.qb-toolbar button{flex:1}.qd-btn:disabled{cursor:wait;opacity:.55}
 </style>
+<style>
+.qt-choice{width:100%;display:flex;align-items:center;gap:13px;padding:17px 15px;background:white;border:1px solid #d4e4e0;border-radius:17px;text-align:start;color:#164b41;box-shadow:0 3px 9px #0f4d3510}
+.qt-choice:focus-visible,.qt-card:focus-visible{outline:3px solid #149b82;outline-offset:2px}
+.qt-choice>span:nth-child(2){flex:1;min-width:0}.qt-choice b{display:block;font-weight:900;font-size:17px}.qt-choice small{display:block;margin-top:5px;color:#50665e;font-size:12px;line-height:1.7}
+.qt-choice-icon{display:grid;place-items:center;background:#e0f4eb;color:#0f766e;flex:none;width:53px;height:53px;border-radius:14px;font-size:22px}.qt-choice-icon.qt-color{background:#fff1d9;color:#9a6514}
+.qt-gallery{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.qt-card{min-width:0;display:flex;flex-direction:column;gap:8px;padding:8px;border:1px solid #d5e3df;border-radius:16px;background:#fff;text-align:start;overflow:hidden;box-shadow:0 3px 10px #133b310c}
+.qt-card:hover{border-color:#0f766e}
+.qt-thumb{display:block;position:relative;overflow:hidden;aspect-ratio:794/1122;background:#fff;border-radius:5px;box-shadow:0 0 0 1px #dce4e1}
+.qt-thumb .exam-pages-wrapper{position:absolute;left:0;top:0;transform-origin:top left;pointer-events:none}
+.qt-card-title{font-size:14px;font-weight:900;display:block;line-height:1.5;color:#143e34}
+.qt-card-desc{font-size:11px;color:#51635e;line-height:1.65;display:block;flex:1}
+.qt-card-select{display:block;width:100%;padding:8px 4px;text-align:center;background:#0f766e;color:#fff;border-radius:9px;font-size:12px;font-weight:800;margin-top:auto}
+#qdExamTemplateLabel{color:#11675a;font-size:11px;font-weight:800;max-width:100%;overflow-wrap:anywhere}
+#qdTrialExportNotice{font-size:12px;line-height:1.8;color:#744714;background:#fff7e6;border:1px solid #e9ce9a;border-radius:11px;padding:10px 13px}
+@media(min-width:700px){.qt-gallery{grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}.qt-card{padding:11px;gap:10px}.qt-card-title{font-size:15px}}
+
+</style>
 <style id="qdExamPrintCSS">
 .qd-longdiv{display:inline-flex;vertical-align:middle;direction:ltr;align-items:flex-end;white-space:nowrap;line-height:1.25;margin:0 .22em;max-width:100%}.qd-divisor{padding:0 .25em .15em 0}.qd-div-body{display:flex;flex-direction:column;min-width:2em;align-items:stretch;text-align:right}.qd-div-quotient{min-height:1.2em;padding:0 .25em .05em}.qd-dividend{border-top:1.6px solid currentColor;border-left:1.6px solid currentColor;border-top-left-radius:.22em;padding:.12em .32em .12em .42em}.qd-radical{display:inline-flex;position:relative;align-items:stretch;vertical-align:middle;direction:ltr;unicode-bidi:isolate;white-space:nowrap;line-height:1.2;margin:0 .18em;min-height:1.38em;max-width:100%;font-weight:inherit}.qd-root-sign{position:relative;display:block;flex:0 0 .68em;width:.68em;min-height:1.38em;align-self:stretch;overflow:visible}.qd-root-sign svg{position:absolute;display:block;top:0;left:0;width:100%;height:100%;overflow:visible;pointer-events:none}.qd-radicand{display:flex;align-items:center;justify-content:center;border-top:.075em solid currentColor;padding:.12em .18em .06em;min-width:.65em;margin-left:-.055em;white-space:nowrap}.qd-root-index{position:absolute;top:-.35em;left:-.20em;font-size:.55em;line-height:1;z-index:1;white-space:nowrap;transform:none}.qd-radical.qd-root-ranked{margin-top:.16em;margin-left:.43em}.qd-power{display:inline-flex;align-items:flex-start;direction:ltr;white-space:nowrap;line-height:1.2}.qd-power sup{position:static;font-size:.7em;line-height:1;margin-left:.05em;transform:translateY(-.25em)}
 
@@ -348,6 +366,69 @@
 .exam-pages-wrapper .qd-exam-answer-line{height:29px;border-bottom:1px dotted #94a3b8;width:100%}
 .exam-pages-wrapper .qd-exam-answer:last-child{margin-bottom:2px}
 .qd-answer-grip{display:none}
+/* Five printable templates. These rules travel inside the exported SVG as well. */
+.exam-pages-wrapper .exam-paper-base.qt-paper{
+ --qt-dark:#264a35;--qt-line:#789061;--qt-soft:#e2f0d6;--qt-ink:#193b1a;
+ border:3px solid var(--qt-line);box-shadow:none;background:#fff;
+}
+.exam-pages-wrapper .qt-paper .qd-exam-frame{inset:9px 10px 10px}
+.exam-pages-wrapper .qt-paper .qd-exam-header{color:var(--qt-ink)}
+.exam-pages-wrapper .qt-paper .qd-exam-bismillah{color:var(--qt-dark);margin:0;padding:5px 0;font-size:14px}
+.exam-pages-wrapper .qt-paper .qd-exam-heading{gap:9px;border:1px solid var(--qt-line);background:var(--qt-soft);padding:8px}
+.exam-pages-wrapper .qt-paper .qd-exam-heading>div:first-child,.exam-pages-wrapper .qt-paper .qd-exam-heading>div:last-child{
+ background:white;border:1px solid var(--qt-line);border-radius:13px;padding:9px 8px;text-align:center;font-size:14px;line-height:1.65;min-height:72px;display:flex;flex-direction:column;justify-content:center;color:#15231a
+}
+.exam-pages-wrapper .qt-paper .qd-exam-heading>div:nth-child(2){flex:1.65 1 0;color:var(--qt-ink)}
+.exam-pages-wrapper .qt-paper .qd-exam-heading h2{font-size:23px;line-height:1.45;font-weight:900}
+.exam-pages-wrapper .qt-paper .qd-exam-year{font-size:15px}
+.exam-pages-wrapper .qt-paper .qd-exam-student{padding:5px 9px;border-color:var(--qt-line)}
+.exam-pages-wrapper .qt-paper .qd-exam-note{color:#9e2828;padding:5px 0 1px;font-size:14px}
+.exam-pages-wrapper .qt-paper .qd-exam-continued{background:var(--qt-soft);color:var(--qt-dark);padding:8px;border:1px solid var(--qt-line)}
+.exam-pages-wrapper .qt-paper .exam-fit-inner .exam-questions{padding:7px 0 8px;gap:7px}
+.exam-pages-wrapper .qt-paper .exam-fit-inner .exam-questions>.qd-exam-question{padding:0!important;border:1px solid var(--qt-line);border-radius:11px;overflow:visible;background:#fff;}
+.exam-pages-wrapper .qt-paper .qd-exam-question-row{align-items:flex-start;gap:6px;border-radius:10px 10px 0 0;background:var(--qt-soft);padding:6px 9px;border-bottom:1px solid var(--qt-line);color:inherit}
+.exam-pages-wrapper .qt-paper .qt-head-text{flex:1 1 0;min-width:0;font-weight:800}
+.exam-pages-wrapper .qt-paper .qt-head-text .rich-question-line{color:inherit;font-weight:800}
+.exam-pages-wrapper .qt-paper .qd-exam-number{color:var(--qt-dark);font-weight:900}
+.exam-pages-wrapper .qt-paper .qd-exam-grade{background:var(--qt-dark);color:white;border-radius:9px;padding:1px 8px;line-height:1.5;max-width:24%;flex:0 0 auto;min-width:0;text-align:center}
+.exam-pages-wrapper .qt-paper .qt-question-body{padding:4px 10px 7px;min-width:0;font-weight:800}
+.exam-pages-wrapper .qt-paper .qt-question-body:empty{display:none}
+.exam-pages-wrapper .qt-paper .qd-exam-section{padding:4px 9px;color:var(--qt-dark);margin:0;text-decoration:none}
+.exam-pages-wrapper .qt-paper .qd-exam-answer{margin:5px 8px 8px;border-color:var(--qt-line);max-width:calc(100% - 16px)}
+.exam-pages-wrapper .qt-paper .qd-exam-footer{color:var(--qt-dark);border-top:1.5px solid var(--qt-line);padding:6px 8px;font-size:12px}
+.exam-pages-wrapper .exam-paper-base.qt-green{--qt-dark:#285e20;--qt-line:#789653;--qt-soft:#e4f0d6;--qt-ink:#254e19;border-radius:10px}
+.exam-pages-wrapper .qt-green .qd-exam-heading{border-radius:10px 10px 0 0}
+.exam-pages-wrapper .exam-paper-base.qt-blue{--qt-dark:#174b74;--qt-line:#4b759b;--qt-soft:#e7f1fb;--qt-ink:#163f62}
+.exam-pages-wrapper .qt-blue .qd-exam-heading{border:0;border-bottom:4px solid var(--qt-dark);background:#edf5fc;padding:13px 8px}
+.exam-pages-wrapper .qt-blue .qd-exam-heading>div:first-child,.exam-pages-wrapper .qt-blue .qd-exam-heading>div:last-child{background:transparent;border:0;border-radius:0;text-align:start}
+.exam-pages-wrapper .qt-blue .exam-fit-inner .exam-questions>.qd-exam-question{border-radius:0;border:1px solid #b9cbd8;border-inline-start:5px solid var(--qt-dark)}
+.exam-pages-wrapper .qt-blue .qd-exam-question-row{border-radius:0;border-bottom:0;background:#eaf3fc}
+.exam-pages-wrapper .qt-blue .qd-exam-grade{border-radius:3px}
+.exam-pages-wrapper .exam-paper-base.qt-classic{--qt-dark:#22272b;--qt-line:#333a40;--qt-soft:#f4f4f4;--qt-ink:#1a1f22;border:4px double #23282b}
+.exam-pages-wrapper .qt-classic .qd-exam-frame{inset:15px 20px}
+.exam-pages-wrapper .qt-classic .qd-exam-heading{background:white;border:0;border-bottom:3px double var(--qt-dark);padding:6px 0 10px}
+.exam-pages-wrapper .qt-classic .qd-exam-heading>div:first-child,.exam-pages-wrapper .qt-classic .qd-exam-heading>div:last-child{border:0;border-radius:0;text-align:start;padding:4px}
+.exam-pages-wrapper .qt-classic .exam-fit-inner .exam-questions>.qd-exam-question{border-radius:0;border:0;border-bottom:1px solid #b0b5b8;padding:3px 0!important}
+.exam-pages-wrapper .qt-classic .qd-exam-question-row{background:#fff;border-radius:0;border-bottom:0;padding:4px 0}
+.exam-pages-wrapper .qt-classic .qd-exam-grade{color:#222;background:#fff;border:1px solid #222;border-radius:0}
+.exam-pages-wrapper .qt-classic .qt-question-body{padding:1px 22px 8px}
+.exam-pages-wrapper .exam-paper-base.qt-amber{--qt-dark:#765126;--qt-line:#a78b5f;--qt-soft:#f7eedb;--qt-ink:#60431e;border:3px solid #8b6a35}
+.exam-pages-wrapper .qt-amber .qd-exam-frame{inset:14px 14px}
+.exam-pages-wrapper .qt-amber .qd-exam-heading{background:#fff9ed;border:1px solid var(--qt-line);border-top:5px solid var(--qt-dark);border-radius:0}
+.exam-pages-wrapper .qt-amber .qd-exam-heading>div:first-child,.exam-pages-wrapper .qt-amber .qd-exam-heading>div:last-child{background:#fffdf7;border:0;border-radius:0}
+.exam-pages-wrapper .qt-amber .exam-fit-inner .exam-questions>.qd-exam-question{border-radius:4px;border:1px solid #d2c09d}
+.exam-pages-wrapper .qt-amber .qd-exam-question-row{background:#faf3e4;border-radius:3px 3px 0 0;border-bottom:1px dashed #c1a879}
+.exam-pages-wrapper .qt-amber .qd-exam-grade{background:#fff;color:var(--qt-dark);border:1px solid var(--qt-line);border-radius:20px}
+.exam-pages-wrapper .exam-paper-base.qt-violet{--qt-dark:#55407d;--qt-line:#7963a0;--qt-soft:#eee9f7;--qt-ink:#463267;border:3px solid #634d8b}
+.exam-pages-wrapper .qt-violet .qd-exam-frame{inset:13px 15px}
+.exam-pages-wrapper .qt-violet .qd-exam-heading{background:white;border:0;align-items:stretch;padding:3px 0}
+.exam-pages-wrapper .qt-violet .qd-exam-heading>div:nth-child(2){display:flex;justify-content:center;flex-direction:column;background:var(--qt-dark);color:#fff;padding:10px 4px;border-radius:9px}
+.exam-pages-wrapper .qt-violet .qd-exam-heading>div:first-child,.exam-pages-wrapper .qt-violet .qd-exam-heading>div:last-child{background:#f6f3fb;border:0;border-radius:9px}
+.exam-pages-wrapper .qt-violet .exam-fit-inner .exam-questions>.qd-exam-question{border-radius:12px;border:1px solid #c8bddb;padding:4px!important}
+.exam-pages-wrapper .qt-violet .qd-exam-question-row{border-radius:7px;background:#f2edf9;border:0}
+.exam-pages-wrapper .qt-violet .qd-exam-number{background:var(--qt-dark);color:white;border-radius:5px;padding:0 7px}
+.exam-pages-wrapper .qt-violet .qd-exam-grade{color:var(--qt-dark);background:#fff;border:1px solid #cec3df;border-radius:6px}
+
 </style>
 <style id="qdAnswerInteractionCSS">
 #printableExamSheet.qd-answer-editing:not(.qd-exporting) .qd-exam-answer{position:relative}
@@ -692,7 +773,21 @@
         <main class="flex-1 max-w-4xl w-full mx-auto p-3 sm:p-5 pb-16">
 
             <!-- SECTION 1: EXAM TYPES SELECTION -->
-            <section id="sectionExamTypes"><div class="home-tools"><button onclick="openExamBuilder('exam')"><i class="fa-solid fa-pen-nib"></i><strong>إنشاء الأسئلة</strong></button><button onclick="showSection('examHistory')"><i class="fa-solid fa-clock-rotate-left"></i><strong>سجل الأسئلة</strong></button><button onclick="showSection('assistant')"><i class="fa-solid fa-chalkboard"></i><strong>تحويل الصبورة إلى ملف</strong></button><button onclick="showSection('classes')"><i class="fa-solid fa-users"></i><strong>إدارة الشعب الذكية</strong></button></div></section>
+            <section id="sectionExamTypes"><div class="home-tools"><button onclick="showSection('examKinds')"><i class="fa-solid fa-pen-nib"></i><strong>إنشاء الأسئلة</strong></button><button onclick="showSection('examHistory')"><i class="fa-solid fa-clock-rotate-left"></i><strong>سجل الأسئلة</strong></button><button onclick="showSection('assistant')"><i class="fa-solid fa-chalkboard"></i><strong>تحويل الصبورة إلى ملف</strong></button><button onclick="showSection('classes')"><i class="fa-solid fa-users"></i><strong>إدارة الشعب الذكية</strong></button></div></section>
+
+            <section id="sectionExamKinds" class="hidden space-y-4">
+                <button class="qd-btn secondary" onclick="showSection('examTypes')"><i class="fa-solid fa-arrow-right"></i> رجوع إلى الرئيسية</button>
+                <div class="qd-hero"><h2>إنشاء الأسئلة</h2><p>اختر طريقة تنسيق ورقتك الامتحانية.</p></div>
+                <button id="qdResumeTrialExam" class="qd-btn w-full hidden" onclick="qdOpenSavedTrial()"><i class="fa-solid fa-download"></i> استكمال تنزيل ورقة التجربة المحفوظة</button>
+                <button class="qt-choice" onclick="openExamBuilder('exam','regular')"><span class="qt-choice-icon"><i class="fa-solid fa-file-lines"></i></span><span><b>أسئلة اعتيادية</b><small>الورقة الامتحانية الرسمية بتنسيقها الحالي.</small></span><i class="fa-solid fa-chevron-left"></i></button>
+                <button class="qt-choice" onclick="showSection('examTemplates')"><span class="qt-choice-icon qt-color"><i class="fa-solid fa-table-cells-large"></i></span><span><b>قوالب</b><small>خمسة تصاميم جاهزة للطباعة، اختر واملأ أسئلتك.</small></span><i class="fa-solid fa-chevron-left"></i></button>
+            </section>
+            <section id="sectionExamTemplates" class="hidden space-y-4">
+                <button class="qd-btn secondary" onclick="showSection('examKinds')"><i class="fa-solid fa-arrow-right"></i> رجوع إلى أنواع الأسئلة</button>
+                <div class="qd-hero"><h2>قوالب الأسئلة</h2><p>اختر القالب المناسب. تستطيع تخصيص معلومات الورقة والأسئلة بعد الاختيار.</p></div>
+                <div id="qdTemplateGallery" class="qt-gallery"></div>
+            </section>
+
 
             <section id="sectionTutorialsViewer" class="hidden space-y-4">
               <button class="qd-btn secondary" onclick="showSection('account')"><i class="fa-solid fa-arrow-right"></i> رجوع إلى حسابي</button>
@@ -708,7 +803,7 @@
             </section>
             <section id="sectionOffer" class="hidden space-y-4">
               <button class="qd-btn secondary" onclick="showSection('subscription')"><i class="fa-solid fa-arrow-right"></i> رجوع</button>
-              <div class="qd-offer"><div class="qd-eyebrow">عضوية مدى الحياة</div><div class="qd-price">10 <span>ماستر</span></div><p>دفعة واحدة فقط • بدون تجديد شهري أو سنوي</p><div class="qd-offer-rule"></div>
+              <div class="qd-offer"><div class="qd-eyebrow">عضوية مدى الحياة</div><div class="qd-price">5,000 <span>دينار عراقي</span></div><p>دفعة واحدة فقط • بدون تجديد شهري أو سنوي</p><div class="qd-offer-rule"></div>
               <div class="qd-benefit"><i class="fa-solid fa-file-pen"></i><div><b>إنشاء الأسئلة الامتحانية</b><small>تصميم وتصدير الأسئلة بكل سهولة</small></div></div>
               <div class="qd-benefit"><i class="fa-solid fa-users"></i><div><b>إدارة الشعب</b><small>طلابك ودرجاتهم وكشوفهم في حسابك</small></div></div>
               <div class="qd-benefit"><i class="fa-solid fa-camera"></i><div><b>السبورة الذكية</b><small>تنظيف صور الشرح وتحويلها إلى ملازم</small></div></div>
@@ -756,7 +851,7 @@
 
                     <span id="builderExamTypeBadge" class="px-2.5 py-1 rounded-lg bg-teal-50 text-teal-800 border border-teal-200 text-xs font-extrabold">
                         امتحان شهري
-                    </span>
+                    </span><span id="qdExamTemplateLabel" class="text-xs font-extrabold text-teal-800"></span>
 
                     <!-- Direction Switcher: Arabic RTL vs English LTR -->
                     <div class="flex items-center gap-1 bg-slate-100 p-0.5 rounded-lg border border-slate-200">
@@ -915,7 +1010,7 @@
                             <label class="qd-check font-bold"><input id="secondPage" type="checkbox" class="accent-teal-700" onchange="qdUpdateAnswerOptions()"><span id="qdSecondPageLabel">إضافة صفحة ثانية (السؤال ٧ وما بعده)</span></label>
                             <label class="qd-check font-bold border-t border-slate-200"><input id="answerFields" type="checkbox" class="accent-teal-700" onchange="qdUpdateAnswerOptions()"><span>اضافة حقول للاجوبة</span></label>
                             <p id="qdAnswerHint" class="qd-muted px-2 pb-1" role="status">الحد الأقصى ٦ أسئلة لكل صفحة. لإضافة السؤال السابع وما بعده فعّل الصفحة الثانية.</p>
-                        </div><button onclick="saveAndGenerateExam()" class="w-full py-2.5 px-4 rounded-xl bg-gradient-to-r from-teal-700 to-emerald-600 hover:from-teal-800 hover:to-emerald-700 text-white font-extrabold text-xs shadow-md shadow-teal-700/20 transition flex items-center justify-center gap-2">
+                        </div><p id="qdExamTrialBuilderNote" class="hidden text-xs text-amber-900 bg-amber-50 rounded-xl p-2 mb-2">تُحتسب تجربة إنشاء الأسئلة مرة واحدة عند نجاح حفظ ومعاينة الورقة. يمكنك تعديل الأسئلة قبل ذلك بحرية.</p><button id="qdSaveExamButton" onclick="saveAndGenerateExam()" class="w-full py-2.5 px-4 rounded-xl bg-gradient-to-r from-teal-700 to-emerald-600 hover:from-teal-800 hover:to-emerald-700 text-white font-extrabold text-xs shadow-md shadow-teal-700/20 transition flex items-center justify-center gap-2">
                             <i class="fa-solid fa-file-circle-check"></i>
                             <span>حفظ ومعاينة ورقة الأسئلة (A4)</span>
                         </button>
@@ -928,7 +1023,7 @@
                 <!-- Top Preview Header Bar -->
                 <div class="bg-white rounded-2xl border border-slate-200 shadow-2xs overflow-hidden">
                     <div class="p-3 sm:px-4 flex items-center justify-between border-b border-slate-100">
-                        <button onclick="backToBuilderFromPreview()" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold transition">
+                        <button id="qdBackExamEdit" onclick="backToBuilderFromPreview()" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold transition">
                             <i class="fa-solid fa-arrow-right"></i>
                             <span>تعديل الأسئلة</span>
                         </button>
@@ -956,6 +1051,7 @@
                     </div>
                 </div>
 
+                <p id="qdExamTrialPreviewNote" class="hidden text-xs font-bold text-teal-900 bg-teal-50 border border-teal-200 p-3 rounded-xl" role="status"></p>
                 <!-- Bottom Action Buttons (حفظ صورة | حفظ PDF فقط) -->
                 <div class="bg-white p-3 rounded-2xl border border-slate-200 shadow-sm grid grid-cols-2 gap-2.5">
                     <button onclick="downloadExamAsImage()" id="btnDownloadImg" class="py-2.5 px-3 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-extrabold transition flex items-center justify-center gap-1.5">
@@ -1063,7 +1159,7 @@
             </section>
 
             <!-- OWNER CONTROL PANEL MAIN (مع زر "إضافة شرح") -->
-            <section id="sectionOwnerHub" class="hidden space-y-4">
+            <section id="sectionOwnerHub" class="hidden space-y-4"><details class="qd-panel"><summary class="text-xs font-extrabold text-teal-900 cursor-pointer">معرّف جهاز الإدارة لإعداد قواعد Firestore</summary><input id="qdOwnerAuthUid" readonly dir="ltr" class="qd-input mt-2 w-full" aria-label="Firebase Auth UID"><p class="qd-muted mt-1">انسخ هذا المعرّف إلى المستند qudwa_admins في Firebase Console حسب تعليمات التثبيت. هذا المعرّف لا يمنح الصلاحية وحده.</p></details>
                 <div class="flex items-center justify-between bg-white p-3 rounded-xl border border-slate-200 shadow-2xs">
                     <button onclick="showSection('account')" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold transition">
                         <i class="fa-solid fa-arrow-right"></i>
@@ -1510,7 +1606,7 @@
             </div>
             <h3 class="text-base font-extrabold text-slate-800">طلب تجربة مجانية</h3>
             <p class="text-xs text-slate-600 leading-relaxed">
-                هل ترغب بطلب تجربة مجانية؟ يمكنك تقديم الطلب مرة واحدة. بعد موافقة الإدارة تبدأ التجربة عند فتح الميزة وتنتهي عند مغادرتها أو تسجيل الخروج.
+                هل ترغب بطلب تجربة مجانية؟ يمكنك تقديم الطلب مرة واحدة. بعد موافقة الإدارة، تُحتسب تجربة الأسئلة عند نجاح حفظ ومعاينة الورقة. وتبدأ تجربتا الشعب والسبورة عند فتح الميزة.
             </p>
             <div class="flex items-center gap-2 pt-1">
                 <button onclick="confirmFreeTrialRequest()" class="flex-1 py-2.5 rounded-xl bg-teal-700 hover:bg-teal-800 text-white font-extrabold text-xs shadow-sm transition">
@@ -2353,10 +2449,11 @@
                     if(!qWriteBusy && !Q('sectionClasses').classList.contains('hidden'))qRenderClasses();
                 }
                 if(!qPaid()&&!qApproved()&&qTrialSession)qEndTrial();
-                if(!qActive('exam')&&(!Q('sectionExamBuilder').classList.contains('hidden')||!Q('sectionExamPreview').classList.contains('hidden')||!Q('sectionExamHistory').classList.contains('hidden'))){Q('fullScreenQuestionEditorModal').classList.add('hidden');showSection('account');}
+                if(!qdExamSaving&&!qdExamExporting&&!qActive('exam')&&(!Q('sectionExamBuilder').classList.contains('hidden')||!Q('sectionExamPreview').classList.contains('hidden')||!Q('sectionExamHistory').classList.contains('hidden'))){Q('fullScreenQuestionEditorModal').classList.add('hidden');showSection('account');}
                 if(!Q('sectionClasses').classList.contains('hidden')&&!qActive('classes')){qClose();qRenderClasses();}
                 if(!Q('sectionAssistant').classList.contains('hidden')&&!qActive(qTab)){qClose();qBoard=[];qRenderAssistant();}
                 refreshAccountUI();
+                Q('qdResumeTrialExam').classList.toggle('hidden',!qdCanResumeExam());
                 renderExamHistoryList();
             }, (err) => {
                 console.error("Live teacher listener error:", err);
@@ -2396,6 +2493,7 @@
             if (unsubscribeOwnerCodes) { unsubscribeOwnerCodes(); unsubscribeOwnerCodes = null; }
             if (unsubscribeTutorials) { unsubscribeTutorials(); unsubscribeTutorials = null; }
             if (clearActive && (!currentTeacher || qdReadLocal(LS_SAVED_EMAIL_KEY) === currentTeacher.email)) qdSetActiveEmail(null);
+            qdResetExamPreview();qdExamSaving=qdExamExporting=false;Q("qdSaveExamButton").disabled=false;Q("qdSaveExamButton").innerHTML='<i class="fa-solid fa-file-circle-check"></i><span>حفظ ومعاينة ورقة الأسئلة (A4)</span>';
             qClear();
             currentTeacher = null;
             // An account switch must not expose the previous teacher's data on a shared device.
@@ -2459,6 +2557,147 @@
         // ============================================================================
         // 8. ACCESS CONTROL & ACCOUNT STATUS REFRESH
         // ============================================================================
+        const QD_TEMPLATES=[
+            {id:'green',name:'الأخضر المدرسي',desc:'ترويسة خضراء وإطار مستقل لكل سؤال.'},
+            {id:'blue',name:'الأزرق الأكاديمي',desc:'خطوط واضحة وشريط أزرق جانبي.'},
+            {id:'classic',name:'الرسمي الكلاسيكي',desc:'أبيض وأسود، مناسب للطباعة الاقتصادية.'},
+            {id:'amber',name:'الذهبي الهادئ',desc:'ترويسة دافئة وحدود أنيقة.'},
+            {id:'violet',name:'البنفسجي العصري',desc:'عنوان بارز وبطاقات مرتبة.'}
+        ];
+        let qdSelectedTemplate='regular',qdGalleryObserver=null;
+        const qdTemplateId=id=>QD_TEMPLATES.some(t=>t.id===id)?id:'regular';
+        const qdTemplateName=id=>QD_TEMPLATES.find(t=>t.id===id)?.name||'أسئلة اعتيادية';
+        function qdSetTemplate(id){
+            qdSelectedTemplate=qdTemplateId(id);
+            Q('qdExamTemplateLabel').textContent=qdSelectedTemplate==='regular'?'':qdTemplateName(qdSelectedTemplate);
+        }
+        // Reuse the same layout as the real exported sheet; sample text is independent.
+        function qdRenderGallery(){
+            const host=Q('qdTemplateGallery');
+            if(qdGalleryObserver)qdGalleryObserver.disconnect();
+            host.replaceChildren();
+            const sample={type:'exam',dir:'rtl',digitStyle:'arabic',schoolName:'مدرسة الرافدين',examTitle:'أسئلة امتحانات نصف السنة',academicYear:'للعام الدراسي ٢٠٢٦ – ٢٠٢٧',examClass:'السادس',examSubject:'العلوم',examTime:'ساعتان',totalMark:'١٠٠',showBismillah:false,showStudentNameLine:false,examNote:'أجب عن خمسة أسئلة فقط.',teacherName:'مدرس المادة',assistantName:'',footerWishes:'مع تمنياتنا لكم بالتوفيق',isLast:true,questions:[
+                'أكمل الفراغات الآتية:\n١- من مصادر الطاقة المتجددة ........\n٢- يتحول الماء إلى بخار بعملية ........\n٣- من أجزاء النبات ........',
+                'عرّف ما يأتي:\nالطاقة – الخلية – التربة.',
+                'علّل ما يأتي:\n١- تحتاج النباتات إلى ضوء الشمس.\n٢- تختلف الفصول خلال السنة.',
+                'اختر الإجابة الصحيحة:\n١- يدور (القمر / الشمس) حول الأرض.\n٢- الماء النقي (شفاف / معتم).',
+                'قارن بين الحرارة والضوء:\nاذكر مثالاً لكل منهما.',
+                'أجب عن السؤال الآتي:\nما أهمية المحافظة على البيئة؟\nاذكر ثلاث طرائق للمحافظة عليها.'
+            ].map(text=>({text,grade:'٢٠ درجة',font:'font-amiri',color:'#17212b',sectionTitle:'',embeds:{images:{},tables:{}}}))};
+            const resize=thumb=>{
+                const wrap=thumb.firstElementChild,k=thumb.clientWidth/794;
+                if(k>0)wrap.style.transform='scale('+k+')';
+            };
+            if(typeof ResizeObserver!=='undefined')qdGalleryObserver=new ResizeObserver(entries=>entries.forEach(e=>resize(e.target)));
+            QD_TEMPLATES.forEach(t=>{
+                const b=document.createElement('button');b.type='button';b.className='qt-card';b.setAttribute('aria-label','اختيار قالب '+t.name);
+                b.innerHTML='<span class="qt-thumb" aria-hidden="true"></span><span class="qt-card-title">'+t.name+'</span><span class="qt-card-desc">'+t.desc+'</span><span class="qt-card-select">اختيار القالب</span>';
+                const thumb=b.firstElementChild,wrap=document.createElement('div'),page=document.createElement('div');
+                wrap.className='exam-pages-wrapper';renderPrintablePage({...sample,templateId:t.id},page);
+                wrap.append(page);thumb.append(wrap);host.append(b);
+                const frame=page.querySelector('.qd-exam-frame'),inner=frame.firstElementChild;
+                inner.style.height=frame.clientHeight+'px';
+                b.onclick=()=>openExamBuilder('exam',t.id);resize(thumb);qdGalleryObserver?.observe(thumb);
+            });
+        }
+        function qdApplyPrintableTemplate(sheet,id){
+            if(qdTemplateId(id)==='regular')return;
+            sheet.classList.add('qt-paper','qt-'+id);
+            // Move the first rendered text line into the coloured question heading.
+            // No textual tokens, mathematical structures, tables or images are duplicated or removed.
+            for(const question of sheet.querySelectorAll('.qd-exam-question')){
+                const row=question.querySelector('.qd-exam-question-row'),original=row.querySelector('.qd-exam-text');
+                const head=document.createElement('div');head.className='qt-head-text';
+                if(original.firstElementChild?.classList.contains('rich-question-line'))head.append(original.firstElementChild);
+                row.insertBefore(head,original);original.className='qt-question-body';row.after(original);
+            }
+        }
+
+        // An exam trial is reserved only when the paper is successfully saved.
+        let qdExamSaving=false,qdExamExporting=false,qdTrialPreview=null,qdTrialFileMade=false,qdPendingTrialExport=null;
+        const qdFreeExam=u=>!!u&&!qPaid(u)&&qApproved(u);
+        function qdCanResumeExam(u=currentTeacher){
+            const r=u?.qdExamTrialReceipt;
+            return qdFreeExam(u)&&qUsed(u).exam===true&&!!r?.id&&!u.qdExamTrialExported&&Array.isArray(u.savedExams)&&u.savedExams.some(e=>e.id===r.id);
+        }
+        function qdTrialPreviewActive(){
+            return !!qdTrialPreview&&qdFreeExam(currentTeacher)&&currentTeacher.email===qdTrialPreview.email&&currentHardwareFingerprint===currentTeacher.activeDeviceFingerprint&&currentTeacher.qdExamTrialReceipt?.id===qdTrialPreview.id;
+        }
+        function qdResetExamPreview(){
+            qdTrialPreview=null;qdTrialFileMade=false;qdPendingTrialExport=null;
+            if(lastGeneratedBlobUrl)URL.revokeObjectURL(lastGeneratedBlobUrl);
+            lastGeneratedBlob=lastGeneratedBlobUrl=null;lastGeneratedFilename='';
+            Q('downloadFallbackBox').classList.add('hidden');
+            Q('downloadRetryLink').removeAttribute('href');
+        }
+        function qdUpdateExamTrialUI(){
+            Q('qdResumeTrialExam').classList.toggle('hidden',!qdCanResumeExam());
+            Q('qdExamTrialBuilderNote').classList.toggle('hidden',qPaid()||!qCanStart('exam'));
+            const trial=qdTrialPreviewActive(),note=Q('qdExamTrialPreviewNote');
+            note.classList.toggle('hidden',!trial);
+            note.textContent=qdTrialFileMade?'تم تجهيز ملف التجربة. استخدم رابط التنزيل أدناه لإعادة تنزيل نفس الملف إذا لم يُحفظ على هاتفك.':'تم احتساب محاولة إنشاء الأسئلة. اختر حفظ PDF أو صورة مرة واحدة لهذه الورقة.';
+            Q('qdBackExamEdit').classList.toggle('hidden',trial);
+            qdAnswerModeUI();
+        }
+        async function qdOpenSavedTrial(){
+            if(!qdCanResumeExam()||qdExamSaving||qdExamExporting)return;
+            const r=currentTeacher.qdExamTrialReceipt,record=currentTeacher.savedExams.find(e=>e.id===r.id);
+            qdResetExamPreview();
+            currentEditingHistoryId=record.id;qdSetTemplate(record.templateId);selectedExamType=record.type||'exam';
+            questionsList=JSON.parse(JSON.stringify(record.questions||[]));examDirection=record.dir||'rtl';
+            Q('answerFields').checked=record.answerFields===true;Q('secondPage').checked=record.secondPage===true;
+            qdTrialPreview={email:currentTeacher.email,id:record.id};
+            renderPrintableSheet(record);
+            hideAllMainSections();setOrangeTickerVisible(false);Q('sectionExamPreview').classList.remove('hidden');
+            qdUpdateExamTrialUI();window.scrollTo({top:0,behavior:'smooth'});await qPrepareExamLayout();
+        }
+        window.qdOpenSavedTrial=qdOpenSavedTrial;
+        function qdWithExamRecord(u,record){
+            const exams=Array.isArray(u.savedExams)?[...u.savedExams]:[];
+            const i=exams.findIndex(e=>e.id===record.id);
+            if(i>=0)exams[i]=record;else exams.unshift(record);
+            if(new Blob([JSON.stringify({...u,savedExams:exams})]).size>850000)throw Error('مساحة سجل الحساب غير كافية. قلّل الصور أو احذف بعض الامتحانات السابقة.');
+            return exams;
+        }
+        async function qdClaimExamSave(record,email,token){
+            const ref=getUserDocRef(email);
+            try{
+                return await runTransaction(db,async tx=>{
+                    const u=(await tx.get(ref)).data();
+                    if(!u||u.activeDeviceFingerprint!==currentHardwareFingerprint)throw Error('الجلسة غير صالحة.');
+                    if(qFeaturePaid('exam',u)){const savedExams=qdWithExamRecord(u,record);tx.update(ref,{savedExams});return {savedExams};}
+                    if(!qCanStart('exam',u))throw Error('تم استخدام هذه التجربة أو لم تتم الموافقة عليها.');
+                    const qdTrialsUsed={...qUsed(u),exam:true},qdExamTrialReceipt={id:record.id,token,at:Date.now()};
+                    const savedExams=qdWithExamRecord({...u,qdTrialsUsed,qdExamTrialReceipt},record);
+                    tx.update(ref,{savedExams,qdTrialsUsed,qdExamTrialReceipt});
+                    return {savedExams,qdTrialsUsed,qdExamTrialReceipt};
+                });
+            }catch(e){
+                // A lost response must not cause a second claim or lose a successful save.
+                const actual=await getDocFromServer(ref).then(s=>s.data()).catch(()=>null);
+                if(actual?.qdExamTrialReceipt?.token===token&&actual.activeDeviceFingerprint===currentHardwareFingerprint)
+                    return {savedExams:actual.savedExams,qdTrialsUsed:actual.qdTrialsUsed,qdExamTrialReceipt:actual.qdExamTrialReceipt};
+                throw e;
+            }
+        }
+        async function qdClaimTrialExport(format,email,id,token){
+            const ref=getUserDocRef(email);
+            try{
+                return await runTransaction(db,async tx=>{
+                    const u=(await tx.get(ref)).data();
+                    if(!u||u.activeDeviceFingerprint!==currentHardwareFingerprint)throw Error('الجلسة غير صالحة.');
+                    if(qFeaturePaid('exam',u))return null;
+                    if(!qdCanResumeExam(u)||u.qdExamTrialReceipt.id!==id)throw Error('تم تنزيل ملف هذه التجربة سابقاً، أو لم تعد التجربة متاحة.');
+                    const receipt={id,format,token,at:Date.now()};
+                    tx.update(ref,{qdExamTrialExported:receipt});return receipt;
+                });
+            }catch(e){
+                const actual=await getDocFromServer(ref).then(s=>s.data()).catch(()=>null);
+                if(actual?.qdExamTrialExported?.token===token&&actual.activeDeviceFingerprint===currentHardwareFingerprint)return actual.qdExamTrialExported;
+                throw e;
+            }
+        }
+
         const qFeatures={exam:'إنشاء الأسئلة',classes:'إدارة الشعب',board:'السبورة الذكية'};
         let qTrialSession=null,qClaimBusy=false,qEpoch=0;
         function qPaid(u=currentTeacher){return !!u&&(u.email?.toLowerCase()===OWNER_EMAIL.toLowerCase()||u.isSubscribed===true);}
@@ -2466,11 +2705,11 @@
         const qOwner=u=>!!u&&u.email?.toLowerCase()===OWNER_EMAIL.toLowerCase();
         function qEntitlements(u){const f=u?.qdFeatures||{};return {exam:f.exam!==false,classes:f.classes!==false,board:f.board!==false};}
         function qFeaturePaid(k,u=currentTeacher){return qOwner(u)||(qPaid(u)&&qEntitlements(u)[k]===true);}
-        function qUsed(u=currentTeacher){return {...(u?.trialStatus==='used'?{exam:true}:{}),...(u?.qdTrialsUsed||{})};}
+        function qUsed(u=currentTeacher){return {...(u?.qdTrialsUsed||{}),...(u?.trialStatus==='used'?{exam:true}:{})};}
         function qApproved(u=currentTeacher){return ['approved','used'].includes(u?.trialStatus);}
         function qRemaining(u=currentTeacher){return qApproved(u)?qTrialFeatures.filter(k=>!qUsed(u)[k]).length:0;}
         function qCanStart(k,u=currentTeacher){return qFeaturePaid(k,u)||(!qPaid(u)&&qTrialFeatures.includes(k)&&qApproved(u)&&!qUsed(u)[k]);}
-        function qActive(k){return qFeaturePaid(k)||!!(!qPaid()&&qTrialFeatures.includes(k)&&currentTeacher&&qApproved()&&qTrialSession?.feature===k&&qTrialSession.email===currentTeacher.email);}
+        function qActive(k){if(k==='exam')return qCanStart(k)||qdTrialPreviewActive();return qFeaturePaid(k)||!!(!qPaid()&&qTrialFeatures.includes(k)&&currentTeacher&&qApproved()&&qTrialSession?.feature===k&&qTrialSession.email===currentTeacher.email);}
         window.qCloseAccess=()=>Q('qdAccessModal').classList.add('hidden');
         window.qAccessTrial=()=>{qCloseAccess();handleFreeTrialButtonClick();};
         window.qAccessOffer=()=>{qCloseAccess();showSection('offer');};
@@ -2479,6 +2718,7 @@
         function qEndTrial(){if(qTrialSession?.feature==='board')qBoard=[];qTrialSession=null;qEpoch++;if(typeof refreshAccountUI==='function'&&currentTeacher)refreshAccountUI();}
         async function qStartFeature(k){
             if(!currentTeacher)return false;
+            if(k==='exam'){if(qCanStart(k))return true;qDeny(k);return false;}
             if(qActive(k))return true;
             if(qClaimBusy)return false;
             if(!qCanStart(k)){qDeny(k);return false;}
@@ -2581,7 +2821,7 @@
         // ============================================================================
         function hideAllMainSections() {
             const sections = [
-                'sectionExamTypes',
+                'sectionExamTypes','sectionExamKinds','sectionExamTemplates',
                 'sectionTutorialsViewer',
                 'sectionExamHistory',
                 'sectionExamBuilder',
@@ -2610,7 +2850,7 @@
 
         window.showSection = function(sectionName) {
             if(!currentTeacher)return;
-            if(qdAnswerSizesSaving)return;
+            if(qdExamSaving||qdExamExporting||qdAnswerSizesSaving)return;
             if(qdAnswerEditing){if(hasExamAccess()&&qdAnswerSizesDirty&&!confirm('إلغاء تعديلات أحجام الأجوبة غير المحفوظة؟'))return;qdCancelAnswerSizes();}
             if(qWriteBusy){showCustomMessage('جاري الحفظ','انتظر اكتمال حفظ البيانات قبل الانتقال.','info');return;}
             if(qClaimBusy)qEpoch++;
@@ -2619,6 +2859,7 @@
             if(qTrialSession&&qTrialSession.feature!==desired)qEndTrial();
             if(sectionName==='examHistory'&&!qActive('exam')){showCustomMessage('السجل','ابدأ تجربة إنشاء الأسئلة أولاً.','info');return;}
             if(typeof qClose==='function')qClose();
+            qdResetExamPreview();
             hideAllMainSections();
 
             const navExams = document.getElementById('navBtnExams');
@@ -2635,6 +2876,9 @@
             if (sectionName === 'examTypes') {
                 document.getElementById('sectionExamTypes').classList.remove('hidden');
                 navExams.className = activeClass;
+            } else if(sectionName==='examKinds'||sectionName==='examTemplates'){
+                Q(sectionName==='examKinds'?'sectionExamKinds':'sectionExamTemplates').classList.remove('hidden');navExams.className=activeClass;
+                if(sectionName==='examTemplates')qdRenderGallery();else Q('qdResumeTrialExam').classList.toggle('hidden',!qdCanResumeExam());
             } else if (sectionName === 'examHistory') {
                 document.getElementById('sectionExamHistory').classList.remove('hidden');
                 navExams.className = activeClass;
@@ -2911,7 +3155,7 @@
             }
             hideAllMainSections();
             setOrangeTickerVisible(false);
-            document.getElementById('sectionOwnerHub').classList.remove('hidden');
+            document.getElementById('sectionOwnerHub').classList.remove('hidden');Q('qdOwnerAuthUid').value=firebaseUser?.uid||'';
             window.scrollTo({ top: 0, behavior: 'smooth' });
         };
 
@@ -3202,11 +3446,12 @@
         };
 
         window.loadExamFromHistory = function(examId) {
-            if(!hasExamAccess()||(!qPaid()&&qTrialSession?.examId&&qTrialSession.examId!==examId))return;
+            if(!qCanStart('exam')||qdExamSaving||qdExamExporting)return;
             if (!currentTeacher || !Array.isArray(currentTeacher.savedExams)) return;
             const found = currentTeacher.savedExams.find(x => x.id === examId);
             if (!found) return;
 
+            qdResetExamPreview();qdSetTemplate(found.templateId);qdUpdateExamTrialUI();
             currentEditingHistoryId = found.id; Q('secondPage').checked=found.secondPage===true; Q('answerFields').checked=found.answerFields===true; Q('footerWishes').value=typeof found.footerWishes==='string'?found.footerWishes:qdDefaultWishes(found.dir||'rtl');
             Q('qdDigitStyle').value=found.digitStyle==='western'?'western':found.digitStyle==='arabic'?'arabic':found.dir==='ltr'?'western':'arabic';
             selectedExamType = found.type || 'monthly';
@@ -3241,7 +3486,7 @@
 
         window.deleteExamFromHistory = async function(examId) {
             if(qdAnswerSizesSaving)return;
-            if(!hasExamAccess())return;
+            if(!qFeaturePaid('exam')){qDeny('exam');return;}
             if (!currentTeacher || !Array.isArray(currentTeacher.savedExams)) return;
             const updatedList = currentTeacher.savedExams.filter(x => x.id !== examId);
             currentTeacher.savedExams = updatedList;
@@ -3258,10 +3503,11 @@
         // ============================================================================
         // 13. EXAM BUILDER ENGINE & FULL-SCREEN WORD-STYLE QUESTION EDITOR
         // ============================================================================
-        window.openExamBuilder = async function(type) {
+        window.openExamBuilder = async function(type,templateId='regular') {
+            if(qdExamSaving||qdExamExporting)return;
             if(qTrialSession&&qTrialSession.feature!=='exam')qEndTrial();
             if (!(await qStartFeature('exam'))) return;
-            if(!qPaid()&&qTrialSession?.examId){showCustomMessage('التجربة الحالية','يمكنك إكمال ورقة الامتحان الحالية فقط.','info');return;}
+            qdResetExamPreview();qdSetTemplate(templateId);qdUpdateExamTrialUI();
 
             if(currentEditingHistoryId)questionsList=[];
             currentEditingHistoryId = null;
@@ -3293,7 +3539,7 @@
         };
 
         window.closeExamBuilder = function() {
-            showSection('examTypes');
+            showSection(qdSelectedTemplate==='regular'?'examKinds':'examTemplates');
         };
 
         window.setExamDirection = function(dir) {
@@ -4099,8 +4345,9 @@
             hint.style.color=error?'#b45309':'';
         };
         window.saveAndGenerateExam = async function() {
+            if(qdExamSaving||qdExamExporting||Q('sectionExamBuilder').classList.contains('hidden'))return;
             if(qdAnswerSizesSaving){showCustomMessage('حفظ الأحجام','انتظر اكتمال حفظ أحجام الأجوبة ثم أعد المحاولة.','info');return;}
-            if (!hasExamAccess()) {
+            if (!qCanStart('exam')) {
                 showCustomMessage("انتهت الصلاحية", "لا تملك صلاحية فعالة لتكوين الأسئلة. يرجى تفعيل اشتراكك.", "error");
                 return;
             }
@@ -4114,14 +4361,15 @@
             qdUpdateAnswerOptions();
             const paginationError=qdPaginationError(filledQuestions.length,Q('secondPage').checked,Q('answerFields').checked);
             if(paginationError){showCustomMessage('توزيع الأسئلة',paginationError,'warning');return;}
-            const isOwner = currentTeacher.email.toLowerCase() === OWNER_EMAIL.toLowerCase();
-            const trialUpdate = {};
+            const free=!qFeaturePaid('exam');
+            if(free&&!confirm('عند الحفظ ستُحتسب تجربتك المجانية لإنشاء الأسئلة مرة واحدة. هل تريد حفظ الورقة ومعاينتها الآن؟'))return;
 
             const showStudentNameLine = document.getElementById('toggleStudentNameLine').checked;
 
             const examRecord = {
-                id: currentEditingHistoryId || crypto.randomUUID(),
+                id: (!free&&currentEditingHistoryId) || crypto.randomUUID(),
                 type: selectedExamType,
+                templateId: qdSelectedTemplate,
                 dir: examDirection,
                 digitStyle: qdExamDigits(),
                 schoolName: document.getElementById('headerSchoolName').value.trim() || 'ثانوية الرافدين',
@@ -4143,43 +4391,27 @@
                 updatedAt: Date.now()
             };
 
-            currentEditingHistoryId = examRecord.id;
-            if(!qPaid()&&qTrialSession?.feature==='exam')qTrialSession.examId=examRecord.id;
-
-            try {
-                const existingExams = Array.isArray(currentTeacher.savedExams) ? [...currentTeacher.savedExams] : [];
-                const idx = existingExams.findIndex(e => e.id === examRecord.id);
-                if (idx >= 0) {
-                    existingExams[idx] = examRecord;
-                } else {
-                    existingExams.unshift(examRecord);
+            const email=currentTeacher.email,rev=qdSessionRevision,token=crypto.randomUUID(),btn=Q('qdSaveExamButton');
+            qdExamSaving=true;btn.disabled=true;const label=btn.innerHTML;
+            btn.innerHTML='<i class="fa-solid fa-spinner fa-spin"></i> جاري الحفظ...';
+            try{
+                let result;
+                try{result=await qdClaimExamSave(examRecord,email,token);}
+                catch(err){
+                    if(rev!==qdSessionRevision||currentTeacher?.email!==email)return;
+                    if(free||!qFeaturePaid('exam')||err.message==='الجلسة غير صالحة.'||err.message==='تم استخدام هذه التجربة أو لم تتم الموافقة عليها.'||err.code==='permission-denied'){showCustomMessage('تعذّر الحفظ',err.message||'تحقق من الاتصال ثم أعد المحاولة.','warning');return;}
+                    showCustomMessage('لم تُحفظ النسخة في السجل',err.message||'تعذّر حفظ الامتحان في قاعدة البيانات. يمكنك تنزيل الورقة الحالية.','warning');
                 }
-                // Firestore has a 1 MiB document limit; images are compressed on upload.
-                // Protect existing history instead of silently exceeding the document limit.
-                const estimatedBytes = new Blob([JSON.stringify({...currentTeacher,savedExams:existingExams})]).size;
-                if (estimatedBytes > 850000) {
-                    throw new Error('الامتحانات المحفوظة مع الصور تتجاوز مساحة سجل الحساب. احذف بعض الامتحانات القديمة أو قلّل عدد الصور ثم أعد الحفظ. يمكنك تنزيل المعاينة الحالية الآن.');
-                }
-                const userRef = getUserDocRef(currentTeacher.email);
-                await updateDoc(userRef, {
-                    savedExams: existingExams,
-                    ...trialUpdate
-                });
-                currentTeacher.savedExams = existingExams;
-            } catch (err) {
-                console.error('Save exam history error:', err);
-                showCustomMessage('لم تُحفظ النسخة في السجل', err.message || 'تعذّر حفظ الامتحان في قاعدة البيانات. يمكنك تنزيل الورقة الحالية، ثم إعادة محاولة الحفظ.', 'warning');
-            }
-
-            buildAndRenderOfficialExamSheet();
-
-            hideAllMainSections();
-            setOrangeTickerVisible(false);
-            document.getElementById('sectionExamPreview').classList.remove('hidden');
-            document.getElementById('downloadFallbackBox').classList.add('hidden');
-            window.scrollTo({ top: 0, behavior: 'smooth' });
-
-            await qPrepareExamLayout();
+                if(rev!==qdSessionRevision||currentTeacher?.email!==email)return;
+                qdResetExamPreview();
+                if(result){Object.assign(currentTeacher,result);if(result.qdExamTrialReceipt)qdTrialPreview={email,id:examRecord.id};}
+                currentEditingHistoryId=examRecord.id;
+                if(result?.qdExamTrialReceipt)questionsList=JSON.parse(JSON.stringify(examRecord.questions));
+                renderPrintableSheet(examRecord);
+                hideAllMainSections();setOrangeTickerVisible(false);Q('sectionExamPreview').classList.remove('hidden');
+                refreshAccountUI();qdUpdateExamTrialUI();window.scrollTo({top:0,behavior:'smooth'});
+                await qPrepareExamLayout();
+            }finally{if(rev===qdSessionRevision){qdExamSaving=false;btn.disabled=false;btn.innerHTML=label;qdUpdateExamTrialUI();}}
         };
 
         function buildAndRenderOfficialExamSheet() {
@@ -4199,6 +4431,7 @@
 
             renderPrintableSheet({
                 type: selectedExamType,
+                templateId: qdSelectedTemplate,
                 dir: examDirection,
                 digitStyle: qdExamDigits(),
                 schoolName,
@@ -4223,7 +4456,9 @@
         }
 
         window.backToBuilderFromPreview = function() {
-            if(qdAnswerSizesSaving)return;
+            if(qdExamSaving||qdExamExporting||qdAnswerSizesSaving)return;
+            if(qdTrialPreviewActive())return;
+            qdResetExamPreview();
             if(qdAnswerEditing){if(hasExamAccess()&&qdAnswerSizesDirty&&!confirm('إلغاء تعديلات أحجام الأجوبة غير المحفوظة؟'))return;qdCancelAnswerSizes();}
             if (!hasExamAccess()) {
                 showCustomMessage(
@@ -4365,11 +4600,11 @@
         function qdAnswerModeUI(){
             const root=Q('printableExamSheet'),enabled=!!root.querySelector('.qd-exam-answer');
             root.classList.toggle('qd-answer-editing',enabled&&qdAnswerEditing);
-            Q('qdAnswerResizeToggle').classList.toggle('hidden',!enabled||qdAnswerEditing);
+            Q('qdAnswerResizeToggle').classList.toggle('hidden',!enabled||qdAnswerEditing||qdTrialFileMade||qdExamExporting||!!qdPendingTrialExport);
             Q('qdAnswerResizePanel').classList.toggle('hidden',!enabled||!qdAnswerEditing);
             Q('qdSaveAnswerSizes').disabled=qdAnswerSizesSaving;
             Q('qdCancelAnswerSizes').disabled=qdAnswerSizesSaving;
-            Q('btnDownloadImg').disabled=Q('btnDownloadPdf').disabled=qdAnswerEditing;
+            Q('btnDownloadImg').disabled=Q('btnDownloadPdf').disabled=qdAnswerEditing||qdExamSaving||qdExamExporting||qdTrialFileMade;
         }
         window.qdBeginAnswerSizes=()=>{
             if(qdAnswerEditing||qdAnswerSizesSaving||Q('btnDownloadImg').disabled||!Q('printableExamSheet').querySelector('.qd-exam-answer'))return;
@@ -4411,6 +4646,7 @@
         }
         window.qdSaveAnswerSizes=async function(){
             if(!qdAnswerEditing||qdAnswerSizesSaving||qdAnswerDrag)return;
+            if(qdTrialPreviewActive()){qdExitAnswerSizes();return;}
             if(!qdAnswerSizesDirty){qdExitAnswerSizes();return;}
             if(!hasExamAccess()){qdAnswerStatus('لا توجد صلاحية لحفظ التعديلات.');return;}
             const teacher=currentTeacher,examId=currentEditingHistoryId;
@@ -4543,6 +4779,7 @@
             }).join('');
             const footer=data.isLast===false?`<div class="qd-exam-footer qd-next-page">${tr('تتمة الأسئلة في الصفحة التالية','Continued on next page')}</div>`:`<div class="qd-exam-footer"><div>${data.assistantName?`${tr(currentTeacher?.teacherRole==='معلم'?'معلم المادة المساعد':'مدرس المادة المساعد','Assistant Teacher')}<p>${esc(data.assistantName)}</p>`:''}</div><div>${esc(typeof data.footerWishes==='string'?data.footerWishes:qdDefaultWishes(data.dir))}</div><div>${tr(getTeacherRoleTitle(),currentTeacher?.teacherRole==='معلم'?'Primary Teacher':'Subject Teacher')}<p>${esc(data.teacherName)}</p></div></div>`;
             sheet.innerHTML=`<div class="qd-exam-frame"><div class="exam-fit-inner">${header}<div class="exam-questions">${questions}</div>${footer}</div></div>`;
+            qdApplyPrintableTemplate(sheet,data.templateId);
         }
 
         // Native SVG/HTML rasterization keeps browser Arabic shaping and bidi intact.
@@ -4657,22 +4894,40 @@
             }finally{root.classList.remove('qd-exporting');}
         }
         async function qDownloadMultiExam(format){
+            if(Q('sectionExamPreview').classList.contains('hidden')||qdExamSaving||qdExamExporting||qdTrialFileMade||qdAnswerDrag||qdAnswerEditing||!hasExamAccess())return;
             const btn=Q(format==='pdf'?'btnDownloadPdf':'btnDownloadImg'),other=Q(format==='pdf'?'btnDownloadImg':'btnDownloadPdf');
-            if(btn.disabled||other.disabled||qdAnswerDrag||qdAnswerEditing)return;
-            const previous=btn.innerHTML;btn.disabled=other.disabled=true;btn.innerHTML='<i class="fa-solid fa-spinner fa-spin"></i> جاري تجهيز الملف...';
+            if(btn.disabled||other.disabled)return;
+            const email=currentTeacher.email,rev=qdSessionRevision,trial=qdTrialPreviewActive(),id=qdTrialPreview?.id;
+            const previous=btn.innerHTML;qdExamExporting=true;btn.disabled=other.disabled=true;btn.innerHTML='<i class="fa-solid fa-spinner fa-spin"></i> جاري تجهيز الملف...';
             try{
+                let blob, token;
+                if(trial&&qdPendingTrialExport){
+                    if(qdPendingTrialExport.format!==format){showCustomMessage('إكمال الحفظ','أعد الضغط على زر حفظ '+(qdPendingTrialExport.format==='pdf'?'PDF':'الصورة')+' لإكمال تنزيل الملف نفسه.','info');return;}
+                    ({blob,token}=qdPendingTrialExport);
+                }else{
                 const cs=await qCaptureExamPages();
                 if(format==='pdf'){
                     if(!window.jspdf?.jsPDF)throw new Error('مكتبة PDF لم تُحمّل. أعد المحاولة بعد الاتصال بالإنترنت.');
                     const {jsPDF}=window.jspdf,pdf=new jsPDF({format:'a4',unit:'mm',orientation:'portrait',compress:true});
                     cs.forEach((c,i)=>{if(i)pdf.addPage();pdf.addImage(c.toDataURL('image/png'),'PNG',0,0,210,297);});
-                    showRealDownloadLinks(pdf.output('blob'),'اسئلة_'+Date.now()+'.pdf');
+                    blob=pdf.output('blob');
                 }else{
                     const out=document.createElement('canvas');out.width=cs[0].width;out.height=cs.reduce((sum,c)=>sum+c.height,0);
                     const ctx=out.getContext('2d');ctx.fillStyle='#fff';ctx.fillRect(0,0,out.width,out.height);let y=0;for(const c of cs){ctx.drawImage(c,0,y);y+=c.height;}
-                    showRealDownloadLinks(await canvasAsBlob(out),'اسئلة_'+Date.now()+'.png');
+                    blob=await canvasAsBlob(out);
                 }
-            }catch(e){showCustomMessage('تعذر التصدير',e.message,'error');}finally{btn.disabled=other.disabled=false;btn.innerHTML=previous;}
+                if(trial&&rev===qdSessionRevision&&currentTeacher?.email===email){token=crypto.randomUUID();qdPendingTrialExport={format,blob,token};}
+                }
+                if(rev!==qdSessionRevision||currentTeacher?.email!==email||!hasExamAccess())return;
+                if(!blob?.size)throw Error('تعذّر تجهيز الملف.');
+                if(trial){
+                    const receipt=await qdClaimTrialExport(format,email,id,token);
+                    if(rev!==qdSessionRevision||currentTeacher?.email!==email)return;
+                    if(receipt){currentTeacher.qdExamTrialExported=receipt;qdTrialFileMade=true;}qdPendingTrialExport=null;
+                }
+                showRealDownloadLinks(blob,'اسئلة_'+Date.now()+'.'+format);
+            }catch(e){if(rev===qdSessionRevision)showCustomMessage('تعذر التصدير',e.message,'error');}
+            finally{if(rev===qdSessionRevision){qdExamExporting=false;btn.innerHTML=previous;qdUpdateExamTrialUI();}}
         }
 
 
@@ -4795,58 +5050,8 @@
             }
         };
 
-        window.downloadExamAsImage = async function() {
-            if(!hasExamAccess())return;
-            if(Q("printableExamSheet").classList.contains("exam-pages-wrapper"))return qDownloadMultiExam("png");
-            const btn = document.getElementById('btnDownloadImg');
-            const original = btn.innerHTML;
-            btn.disabled = true;
-            btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> جاري إنشاء الصورة...';
-            try {
-                const canvas = await captureFullScaleSheetCanvas();
-                const blob = await canvasAsBlob(canvas, 'image/png');
-                showRealDownloadLinks(blob, `اسئلة_${EXAM_TYPE_LABELS[selectedExamType]}_${Date.now()}.png`);
-            } catch(err) {
-                console.error('Image export error:', err);
-                showCustomMessage('خطأ في تنزيل الصورة', err.message || 'تعذر تصدير الصورة، أعد المحاولة.', 'error');
-            } finally { btn.disabled = false; btn.innerHTML = original; }
-        };
-
-        window.downloadExamAsPDF = async function() {
-            if(!hasExamAccess())return;
-            if(Q("printableExamSheet").classList.contains("exam-pages-wrapper"))return qDownloadMultiExam("pdf");
-            const btn = document.getElementById('btnDownloadPdf');
-            const original = btn.innerHTML;
-            btn.disabled = true;
-            btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> جاري إنشاء PDF...';
-            try {
-                if (!window.jspdf || !window.jspdf.jsPDF) throw new Error('مكتبة PDF لم تُحمّل. تأكد من اتصال الإنترنت وحدّث الموقع.');
-                const canvas = await captureFullScaleSheetCanvas();
-                const { jsPDF } = window.jspdf;
-                const pdf = new jsPDF({ orientation: 'portrait', unit: 'mm', format: 'a4', compress: true });
-                const pageWidth = 210;
-                const pageHeight = 297;
-                const slicePixelHeight = Math.floor(canvas.width * pageHeight / pageWidth);
-                // Unlike a single addImage, splitting tall papers avoids clipped exam content.
-                const pageCanvas = document.createElement('canvas');
-                const pageCtx = pageCanvas.getContext('2d');
-                if (!pageCtx) throw new Error('تعذّر معالجة صفحات PDF');
-                pageCanvas.width = canvas.width;
-                pageCanvas.height = slicePixelHeight;
-                for (let y = 0, page = 0; y < canvas.height; y += slicePixelHeight, page++) {
-                    const remaining = Math.min(slicePixelHeight, canvas.height - y);
-                    pageCtx.fillStyle = '#ffffff';
-                    pageCtx.fillRect(0, 0, pageCanvas.width, pageCanvas.height);
-                    pageCtx.drawImage(canvas, 0, y, canvas.width, remaining, 0, 0, canvas.width, remaining);
-                    if (page > 0) pdf.addPage();
-                    pdf.addImage(pageCanvas.toDataURL('image/jpeg', 0.93), 'JPEG', 0, 0, pageWidth, pageHeight);
-                }
-                showRealDownloadLinks(pdf.output('blob'), `اسئلة_${EXAM_TYPE_LABELS[selectedExamType]}_${Date.now()}.pdf`);
-            } catch(err) {
-                console.error('PDF export error:', err);
-                showCustomMessage('خطأ في تنزيل PDF', err.message || 'تعذر إنشاء PDF، أعد المحاولة.', 'error');
-            } finally { btn.disabled = false; btn.innerHTML = original; }
-        };
+        window.downloadExamAsImage = ()=>qDownloadMultiExam('png');
+        window.downloadExamAsPDF = ()=>qDownloadMultiExam('pdf');
 
         function escapeHtml(str) {
             if (!str) return '';
